@@ -25,7 +25,7 @@ The simplest way is to just include XSpec's file:
 <include file="../../xspec/build.xml" />
 ```
 
-(or use [`import`](http://ant.apache.org/manual/Tasks/import.html) if you *really* need and if you know its effect. In most cases, [`include`](http://ant.apache.org/manual/Tasks/include.html) will work just fine.)
+(or use [`import`](http://ant.apache.org/manual/Tasks/import.html) if you _really_ need and if you know its effect. In most cases, [`include`](http://ant.apache.org/manual/Tasks/include.html) will work just fine.)
 
 When you need to override (by predefining) the [properties](#useful-properties) used in XSpec's `build.xml`, you can either:
 
@@ -180,10 +180,10 @@ $ test/run-xspec-tests-ant.sh -quiet
 ...
      [xslt] passed: 7 / pending: 0 / failed: 0 / total: 7
      [echo] Testing generate-x-utils.xspec [q]
-     [xslt]  
+     [xslt]
      [xslt] passed: 67 / pending: 0 / failed: 0 / total: 67
      [echo] Testing generate-x-utils.xspec [t]
-     [xslt]  
+     [xslt]
      [xslt] passed: 49 / pending: 0 / failed: 0 / total: 49
 ...
 BUILD SUCCESSFUL
@@ -241,29 +241,29 @@ You can override the defaults by predefining the property:
 
 The useful properties are listed below.
 
-| Name | Description |
-|:-----|:------------|
-| `xspec.xml` | Name of XSpec test file.  **Required**. |
-| `test.type` | Value `t` (or `xslt`) if XSpec describes an XSLT file, `s` (or `schematron`) if XSpec describes a Schematron file, `q` (or `xquery`) if XSpec describes an XQuery file. **Optional**: the default value is `t`. |
-| `xspec.project.dir` | Folder in which XSpec is installed. **Optional**: the default value is the directory containing XSpec `build.xml` file. |
-| `clean.output.dir` | Value `true` to delete temporary files, value `false` to keep them. **Optional**: the default value is `false`. |
-| `xspec.fail` | Value `true` makes the build fail when one or more tests failed. **Optional**: the default value is `true`. |
-| `xspec.properties` | Location of Ant properties file for use by XSpec.  Specify on the command line or in the calling build file since it's too late if you set this within the `xspec.properties` file. **Optional**: the default value is `xspec.properties` file in the directory specified by `xspec.project.dir` property. |
-| `xspec.dir` | Where to write the XSpec intermediate and result files. **Optional**: it defaults to a `xspec` directory created as a subdirectory of the directory containing the XSpec test file (i.e. as a subdirectory of the directory containing `xspec.xml`). |
-| `catalog` | Location of [XML catalog](XML-Catalog-support) file. **Optional**. |
-| `saxon.custom.options` | Command-line arguments passed to Saxon. For example, `-expand:off -val:lax`. This property takes effect only when running the test. It has no effect when compiling the test or formatting the test result. **Optional**. |
-| `xspec.result.html` | File path of the test result HTML. **Optional**: the default value is `[XSpec test file name without suffix]-result.html` file in the directory specified by `xspec.dir` property. |
-| `xspec.coverage.enabled` | Value `true` to enable [code coverage](Code-Coverage). **Optional**: the default value is `false`. |
-| `xspec.coverage.html` | File path of the coverage report HTML. **Optional**: the default value is `[XSpec test file name without suffix]-coverage.html` file in the directory specified by `xspec.dir` property. |
-| `xspec.schematron.preprocessor.step1` | File path of an XSLT for the 1st step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec. |
-| `xspec.schematron.preprocessor.step2` | File path of an XSLT for the 2nd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec. |
-| `xspec.schematron.preprocessor.step3` | File path of an XSLT for the 3rd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec. |
+| Name                                  | Description                                                                                                                                                                                                                                                                                               |
+| :------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xspec.xml`                           | Name of XSpec test file. **Required**.                                                                                                                                                                                                                                                                    |
+| `test.type`                           | Value `t` (or `xslt`) if XSpec describes an XSLT file, `s` (or `schematron`) if XSpec describes a Schematron file, `q` (or `xquery`) if XSpec describes an XQuery file. **Optional**: the default value is `t`.                                                                                           |
+| `xspec.project.dir`                   | Folder in which XSpec is installed. **Optional**: the default value is the directory containing XSpec `build.xml` file.                                                                                                                                                                                   |
+| `clean.output.dir`                    | Value `true` to delete temporary files, value `false` to keep them. **Optional**: the default value is `false`.                                                                                                                                                                                           |
+| `xspec.fail`                          | Value `true` makes the build fail when one or more tests failed. **Optional**: the default value is `true`.                                                                                                                                                                                               |
+| `xspec.properties`                    | Location of Ant properties file for use by XSpec. Specify on the command line or in the calling build file since it's too late if you set this within the `xspec.properties` file. **Optional**: the default value is `xspec.properties` file in the directory specified by `xspec.project.dir` property. |
+| `xspec.dir`                           | Where to write the XSpec intermediate and result files. **Optional**: it defaults to a `xspec` directory created as a subdirectory of the directory containing the XSpec test file (i.e. as a subdirectory of the directory containing `xspec.xml`).                                                      |
+| `catalog`                             | Location of [XML catalog](XML-Catalog-support) file. **Optional**.                                                                                                                                                                                                                                        |
+| `saxon.custom.options`                | Command-line arguments passed to Saxon. For example, `-expand:off -val:lax`. This property takes effect only when running the test. It has no effect when compiling the test or formatting the test result. **Optional**.                                                                                 |
+| `xspec.result.html`                   | File path of the test result HTML. **Optional**: the default value is `[XSpec test file name without suffix]-result.html` file in the directory specified by `xspec.dir` property.                                                                                                                        |
+| `xspec.coverage.enabled`              | Value `true` to enable [code coverage](Code-Coverage). **Optional**: the default value is `false`.                                                                                                                                                                                                        |
+| `xspec.coverage.html`                 | File path of the coverage report HTML. **Optional**: the default value is `[XSpec test file name without suffix]-coverage.html` file in the directory specified by `xspec.dir` property.                                                                                                                  |
+| `xspec.schematron.preprocessor.step1` | File path of an XSLT for the 1st step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
+| `xspec.schematron.preprocessor.step2` | File path of an XSLT for the 2nd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
+| `xspec.schematron.preprocessor.step3` | File path of an XSLT for the 3rd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
 
 ## Additional jar libraries
 
 If these jar files are not available to Ant by default, their path must be set as [`-lib` option](https://ant.apache.org/manual/running.html#libs).
 
-| Jar | Description |
-|:-----|:------------|
-| Saxon | **Required**. |
+| Jar                                                                              | Description                                                                                |
+| :------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| Saxon                                                                            | **Required**.                                                                              |
 | [XML resolver](https://mvnrepository.com/artifact/xml-resolver/xml-resolver/1.2) | **Optional**: required only when running XSpec tests with the effective `catalog` property |
