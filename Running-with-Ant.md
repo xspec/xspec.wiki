@@ -96,26 +96,6 @@ ant -lib C:\path\to\saxon.jar ^
 
 This time the build completes successfully and the XSpec report shows the successful and failing tests.
 
-If you need to pass an XML catalog file, use the property option `-Dcatalog` with the location of the catalog file and add the path to the xml-resolver jar file:
-
-**Linux/macOS**
-
-```shell
-ant -lib /path/to/saxon.jar \
-    -lib /path/to/xml-resolver.jar \
-    -Dxspec.xml=tutorial/escape-for-regex.xspec \
-    -Dcatalog=/path/to/catalog.xml
-```
-
-**Windows**
-
-```winbatch
-ant -lib C:\path\to\saxon.jar ^
-    -lib C:\path\to\xml-resolver.jar ^
-    -Dxspec.xml=tutorial\escape-for-regex.xspec ^
-    -Dcatalog=C:\path\to\catalog.xml
-```
-
 ### Schematron options for the Ant build file
 
 The Ant build file can also be used to run [XSpec tests for Schematron](Getting-Started-with-XSpec-and-Schematron). For example, to run the XSpec test for the Schematron file available in the tutorial directory, go to the directory where `build.xml` is located and run:
@@ -138,7 +118,7 @@ ant -lib C:\path\to\saxon.jar ^
 
 The only difference with the XSLT version is the `test.type` option set to `s` which allows to run a test for a Schematron file.
 
-As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests and the option `-Dcatalog` and the path to the XML resolver to pass an XML catalog file. For other options, see the list of [useful properties](#useful-properties).
+As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [useful properties](#useful-properties).
 
 ### Running XQuery tests on Ant
 
@@ -250,7 +230,7 @@ The useful properties are listed below.
 | `xspec.fail`                          | Value `true` makes the build fail when one or more tests failed. **Optional**: the default value is `true`.                                                                                                                                                                                               |
 | `xspec.properties`                    | Location of Ant properties file for use by XSpec. Specify on the command line or in the calling build file since it's too late if you set this within the `xspec.properties` file. **Optional**: the default value is `xspec.properties` file in the directory specified by `xspec.project.dir` property. |
 | `xspec.dir`                           | Where to write the XSpec intermediate and result files. **Optional**: it defaults to a `xspec` directory created as a subdirectory of the directory containing the XSpec test file (i.e. as a subdirectory of the directory containing `xspec.xml`).                                                      |
-| `catalog`                             | Location of [XML catalog](XML-Catalog-support) file. **Optional**.                                                                                                                                                                                                                                        |
+| `catalog`                             | [XML Catalog](XML-Catalog-support) files. **Optional**.                                                                                                                                                                                                                                                   |
 | `saxon.custom.options`                | Command-line arguments passed to Saxon. For example, `-expand:off -val:lax`. This property takes effect only when running the test. It has no effect when compiling the test or formatting the test result. **Optional**.                                                                                 |
 | `xspec.result.html`                   | File path of the test result HTML. **Optional**: the default value is `[XSpec test file name without suffix]-result.html` file in the directory specified by `xspec.dir` property.                                                                                                                        |
 | `xspec.coverage.enabled`              | Value `true` to enable [code coverage](Code-Coverage). **Optional**: the default value is `false`.                                                                                                                                                                                                        |
@@ -258,12 +238,3 @@ The useful properties are listed below.
 | `xspec.schematron.preprocessor.step1` | File path of an XSLT for the 1st step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
 | `xspec.schematron.preprocessor.step2` | File path of an XSLT for the 2nd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
 | `xspec.schematron.preprocessor.step3` | File path of an XSLT for the 3rd step of compiling a Schematron schema. **Optional**: the default value is adapted to the Schematron implementation bundled with XSpec.                                                                                                                                   |
-
-## Additional jar libraries
-
-If these jar files are not available to Ant by default, their path must be set as [`-lib` option](https://ant.apache.org/manual/running.html#libs).
-
-| Jar                                                                              | Description                                                                                |
-| :------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
-| Saxon                                                                            | **Required**.                                                                              |
-| [XML resolver](https://mvnrepository.com/artifact/xml-resolver/xml-resolver/1.2) | **Optional**: required only when running XSpec tests with the effective `catalog` property |
