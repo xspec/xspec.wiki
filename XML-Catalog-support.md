@@ -4,7 +4,7 @@ XSpec can use [OASIS XML Catalog](https://www.oasis-open.org/committees/tc_home.
 
 Using XML Catalogs with XSpec requires Apache XML Resolver jar:
 
-`http://central.maven.org/maven2/xml-resolver/xml-resolver/1.2/xml-resolver-1.2.jar`
+`https://repo1.maven.org/maven2/xml-resolver/xml-resolver/1.2/xml-resolver-1.2.jar`
 
 ## Specifying XML Catalog files
 
