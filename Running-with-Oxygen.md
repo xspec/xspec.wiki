@@ -8,11 +8,11 @@ Oxygen published a <a href="https://www.oxygenxml.com/events/2018/webinar_xspec_
 
 Sometimes you may want to run the latest version of XSpec instead of the built-in version. There are several ways to do that:
 
-* [Loading XSpec via Oxygen Add-on](#loading-xspec-via-oxygen-add-on)
-* [Loading XSpec via Oxygen Project](#loading-xspec-via-oxygen-project)
-* [Loading XSpec via Oxygen Global Preferences](#loading-xspec-via-oxygen-global-preferences)
-* [Configuring XSpec Transformation Scenario](#configuring-xspec-transformation-scenario)
-* [Overwriting the Built-In XSpec](#overwriting-the-built-in-xspec) (not recommended)
+- [Loading XSpec via Oxygen Add-on](#loading-xspec-via-oxygen-add-on)
+- [Loading XSpec via Oxygen Project](#loading-xspec-via-oxygen-project)
+- [Loading XSpec via Oxygen Global Preferences](#loading-xspec-via-oxygen-global-preferences)
+- [Configuring XSpec Transformation Scenario](#configuring-xspec-transformation-scenario)
+- [Overwriting the Built-In XSpec](#overwriting-the-built-in-xspec) (not recommended)
 
 Select one of them best suited to your needs.
 
@@ -48,14 +48,17 @@ To take this approach, you clone this repository and configure Oxygen [project l
 
 1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
-    Linux/macOS:
-    ```shell
-    git clone https://github.com/xspec/xspec.git /test/xspec
-    ```
-    Windows:
-    ```winbatch
-    git clone https://github.com/xspec/xspec.git C:\test\xspec
-    ```
+   Linux/macOS:
+
+   ```shell
+   git clone https://github.com/xspec/xspec.git /test/xspec
+   ```
+
+   Windows:
+
+   ```winbatch
+   git clone https://github.com/xspec/xspec.git C:\test\xspec
+   ```
 
 1. In Oxygen, open your existing project file, if you have one, or create a new project file by selecting **Project** - **New Project**.
 
@@ -79,14 +82,17 @@ To take this approach, you clone this repository and configure Oxygen [global op
 
 1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
-    Linux/macOS:
-    ```shell
-    git clone https://github.com/xspec/xspec.git /test/xspec
-    ```
-    Windows:
-    ```winbatch
-    git clone https://github.com/xspec/xspec.git C:\test\xspec
-    ```
+   Linux/macOS:
+
+   ```shell
+   git clone https://github.com/xspec/xspec.git /test/xspec
+   ```
+
+   Windows:
+
+   ```winbatch
+   git clone https://github.com/xspec/xspec.git C:\test\xspec
+   ```
 
 1. In Oxygen menu, select **Options** - **Preferences**.
 
@@ -108,15 +114,19 @@ To take this approach, you duplicate the built-in transformation scenario and sp
 
 1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
-    Linux/macOS:
-    ```shell
-    git clone https://github.com/xspec/xspec.git /test/xspec
-    ```
-    Windows:
-    ```winbatch
-    git clone https://github.com/xspec/xspec.git C:\test\xspec
-    ```
-    Make sure you now have `/test/xspec/build.xml` or `C:\test\xspec\build.xml`.
+   Linux/macOS:
+
+   ```shell
+   git clone https://github.com/xspec/xspec.git /test/xspec
+   ```
+
+   Windows:
+
+   ```winbatch
+   git clone https://github.com/xspec/xspec.git C:\test\xspec
+   ```
+
+   Make sure you now have `/test/xspec/build.xml` or `C:\test\xspec\build.xml`.
 
 1. In Oxygen, open your `.xspec` file.
 
