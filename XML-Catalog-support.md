@@ -12,6 +12,8 @@ When you specify XML Catalog files, their file paths may be absolute or relative
 
 Multiple XML Catalog files are separated by semicolons (`;`) regardless of operating system. Note that your shell may require putting a parameter in quotes (`"`) when it contains `;`.
 
+You can't specify a file system path and a URI at the same time.
+
 ## Examples
 
 The examples below use files that are available in the `test/catalog` folder in the GitHub repository.

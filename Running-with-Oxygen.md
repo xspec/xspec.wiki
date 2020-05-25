@@ -122,12 +122,15 @@ To take this approach, you duplicate the built-in transformation scenario and sp
 
 1. In the **Transformation Scenarios** pane, duplicate **Run XSpec Test**.
 
-1. In the **Options** tab of **Edit Ant Scenario** dialog, specify `/test/xspec` or `C:\test\xspec` in **Working 
-directory**.
+1. In the **Options** tab of **Edit Ant Scenario** dialog, specify `/test/xspec` or `C:\test\xspec` in **Working directory**.
 
 1. In the **Parameters** tab, set `xspec.project.dir` = `/test/xspec/` or `C:\test\xspec`.
 
 1. If the **catalog** parameter uses `${pdu}`, replace it with `${pd}`.
+
+   XSpec v2.x: You may want to discard the current value in **catalog** and just set `${xmlCatalogFilesList}`.
+
+1. XSpec v2.x: If the **catalog** parameter is `${xmlCatalogFilesList}`, the **catalog.is.uri** parameter must be `true`. If the parameter is missing, click **New** to add it.
 
 1. Depending on your Oxygen version, you may need to edit or add more [parameters](Running-with-Ant#useful-properties) such as `test.type` or `xspec.fail`.
 
