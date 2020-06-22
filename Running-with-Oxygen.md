@@ -46,7 +46,7 @@ This approach has a limited impact on your Oxygen environment. In this approach,
 
 To take this approach, you clone this repository and configure Oxygen [project level options](https://www.oxygenxml.com/doc/ug-editor/topics/preferences-storing.html) to load the cloned XSpec.
 
-1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 
@@ -80,7 +80,7 @@ This approach has a global impact on your Oxygen environment, and the latest ver
 
 To take this approach, you clone this repository and configure Oxygen [global options](https://www.oxygenxml.com/doc/ug-editor/topics/preferences-storing.html) to load the cloned XSpec.
 
-1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 
@@ -112,7 +112,7 @@ This approach has the least impact on your Oxygen environment. In this approach,
 
 To take this approach, you duplicate the built-in transformation scenario and specify an external XSpec to use with your copy of the transformation scenario.
 
-1. Clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 

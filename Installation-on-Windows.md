@@ -6,9 +6,7 @@ Make sure [requirements](requirements) are complete.
 
 For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C:\saxon`.
 
-1. Extract a source code archive file of [the latest release](https://github.com/xspec/xspec/releases/latest).
-
-   or alternatively clone the `master` branch of XSpec from GitHub:
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone the `master` branch of XSpec from GitHub:
 
    ```winbatch
    git clone https://github.com/xspec/xspec.git
