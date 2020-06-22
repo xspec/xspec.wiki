@@ -38,7 +38,9 @@ The following example taken from the XSpec project illustrates how to run XSpec 
    done
    ```
 
-   This shell script outputs the name of the successful XSpec test executed. If an XSpec fails, the script stops, provides the name of the failing test and output the error message stored in the log file `result.log`
+   This shell script outputs the name of the successful XSpec test executed. If an XSpec fails, the script stops, provides the name of the failing test and output the error message stored in the log file `result.log`.
+
+   Note that this `run-xspec-tests.sh` is only for illustration purposes. It is not only very slow but also error-prone. For more serious purposes, consider using [Ant](Running-with-Ant).
 
 3. Push to your GitHub repository the following files:
 
