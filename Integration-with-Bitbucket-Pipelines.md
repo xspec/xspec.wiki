@@ -17,7 +17,6 @@ The following example illustrates how to run XSpec tests in a Pipelines build fo
               - mkdir -p /tmp/xspec/saxon 
               - export SAXON_CP=/tmp/xspec/saxon/saxon9he.jar
               - wget -O ${SAXON_CP} http://central.maven.org/maven2/net/sf/saxon/Saxon-HE/9.7.0-14/Saxon-HE-9.7.0-14.jar
-              - chmod +x ${SAXON_CP}
               # script
               - cd src/test
               - echo "execute XSpec unit tests"
