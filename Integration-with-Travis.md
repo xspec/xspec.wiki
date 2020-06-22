@@ -14,7 +14,7 @@ The following example taken from the XSpec project illustrates how to run XSpec 
      - wget -O ${SAXON_CP} http://central.maven.org/maven2/net/sf/saxon/Saxon-HE/9.7.0-14/Saxon-HE-9.7.0-14.jar
 
    script:
-     - cd /tmp/xspec/test
+     - cd test
      - echo "execute XSpec unit tests"
      - ./run-xspec-tests.sh
    ```
