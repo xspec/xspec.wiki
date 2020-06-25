@@ -4,7 +4,7 @@
 
 ## Run an XSpec test with XProc
 
-In order to run XSpec tests with XProc an XProc implementation needs to be installed. [XML Calabash](http://xmlcalabash.com/) is used here as an example and the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)) is employed to run the XSpec tests with XProc.
+In order to run XSpec tests with XProc an XProc implementation needs to be installed. [XML Calabash](http://xmlcalabash.com/) is used here as an example and the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)) is employed to run the XSpec tests with XProc. Harnesses for some other XQuery processors including BaseX are [available](https://github.com/xspec/xspec/tree/master/src/harnesses).
 
 1. Download the zip file of [XML Calabash latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g. ```/tmp/xmlcalabash``` for Linux/MacOS or ```C:\xmlcalabash``` for Windows). Make sure you download the zip file as libraries are required (using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.  
 
