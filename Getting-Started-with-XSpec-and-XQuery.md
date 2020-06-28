@@ -1,6 +1,6 @@
 ## Introduction
 
-This page demonstrates how to get started with XSpec and XQuery.  It runs through a tutorial that executes an XSpec test for XQuery.  The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xq](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xq).
+This page demonstrates how to get started with XSpec and XQuery.  It runs through a tutorial that executes an XSpec test for XQuery.  The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xqm](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xqm).
 
 ## Requirements
 
@@ -48,7 +48,7 @@ Open the HTML report at `tutorial/xspec/xquery-tutorial-result.html` with your f
 ## Dive into the XSpec Test for XQuery
 Now that you have successfully executed your first XSpec test for XQuery, let's analyze the XQuery and the XSpec test so that you can learn how to write your own tests. 
 
-[xquery-tutorial.xq](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xq) contains the following XQuery function:
+[xquery-tutorial.xqm](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xqm) contains the following XQuery function:
 
 ```XQuery
 module namespace functx = "http://www.functx.com";
@@ -70,7 +70,7 @@ The function is taken from [funtcx.com](http://www.functx.com) and takes a strin
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" 
                xmlns:functx="http://www.functx.com"
                query="http://www.functx.com" 
-               query-at="xquery-tutorial.xq">
+               query-at="xquery-tutorial.xqm">
 
   <x:scenario label="Calling function capitalize-first">
     <x:call function="functx:capitalize-first">
