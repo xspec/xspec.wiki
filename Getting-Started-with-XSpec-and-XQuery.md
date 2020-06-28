@@ -1,6 +1,6 @@
 ## Introduction
 
-This page demonstrates how to get started with XSpec and XQuery.  It runs through a tutorial that executes an XSpec test for XQuery.  The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xqm](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xqm).
+This page demonstrates how to get started with XSpec and XQuery. It runs through a tutorial that executes an XSpec test for XQuery. The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xqm](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xqm).
 
 ## Requirements
 
@@ -11,19 +11,21 @@ Make sure that XSpec is installed correctly by running the help message at the e
 
 ## Run Your First XSpec Test for XQuery
 
-Navigate to your XSpec directory (e.g., `~/xspec/`for Mac/Linux or `C:\xspec\` for Windows) and run the XSpec test for XQuery with this command: 
+Navigate to your XSpec directory (e.g., `~/xspec/`for Mac/Linux or `C:\xspec\` for Windows) and run the XSpec test for XQuery with this command:
 
 For Mac/Linux:
+
 ```bash
 bin/xspec.sh -q tutorial/xquery-tutorial.xspec
 ```
 
 For Windows:
+
 ```winbatch
 bin\xspec.bat -q tutorial\xquery-tutorial.xspec
 ```
 
-Note that you invoke the XSpec script with `-q` option against the *test*, not the XQuery. The output in the command line should be similar to this:
+Note that you invoke the XSpec script with `-q` option against the _test_, not the XQuery. The output in the command line should be similar to this:
 
 ```
 Saxon script not found, invoking JVM directly instead.
@@ -44,9 +46,9 @@ Open the HTML report at `tutorial/xspec/xquery-tutorial-result.html` with your f
 
 ![XSpec HTML Report for XQuery](images/xqueryreport.png "XSpec HTML Report for XQuery")
 
-
 ## Dive into the XSpec Test for XQuery
-Now that you have successfully executed your first XSpec test for XQuery, let's analyze the XQuery and the XSpec test so that you can learn how to write your own tests. 
+
+Now that you have successfully executed your first XSpec test for XQuery, let's analyze the XQuery and the XSpec test so that you can learn how to write your own tests.
 
 [xquery-tutorial.xqm](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xqm) contains the following XQuery function:
 
@@ -61,15 +63,15 @@ declare function functx:capitalize-first
  } ;
 ```
 
-The function is taken from [funtcx.com](http://www.functx.com) and takes a string as its argument. The first character of the string passed to the function is capitalized and concatenated to the rest of the string. Finally, the new string with the first character capitalized is returned to the calling method. 
+The function is taken from [funtcx.com](http://www.functx.com) and takes a string as its argument. The first character of the string passed to the function is capitalized and concatenated to the rest of the string. Finally, the new string with the first character capitalized is returned to the calling method.
 
 [xquery-tutorial.xspec](https://github.com/xspec/xspec/tree/master/tutorial/xquery-tutorial.xspec) contains the following XSpec test for testing the correct behaviour of the XQuery function:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" 
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
                xmlns:functx="http://www.functx.com"
-               query="http://www.functx.com" 
+               query="http://www.functx.com"
                query-at="xquery-tutorial.xqm">
 
   <x:scenario label="Calling function capitalize-first">
@@ -84,6 +86,6 @@ The function is taken from [funtcx.com](http://www.functx.com) and takes a strin
 </x:description>
 ```
 
-The XQuery file to test is linked to the XSpec test in `x:description` via the attribute `query-at`. Note also the attribute `query` which references the namespace of the module used in the XQuery file. 
+The XQuery file to test is linked to the XSpec test in `x:description` via the attribute `query-at`. Note also the attribute `query` which references the namespace of the module used in the XQuery file.
 
-The XSpec test invokes the XQuery function via `x:call function="functx:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &#8212; i.e., the string `Hello` &#8212; is contained in the `select` attribute of the  `x:expect` element.
+The XSpec test invokes the XQuery function via `x:call function="functx:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &#8212; i.e., the string `Hello` &#8212; is contained in the `select` attribute of the `x:expect` element.
