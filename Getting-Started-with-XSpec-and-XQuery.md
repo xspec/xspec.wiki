@@ -88,4 +88,4 @@ The function is taken from [funtcx.com](http://www.functx.com) and takes a strin
 
 The XQuery file to test is linked to the XSpec test in `x:description` via the attribute `query-at`. Note also the attribute `query` which references the namespace of the module used in the XQuery file.
 
-The XSpec test invokes the XQuery function via `x:call function="functx:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &#8212; i.e., the string `Hello` &#8212; is contained in the `select` attribute of the `x:expect` element.
+The XSpec test invokes the XQuery function via `x:call function="functx:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &mdash; i.e., the string `Hello` &mdash; is contained in the `select` attribute of the `x:expect` element.
