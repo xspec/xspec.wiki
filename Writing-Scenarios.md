@@ -83,7 +83,7 @@ The `x:param` elements can specify node values in the same way as the `x:context
 </x:scenario>
 ```
 
-will result in the call `eg:capital-case('an example string', false())`, as will the following:
+will result in the function call `eg:capital-case('an example string', true())`, as will the following:
 
 ```xml
 <x:scenario label="when capitalising a string">
