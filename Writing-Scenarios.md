@@ -229,7 +229,7 @@ then these match. If the expected result is:
 <p>Some other para</p>
 ```
 
-then they don't. For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/xspec-three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/xspec-three-dots-result.html).
+then they don't. For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/three-dots-result.html).
 
 To specify an arbitrary XPath test, use the `test` attribute on `x:expect`. For example:
 
