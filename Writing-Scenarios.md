@@ -511,8 +511,6 @@ In both cases, `<test>` is expanded:
 
 (`@x:expand-text` is removed.)
 
-TVT has not been implemented yet for XQuery.
-
 ## Whitespace-only Text Nodes
 
 By default, XSpec discards whitespace-only text nodes when loading user-specified content such as `x:param`.
