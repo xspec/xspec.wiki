@@ -1,4 +1,4 @@
-<a href="https://maven.apache.org" target="_blank">Apache Maven</a> is a build automation tool to manage a project's build, reporting and documentation. 
+<a href="https://maven.apache.org" target="_blank">Apache Maven</a> is a build automation tool to manage a project's build, reporting and documentation.
 
 Maven plugin for running XSpec tests as part of a build is available at [the XSpec org repository](https://github.com/xspec/xspec-maven-plugin-1) (a fork of <a href="http://github.com/adamretter/xspec-maven-plugin" target="_blank">Adam's now inactive one</a>). Another implementation is available at <a href="http://github.com/daisy/xspec-maven-plugin" target="_blank">Daisy's</a>.
 
@@ -23,7 +23,7 @@ For example, with this `pom.xml`
             </snapshots>
         </repository>
     </repositories>
-    
+
     <build>
         <plugins>
             <plugin>
@@ -84,13 +84,13 @@ $ ant -buildfile target/dependency/xspec-2.0-SNAPSHOT/build.xml -projecthelp
 Buildfile: .../target/dependency/xspec-2.0-SNAPSHOT/build.xml
 
     Usage:
-    
+
       * Command-line
           https://github.com/xspec/xspec/wiki/Running-with-Ant
-          
+
       * Oxygen XSLT transformation scenario
           https://github.com/xspec/xspec/wiki/Running-with-Oxygen
-  
+
 Main targets:
 
  xspec  Generates the result of XSpec tests
