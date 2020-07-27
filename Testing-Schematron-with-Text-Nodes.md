@@ -3,6 +3,7 @@
 Suppose you have this Schematron schema containing `<sch:rule context="text()">`:
 
 **test.sch**
+
 ```xml
 <sch:schema queryBinding="xslt2" xmlns:sch="http://purl.oclc.org/dsdl/schematron">
     <sch:pattern>
@@ -17,6 +18,7 @@ Suppose you have this Schematron schema containing `<sch:rule context="text()">`
 And suppose you test it with this XSpec:
 
 **test1.xspec**
+
 ```xml
 <x:description schematron="test.sch" xmlns:x="http://www.jenitennison.com/xslt/xspec">
     <x:scenario focus="test this framework" label="above-mentioned">
@@ -44,16 +46,17 @@ report above-mentioned info /conbody[1]/p[1]/text()[1]
 passed: 0 / pending: 0 / failed: 2 / total: 2
 ```
 
-They fail, because [the *skeleton* Schematron implementation](https://github.com/Schematron/schematron) bundled with XSpec does not visit text nodes by default:
+They fail, because [the _skeleton_ Schematron implementation](https://github.com/Schematron/schematron) bundled with XSpec does not visit text nodes by default:
 
-* [*Default value for the "only-child-elements" parameter*](https://github.com/Schematron/schematron/issues/45)
-* [*Default value for the "visit-text" parameter*](https://github.com/Schematron/schematron/issues/46)
+- [_Default value for the "only-child-elements" parameter_](https://github.com/Schematron/schematron/issues/45)
+- [_Default value for the "visit-text" parameter_](https://github.com/Schematron/schematron/issues/46)
 
 ## Setting global parameters for Schematron to visit text nodes
 
-To make `<sch:rule context="text()">` work, you need to tell the *skeleton* Schematron implementation to visit text nodes:
+To make `<sch:rule context="text()">` work, you need to tell the _skeleton_ Schematron implementation to visit text nodes:
 
 **test2.xspec**
+
 ```xml
 <x:description schematron="test.sch" xmlns:x="http://www.jenitennison.com/xslt/xspec">
     <x:param name="only-child-elements">false</x:param>
@@ -73,7 +76,7 @@ To make `<sch:rule context="text()">` work, you need to tell the *skeleton* Sche
 
 Note that this revised XSpec has two global parameters (`/x:description/x:param`). They are passed to the Schematron implementation.
 
-This time the *skeleton* Schematron implementation visits text nodes and the 1st `expect-report` is now successful:
+This time the _skeleton_ Schematron implementation visits text nodes and the 1st `expect-report` is now successful:
 
 ```console
 C:\test>xspec.bat -s test2.xspec
@@ -85,11 +88,11 @@ report above-mentioned info /conbody[1]/p[1]/text()[1]
 passed: 1 / pending: 0 / failed: 1 / total: 2
 ```
 
-The 2nd `expect-report` still fails, because it has `@location` and the *skeleton* Schematron implementation cannot handle `@location` with text nodes.
+The 2nd `expect-report` still fails, because it has `@location` and the _skeleton_ Schematron implementation cannot handle `@location` with text nodes.
 
 ## Using another implementation of Schematron
 
-To make `@location` work with text nodes, you have to fix the *skeleton* Schematron implementation privately or use another implementation of Schematron.
+To make `@location` work with text nodes, you have to fix the _skeleton_ Schematron implementation privately or use another implementation of Schematron.
 
 For example, you can use another Schematron implementation called [SchXslt](https://github.com/schxslt/schxslt):
 
