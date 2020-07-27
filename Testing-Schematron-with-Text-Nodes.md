@@ -51,7 +51,7 @@ They fail, because [the *skeleton* Schematron implementation](https://github.com
 
 ## Setting global parameters for Schematron to visit text nodes
 
-To get `<sch:rule context="text()">` work, you need to tell the *skeleton* Schematron implementation to visit text nodes:
+To make `<sch:rule context="text()">` work, you need to tell the *skeleton* Schematron implementation to visit text nodes:
 
 **test2.xspec**
 ```xml
@@ -89,7 +89,7 @@ The 2nd `expect-report` still fails, because it has `@location` and the *skeleto
 
 ## Using another implementation of Schematron
 
-To get `@location` work with text nodes, you have to fix the *skeleton* Schematron implementation privately or use another implementation of Schematron.
+To make `@location` work with text nodes, you have to fix the *skeleton* Schematron implementation privately or use another implementation of Schematron.
 
 For example, you can use another Schematron implementation called [SchXslt](https://github.com/schxslt/schxslt):
 

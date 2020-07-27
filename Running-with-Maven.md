@@ -14,7 +14,7 @@ For example, with this `pom.xml`
 
 ```xml
     <repositories>
-        <!-- Added to get XSpec 2.0-SNAPSHOT, can be removed when 2.0 stable is released -->
+        <!-- Added to get the 2.0-SNAPSHOT of XSpec. Can be removed when the 2.0 stable is released -->
         <repository>
             <id>ossrh-snapshot</id>
             <url>http://oss.sonatype.org/content/repositories/snapshots</url>
