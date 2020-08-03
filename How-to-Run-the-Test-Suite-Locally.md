@@ -335,13 +335,50 @@ Instead of running the script, you can run the test suite on oXygen.
   ```winbatch
   test\run-xspec-tests-ant.cmd -Dthread.count=1
   ```
-* (Only for Windows) If you want to start Bats tests from a specific case and skip all its preceding cases, you can set its case number as the first parameter of `run-bats.cmd`:
-   ```console
-   C:\xspec>test\run-bats.cmd 88
-   === START TEST CASES ================================================
-   CASE #88: Trace listener should not hardcode output dir #655
-   ...
-   ...PASS
-   CASE #89: x:like errors
-   ...
-   ```
+* If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` (requires Bats v1.2.0+) or `run-bats.cmd`:
+
+  __Linux/macOS__
+  
+  ```console
+  $ test/run-bats.sh --filter "CUSTOM|HOME"
+   ✓ XSPEC_HOME 
+   ✓ XSPEC_HOME is not a directory 
+   ✓ XSPEC_HOME seems to be corrupted 
+   ✓ SAXON_CP has precedence over SAXON_HOME 
+   ✓ invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar 
+   ✓ invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS 
+   ✓ invoking xspec for XQuery with SAXON_CUSTOM_OPTIONS 
+  
+  7 tests, 0 failures
+  ```
+  
+  __Windows__
+  
+  ```console
+  C:\xspec>test\run-bats.cmd --filter "CUSTOM|HOME"
+  7 test case(s) (Filter: "CUSTOM|HOME")
+  === START TEST CASES ================================================
+  CASE #1: XSPEC_HOME
+  ...
+  ...PASS
+  CASE #2: XSPEC_HOME is not a directory
+  ...
+  ...PASS
+  CASE #3: XSPEC_HOME seems to be corrupted
+  ...
+  ...PASS
+  CASE #4: SAXON_CP has precedence over SAXON_HOME
+  ...
+  ...PASS
+  CASE #5: invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar
+  ...
+  ...PASS
+  CASE #6: invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS
+  ...
+  ...PASS
+  CASE #7: invoking xspec for XQuery with SAXON_CUSTOM_OPTIONS
+  ...
+  ...PASS
+  === END TEST CASES ==================================================
+  EXIT_CODE=0
+  ```
