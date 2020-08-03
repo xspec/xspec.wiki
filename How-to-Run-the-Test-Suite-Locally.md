@@ -1,4 +1,4 @@
-XSpec is automatically tested via GitHub Actions, Travis CI, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the master branch. Contributors can also run the test suite locally before submitting a pull request, this usually avoids breaking tests and speeds up the review process. 
+XSpec is automatically tested via GitHub Actions, Travis CI, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the master branch. Contributors can also run the test suite locally before submitting a pull request, this usually avoids breaking tests and speeds up the review process.
 
 ## Contents
 
@@ -327,33 +327,34 @@ Instead of running the script, you can run the test suite on oXygen.
 </details>
 
 ## Tips
-* Windows virtual machines for various hypervisers including [VirtualBox](https://www.virtualbox.org/) are available for testing. They are valid for 90 days and can be downloaded at the [Microsoft website](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/).
-* Do not try to run all the test suite commands in parallel in multiple shell windows, as the commands can interfere with each other.
-* Do not press Ctrl+c before the tests finish running. That could cause intermediate files to remain in your workspace, which could cause your next test run to fail.
-* If you have in-progress test files with file names ending with `.xspec`, they might get run as part of the test suite. If you expect them to fail and don't want those failures to interfere with the test suite results, you can mark failing scenarios as pending or rename the files to avoid ending with `.xspec`.
-* By default, [XSpec tests](#xspec-tests) and [End-to-end tests](#end-to-end-tests) are multi-threaded. Multi-threading may intermingle the Ant log of different tests. To run the tests sequentially and get a straight log, specify `thread.count=1`:
+
+- Windows virtual machines for various hypervisers including [VirtualBox](https://www.virtualbox.org/) are available for testing. They are valid for 90 days and can be downloaded at the [Microsoft website](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/).
+- Do not try to run all the test suite commands in parallel in multiple shell windows, as the commands can interfere with each other.
+- Do not press Ctrl+c before the tests finish running. That could cause intermediate files to remain in your workspace, which could cause your next test run to fail.
+- If you have in-progress test files with file names ending with `.xspec`, they might get run as part of the test suite. If you expect them to fail and don't want those failures to interfere with the test suite results, you can mark failing scenarios as pending or rename the files to avoid ending with `.xspec`.
+- By default, [XSpec tests](#xspec-tests) and [End-to-end tests](#end-to-end-tests) are multi-threaded. Multi-threading may intermingle the Ant log of different tests. To run the tests sequentially and get a straight log, specify `thread.count=1`:
   ```winbatch
   test\run-xspec-tests-ant.cmd -Dthread.count=1
   ```
-* If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` (requires Bats v1.2.0+) or `run-bats.cmd`:
+- If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` (requires Bats v1.2.0+) or `run-bats.cmd`:
 
-  __Linux/macOS__
-  
+  **Linux/macOS**
+
   ```console
   $ test/run-bats.sh --filter "CUSTOM|HOME"
-   ✓ XSPEC_HOME 
-   ✓ XSPEC_HOME is not a directory 
-   ✓ XSPEC_HOME seems to be corrupted 
-   ✓ SAXON_CP has precedence over SAXON_HOME 
-   ✓ invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar 
-   ✓ invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS 
-   ✓ invoking xspec for XQuery with SAXON_CUSTOM_OPTIONS 
-  
+   ✓ XSPEC_HOME
+   ✓ XSPEC_HOME is not a directory
+   ✓ XSPEC_HOME seems to be corrupted
+   ✓ SAXON_CP has precedence over SAXON_HOME
+   ✓ invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar
+   ✓ invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS
+   ✓ invoking xspec for XQuery with SAXON_CUSTOM_OPTIONS
+
   7 tests, 0 failures
   ```
-  
-  __Windows__
-  
+
+  **Windows**
+
   ```console
   C:\xspec>test\run-bats.cmd --filter "CUSTOM|HOME"
   7 test case(s) (Filter: "CUSTOM|HOME")
