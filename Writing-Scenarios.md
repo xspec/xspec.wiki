@@ -111,7 +111,7 @@ You can also use the `@select` attribute on `<x:param>` and nest the content of 
 </x:scenario>
 ```
 
-In this case, the function parameter is `<b><c>Text</c></b>` (type `element(b)`). Also note that the [whitespace-only text nodes](#whitespace-only-text-nodes) are discarded.
+In this case, the function parameter is `<b><c>Text</c></b>` (type `element(b)`). Also note that the [whitespace-only text nodes](Whitespace-only-Text-Nodes) are discarded.
 
 If you specify no `@select`
 

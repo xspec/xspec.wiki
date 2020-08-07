@@ -144,7 +144,7 @@ Grey `\t`, `\n`, `\r` and <code>&#x2423;</code> characters represent whitespace 
 
 Note that this notation is applied only to *whitespace-only* text nodes. It is not applied to usual text nodes containing non-whitespace characters.
 
-XSpec handles whitespace-only text nodes in special ways. See [Whitespace-only Text Nodes](Writing-Scenarios#whitespace-only-text-nodes) for details.
+XSpec handles whitespace-only text nodes in special ways. See [Whitespace-only Text Nodes](Whitespace-only-Text-Nodes) for details.
 
 </details>
 
