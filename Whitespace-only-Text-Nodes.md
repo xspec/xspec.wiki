@@ -13,10 +13,13 @@ In this example
 XSpec keeps a whitespace-only text node intact only when one of the following conditions is met:
 
 - Its nearest ancestor element with `@xml:space` has `@xml:space="preserve"`. For example,
+
   ```xml
   <x:context xml:space="preserve"><span>&#x09;&#x0A;&#x0D;&#x20;</span></x:context>
   ```
+
 - Its parent element name is specified in `/x:description/@preserve-space`. For example,
+
   ```xml
   <x:description preserve-space="code pre">
   ...
@@ -24,34 +27,43 @@ XSpec keeps a whitespace-only text node intact only when one of the following co
       <pre>&#x09;&#x0A;&#x0D;&#x20;</pre>
     </x:param>
   ```
+
 - Its parent element is `x:text`. For example,
+
   ```xml
   <x:expect label="Expects a whitespace-only text node">
     <x:text>&#x09;&#x0A;&#x0D;&#x20;</x:text>
   </x:expect>
   ```
+
 - It's in a document loaded via `@href`. For example,
 
   ```xml
   <x:param href="space.xml" />
   ```
 
-  - To control whitespace-only text nodes in a document loaded via `@href`, you can use a Saxon-specific URI query parameter, `strip-space`. For example,
+## Controlling Whitespace-only Text Nodes Loaded via `@href`
 
-    ```xml
-    <x:param href="space.xml?strip-space=yes" />
-    ```
+XSpec keeps whitespace-only text nodes intact when they are in a document loaded via `@href`. You may want to remove some or all of them. There is more than one way to do it.
 
-    By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, `RECOGNIZE_URI_QUERY_PARAMETERS`. To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
+### Remove whitespace-only text nodes transparently at a lower level
 
-    Linux/macOS
+You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 
-    ```shell
-    export SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
-    ```
+```xml
+<x:param href="space.xml?strip-space=yes" />
+```
 
-    Windows
+By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, `RECOGNIZE_URI_QUERY_PARAMETERS`. To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
 
-    ```winbatch
-    set SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
-    ```
+Linux/macOS
+
+```shell
+export SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
+```
+
+Windows
+
+```winbatch
+set SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
+```
