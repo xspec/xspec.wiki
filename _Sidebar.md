@@ -19,6 +19,7 @@
 - [[Code Coverage]]
 - [[XML Catalog support]]
 - [[Environment Variables]]
+- [[Testing Dynamic Errors]]
 - [[Understanding Test Results]]
 
 **XQuery**
