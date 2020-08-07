@@ -67,3 +67,5 @@ Windows
 ```winbatch
 set SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
 ```
+
+Unfortunately the `RECOGNIZE_URI_QUERY_PARAMETERS` option does not work side by side with [XML Catalog](XML-Catalog-support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
