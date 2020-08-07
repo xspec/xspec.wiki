@@ -13,6 +13,9 @@
 - [[Getting Started]]
 - [[Writing Scenarios]]
 - [[Running Scenarios]]
+
+**Advanced Topics**
+
 - [[Code Coverage]]
 - [[XML Catalog support]]
 - [[Environment Variables]]
