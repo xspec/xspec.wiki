@@ -9,7 +9,7 @@
 - [Focusing Your Efforts](#focusing-your-efforts)
 - [Global Parameters](#global-parameters)
 - [XSpec Variables](#xspec-variables)
-- [Attributes in Content](#attributes-in-content)
+- [Attribute Value Templates](#attribute-value-templates)
 - [Text Value Templates](#text-value-templates)
 
 ## Introduction
@@ -451,7 +451,7 @@ Here is an example showing several references to XSpec variables. The example as
 
 Due to inheritance, you can refer to any XSpec variables that are defined in the same scenario, an ancestor scenario, or at the top level.
 
-## Attributes in Content
+## Attribute Value Templates
 
 Attribute values in user content (such as `x:param` and `x:context`) work as [AVT](https://www.w3.org/TR/xslt20/#attribute-value-templates).
 
