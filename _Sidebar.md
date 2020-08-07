@@ -1,46 +1,54 @@
 **Intro**
-* [[What is XSpec]]?
+
+- [[What is XSpec]]?
 
 **Installation**
-* [[Requirements]]
-* [[Installation on Mac and Linux]]
-* [[Installation on Windows]]
+
+- [[Requirements]]
+- [[Installation on Mac and Linux]]
+- [[Installation on Windows]]
 
 **Getting Started**
-* [[Getting Started]]
-* [[Writing Scenarios]]
-* [[Running Scenarios]]
-* [[Code Coverage]]
-* [[XML Catalog support]]
-* [[Environment Variables]]
-* [[Understanding Test Results]]
+
+- [[Getting Started]]
+- [[Writing Scenarios]]
+- [[Running Scenarios]]
+- [[Code Coverage]]
+- [[XML Catalog support]]
+- [[Environment Variables]]
+- [[Understanding Test Results]]
 
 **XQuery**
-* [[Getting Started with XSpec and XQuery]]
-* [[Running with BaseX]]
+
+- [[Getting Started with XSpec and XQuery]]
+- [[Running with BaseX]]
 
 **Schematron**
-* [[Getting Started with XSpec and Schematron]]
-* [[Writing Scenarios for Schematron]]
-* [[Testing Schematron with Text Nodes]]
+
+- [[Getting Started with XSpec and Schematron]]
+- [[Writing Scenarios for Schematron]]
+- [[Testing Schematron with Text Nodes]]
 
 **Tools Integration**
-* [[Running with Oxygen]]
-* [[Running with Ant]]
-* [[Running with Maven]]
-* [[Running with Emacs]]
-* [[Running with XProc]]
+
+- [[Running with Oxygen]]
+- [[Running with Ant]]
+- [[Running with Maven]]
+- [[Running with Emacs]]
+- [[Running with XProc]]
 
 **Continuous Integration**
-* [[Integration with Jenkins]]
-* [[Integration with Travis]]
-* [[Integration with TeamCity]]
-* [[Integration with Bitbucket Pipelines]]
+
+- [[Integration with Jenkins]]
+- [[Integration with Travis]]
+- [[Integration with TeamCity]]
+- [[Integration with Bitbucket Pipelines]]
 
 **Under the hood**
-* [[How XSpec works]]
-* [[Release Workflow]]
-* [[Deploy XSpec artifact to Maven Central]]
-* [[How to Run the Test Suite Locally]]
-* [[Presentations and demos on XSpec]]
-* [[Related Projects]]
+
+- [[How XSpec works]]
+- [[Release Workflow]]
+- [[Deploy XSpec artifact to Maven Central]]
+- [[How to Run the Test Suite Locally]]
+- [[Presentations and demos on XSpec]]
+- [[Related Projects]]
