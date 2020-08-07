@@ -21,6 +21,7 @@
 - [[Environment Variables]]
 - [[Whitespace-only Text Nodes]]
 - [[Testing Dynamic Errors]]
+- [[Integrating Your Own Test Helpers]]
 - [[Understanding Test Results]]
 
 **XQuery**
