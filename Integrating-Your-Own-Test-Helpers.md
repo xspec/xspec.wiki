@@ -43,7 +43,7 @@ and use it in `x:expect/@test`:
 
 XSLT ignores `x:helper[@query]`. XQuery ignores `x:helper[empty(@query)]`. You cannot use XSLT helpers from XQuery, and vice versa.
 
-The test runner imports your specified helper modules after importing the test target module. This means that your helper modules become integrated parts of the testing environment:
+The test runner imports your helper modules after importing the test target module. In consequence, your helper modules become integral parts of the testing environment:
 
 - Helper templates are applied to the context set up by `x:context` (in case of [matching scenarios](Writing-Scenarios#matching-scenarios))
 
