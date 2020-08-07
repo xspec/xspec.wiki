@@ -19,6 +19,7 @@
 - [[Code Coverage]]
 - [[XML Catalog support]]
 - [[Environment Variables]]
+- [[Whitespace-only Text Nodes]]
 - [[Testing Dynamic Errors]]
 - [[Understanding Test Results]]
 
