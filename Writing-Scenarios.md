@@ -223,7 +223,7 @@ and the expected result is given as:
 
 then these match. If the expected result is:
 
-```
+```xml
 <p>Some other para</p>
 ```
 
