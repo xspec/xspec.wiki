@@ -11,6 +11,7 @@ Make sure that XSpec is installed correctly by running the help message at the e
 Using [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat) or [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh), use the ```-s``` option to specify a unit test for Schematron and give the path to the XSpec file. The demo examples in the [tutorial folder](https://github.com/xspec/xspec/tree/master/tutorial/schematron) can be run as follows.
 
 For Windows:
+
 ```winbatch
 bin\xspec.bat -s tutorial\schematron\demo-01.xspec
 bin\xspec.bat -s tutorial\schematron\demo-02-PhaseA.xspec
@@ -20,6 +21,7 @@ bin\xspec.bat -s tutorial\schematron\demo-04.xspec
 ```
 
 For Mac/Linux:
+
 ```bash
 bin/xspec.bat -s tutorial/schematron/demo-01.xspec
 bin/xspec.bat -s tutorial/schematron/demo-02-PhaseA.xspec
@@ -29,6 +31,7 @@ bin/xspec.bat -s tutorial/schematron/demo-04.xspec
 ```
 
 Test results will be written to `tutorial\schematron\xspec` (or `tutorial/schematron/xspec` for Mac/Linux) as:
+
 ```
 demo-01-result.html
 demo-02-PhaseA-result.html
@@ -54,7 +57,7 @@ Parameters that are specified in the `x:param` elements are passed into the Sche
 <x:param name="phase">thephase</x:param>
 ```
 
-Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](https://github.com/xspec/xspec/wiki/Writing-Scenarios#nesting-scenarios), shared, [focused, or pending](https://github.com/xspec/xspec/wiki/Writing-Scenarios#focusing-your-efforts).
+Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Writing-Scenarios#nesting-scenarios), shared, [focused, or pending](Writing-Scenarios#focusing-your-efforts).
 
 ```xml
 <x:scenario label="description">
