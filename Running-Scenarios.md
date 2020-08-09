@@ -24,7 +24,7 @@ bin\xspec.bat my-tests.xspec
 
 If you prefer, you can run XSpec with [Ant](Running-with-Ant) and [Maven](Running-with-Maven).
 
-You can also use XProc for which you need to use the harness corresponding to your target processor and language. The target processor is the processor to run the tests (e.g. BaseX, eXist, MarkLogic, Saxon, or Zorba) and the target language is XSLT or XQuery. For instance, [saxon-xslt-harness.xproc](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) runs XSLT test suites using Saxon and [ml-xquery-harness.xproc](https://github.com/xspec/xspec/blob/master/src/harnesses/marklogic/ml-xquery-harness.xproc) sends them to MarkLogic in order to be evaluated. For example, to run XSpec via XProc using Saxon:
+You can also use XProc for which you need to use the harness corresponding to your target processor and language. The target processor is the processor to run the tests (e.g. BaseX, eXist, MarkLogic, or Saxon) and the target language is XSLT or XQuery. For instance, [saxon-xslt-harness.xproc](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) runs XSLT test suites using Saxon and [ml-xquery-harness.xproc](https://github.com/xspec/xspec/blob/master/src/harnesses/marklogic/ml-xquery-harness.xproc) sends them to MarkLogic in order to be evaluated. For example, to run XSpec via XProc using Saxon:
 
 ```
 java com.xmlcalabash.drivers.Main -i source=my-tests.xspec saxon-xslt-harness.xproc
