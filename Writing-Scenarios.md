@@ -3,7 +3,7 @@
 - [Introduction](#introduction)
 - [Matching Scenarios](#matching-scenarios)
 - [Function Scenarios](#function-scenarios)
-- [Named Scenarios](#named-scenarios)
+- [Named Template Scenarios](#named-template-scenarios)
 - [Expectations](#expectations)
 - [Nesting Scenarios](#nesting-scenarios)
 - [Focusing Your Efforts](#focusing-your-efforts)
@@ -33,7 +33,7 @@ Scenarios fall into four main types:
 
 - [matching scenarios](#matching-scenarios) describe the result of applying templates to a node in a particular mode (and with particular parameters)
 - [function scenarios](#function-scenarios) describe the results of calling a particular function with particular arguments
-- [named scenarios](#named-scenarios) describe the results of calling a particular named template with particular parameters
+- [named template scenarios](#named-template-scenarios) describe the results of calling a particular named template with particular parameters
 - Schematron scenarios, covered in [Writing Scenarios for Schematron](Writing-Scenarios-for-Schematron)
 
 ## Matching Scenarios
@@ -153,7 +153,7 @@ If you want to specify the document node, specify so in `@select`
 
 and then the parameter is a document node containing `<a><b><c>Text</c></b></a>` (type `document-node(element(a))`). Specifying `select="self::document-node()"` also results in the same parameter.
 
-## Named Scenarios
+## Named Template Scenarios
 
 Named template scenarios are similar to function scenarios except that the `x:call` element takes a `template` attribute rather than a `function` attribute, and the `x:param` elements within it must have a `name` attribute that supplies the name of the parameter. These parameters can also have a `tunnel` attribute to indicate a tunnel parameter. For example:
 
@@ -275,7 +275,7 @@ Depending on the result, the context item (`.`) in the `test` attribute may not 
 
 ## Nesting Scenarios
 
-You can nest scenarios inside each other. The nested scenarios inherit the context or call from its ancestor scenarios. All the scenarios in a particular tree have to be of the same type (matching, function or named). Usually only the lowest level of the scenarios will contain any expectations. Here's an example:
+You can nest scenarios inside each other. The nested scenarios inherit the context or call from its ancestor scenarios. All the scenarios in a particular tree have to be of the same type (matching, function or named template). Usually only the lowest level of the scenarios will contain any expectations. Here's an example:
 
 ```xml
 <x:scenario label="when creating a table">
@@ -365,7 +365,7 @@ Using focus is a good way of working through one particular scenario, but once y
 
 ## Global Parameters
 
-You can put `x:param` elements at the top level of the XSpec description document (as a child of the `x:description` element). These effectively override any global parameters or variables that you have declared in your stylesheet. They are set in just the same way as setting parameters when testing [named templates](#named-scenarios) or [functions](#function-scenarios).
+You can put `x:param` elements at the top level of the XSpec description document (as a child of the `x:description` element). These effectively override any global parameters or variables that you have declared in your stylesheet. They are set in just the same way as setting parameters when testing [named templates](#named-template-scenarios) or [functions](#function-scenarios).
 
 With the current implementation, it isn't possible to have different scenarios use different values for global parameters. Testing is made easier if you declare local parameters on any templates or functions that use global parameters; these can default to the value of the global parameter, but be set explicitly when testing. For example, if `$tableClass` is a global parameter, you might do the following to enable the full testing of the `createTable` template:
 
