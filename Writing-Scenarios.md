@@ -9,6 +9,7 @@
 - [Focusing Your Efforts](#focusing-your-efforts)
 - [Global Parameters](#global-parameters)
 - [XSpec Variables](#xspec-variables)
+- [Selecting Nodes](#selecting-nodes)
 - [Attribute Value Templates](#attribute-value-templates)
 - [Text Value Templates](#text-value-templates)
 
@@ -95,65 +96,7 @@ will result in the function call `eg:capital-case('an example string', true())`,
 </x:scenario>
 ```
 
-You can also use the `@select` attribute on `<x:param>` and nest the content of the context inside to provide a specific data context to the function:
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param select="/a/b">
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
-
-    <x:expect label="it should return the name of the child element" select="'c'"/>
-</x:scenario>
-```
-
-In this case, the function parameter is `<b><c>Text</c></b>` (type `element(b)`). Also note that the [whitespace-only text nodes](Whitespace-only-Text-Nodes) are discarded.
-
-If you specify no `@select`
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param>
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
-
-    <x:expect label="it should return the name of the child element" select="'b'"/>
-</x:scenario>
-```
-
-the parameter is `<a><b><c>Text</c></b></a>` (type `element(a)`).
-
-If you want to specify the document node, specify so in `@select`
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param select="/">
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
-
-    <x:expect label="it should return the name of the child element" select="'a'"/>
-</x:scenario>
-```
-
-and then the parameter is a document node containing `<a><b><c>Text</c></b></a>` (type `document-node(element(a))`). Specifying `select="self::document-node()"` also results in the same parameter.
+Like [`x:context` element](#matching-scenarios), you can use `@href` and `@select` attributes and embed XML within `x:param`.
 
 ## Named Template Scenarios
 
@@ -453,7 +396,69 @@ Here is an example showing several references to XSpec variables. The example as
 
 Due to inheritance, you can refer to any XSpec variables that are defined in the same scenario, an ancestor scenario, or at the top level.
 
-## Attribute Value Templates
+## Selecting Nodes
+
+You can use the `@select` attribute on `x:param`, `x:variable`, `x:context` and `x:expect` elements to select a specific node:
+
+```xml
+<x:scenario label="When passing a node to function get-child-element-name">
+    <x:call function="eg:get-child-element-name">
+        <x:param select="/a/b">
+            <a>
+                <b>
+                    <c>Text</c>
+                </b>
+            </a>
+        </x:param>
+    </x:call>
+
+    <x:expect label="it should return the name of the child element" select="'c'"/>
+</x:scenario>
+```
+
+In this case, the function parameter is `<b><c>Text</c></b>` (type `element(b)`). Also note that the [whitespace-only text nodes](Whitespace-only-Text-Nodes) are discarded.
+
+If you specify no `@select`
+
+```xml
+<x:scenario label="When passing a node to function get-child-element-name">
+    <x:call function="eg:get-child-element-name">
+        <x:param>
+            <a>
+                <b>
+                    <c>Text</c>
+                </b>
+            </a>
+        </x:param>
+    </x:call>
+
+    <x:expect label="it should return the name of the child element" select="'b'"/>
+</x:scenario>
+```
+
+the parameter is `<a><b><c>Text</c></b></a>` (type `element(a)`).
+
+If you want to specify the document node, specify so in `@select`
+
+```xml
+<x:scenario label="When passing a node to function get-child-element-name">
+    <x:call function="eg:get-child-element-name">
+        <x:param select="/">
+            <a>
+                <b>
+                    <c>Text</c>
+                </b>
+            </a>
+        </x:param>
+    </x:call>
+
+    <x:expect label="it should return the name of the child element" select="'a'"/>
+</x:scenario>
+```
+
+and then the parameter is a document node containing `<a><b><c>Text</c></b></a>` (type `document-node(element(a))`). Specifying `select="self::document-node()"` also results in the same parameter.
+
+# Attribute Value Templates
 
 Attribute values in user content (such as `x:param` and `x:context`) work as [AVT](https://www.w3.org/TR/xslt20/#attribute-value-templates).
 
