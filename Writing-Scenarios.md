@@ -63,6 +63,8 @@ The second method is related to the concept of a <a href="http://en.wikipedia.or
 </x:scenario>
 ```
 
+A big difference between the methods lies in how [whitespace-only text nodes](Whitespace-only-Text-Nodes) are handled. With the first method (`x:context/@href`), whitespace-only text nodes are kept. With the second method (`x:context/node()`), whitespace-only text nodes are discarded.
+
 The `x:context` element can also have a `mode` attribute that supplies the mode to apply templates in.
 
 ## Function Scenarios
