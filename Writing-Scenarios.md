@@ -89,6 +89,18 @@ The `x:param` element in `x:context` supplies a parameter to apply templates wit
 </x:scenario>
 ```
 
+`x:param` can also have a `tunnel` attribute to indicate a tunnel parameter:
+
+```xml
+<x:scenario label="when processing a para element with a tunnel 'indent' parameter">
+   <x:context>
+      <x:param name="indent" select="'2'" tunnel="yes" />
+      <para>...</para>
+   </x:context>
+   ...
+</x:scenario>
+```
+
 ## Function Scenarios
 
 Function scenarios hold a `x:call` element with a `function` attribute whose content is a qualified name that is the same as the qualified name of the function you want to call. The `x:call` element should hold a number of `x:param` elements, one for each of the arguments to the function.
@@ -121,7 +133,7 @@ Like [`x:context` element](#matching-scenarios), you can use `@href` and `@selec
 
 ## Named Template Scenarios
 
-Named template scenarios are similar to function scenarios except that the `x:call` element takes a `template` attribute rather than a `function` attribute, and the `x:param` elements within it must have a `name` attribute that supplies the name of the parameter. These parameters can also have a `tunnel` attribute to indicate a tunnel parameter. For example:
+Named template scenarios are similar to function scenarios except that the `x:call` element takes a `template` attribute rather than a `function` attribute, and the `x:param` elements within it must have a `name` attribute that supplies the name of the parameter. For example:
 
 ```xml
 <x:scenario label="when creating a table with two columns containing three values">
