@@ -133,7 +133,12 @@ Like [`x:context` element](#matching-scenarios), you can use `@href` and `@selec
 
 ## Named Template Scenarios
 
-Named template scenarios are similar to [function scenarios](#function-scenarios) except that the `x:call` element takes a `template` attribute rather than a `function` attribute, and the `x:param` elements within it must have a `name` attribute that supplies the name of the parameter. For example:
+Named template scenarios are similar to [function scenarios](#function-scenarios) except that
+
+- the `x:call` element takes a `template` attribute rather than a `function` attribute
+- the `x:param` elements within `x:call` must have a `name` attribute that supplies the name of the parameter
+
+For example:
 
 ```xml
 <x:scenario label="when creating a table with two columns containing three values">
