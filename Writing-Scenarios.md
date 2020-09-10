@@ -116,7 +116,7 @@ Named template scenarios are similar to function scenarios except that the `x:ca
 </x:scenario>
 ```
 
-In fact, you can use `x:param` in the same way within the `x:context` element in matching scenarios.
+In fact, you can use `x:param` in the same way within the `x:context` element in [matching scenarios](#matching-scenarios).
 
 ## Expectations
 
