@@ -141,20 +141,32 @@ Named template scenarios are similar to [function scenarios](#function-scenarios
 For example:
 
 ```xml
-<x:scenario label="when creating a table with two columns containing three values">
-   <x:call template="createTable">
-      <x:param name="nodes">
-         <value>A</value>
-         <value>B</value>
-         <value>C</value>
-      </x:param>
-      <x:param name="cols" select="2"/>
+<x:scenario label="when capitalising a string">
+   <x:call template="capital-case">
+      <x:param name="input-string" select="'an example string'"/>
+      <x:param name="each-word" select="true()"/>
    </x:call>
    ...
 </x:scenario>
 ```
 
-In fact, you can use `x:param` in the same way within the `x:context` element in [matching scenarios](#matching-scenarios).
+Optionally you can provide a context item (`x:context` element) in which the named template is called:
+
+```xml
+<x:scenario label="Creating a two-column table when the context node is a 'data' element containing three 'value' elements">
+   <x:context>
+      <data>
+         <value>A</value>
+         <value>B</value>
+         <value>C</value>
+      </data>
+   </x:context>
+   <x:call template="createTable" />
+      <x:param name="cols" select="2"/>
+   </x:call>
+   ...
+</x:scenario>
+```
 
 ## Expectations
 
