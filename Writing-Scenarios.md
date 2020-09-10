@@ -71,7 +71,7 @@ The `x:context` element can also have a `mode` attribute that supplies the mode 
 
 Function scenarios hold a `x:call` element with a `function` attribute whose content is a qualified name that is the same as the qualified name of the function you want to call. The `x:call` element should hold a number of `x:param` elements, one for each of the arguments to the function.
 
-The `x:param` elements can specify node values in the same way as the `x:context` element gets set (described above), or simply by giving a `select` attribute which holds an XPath that specifies the value. You can specify a `name` or `position` attribute for each of the `x:param` elements; if you don't, the order in which they're specified will determine the order in which they're given in the function call. For example:
+The `x:param` elements can specify node values in the same way as the [`x:context` element](#matching-scenarios) gets set, or simply by giving a `select` attribute which holds an XPath that specifies the value. You can specify a `name` or `position` attribute for each of the `x:param` elements; if you don't, the order in which they're specified will determine the order in which they're given in the function call. For example:
 
 ```xml
 <x:scenario label="when capitalising a string">
