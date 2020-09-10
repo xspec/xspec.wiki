@@ -414,7 +414,7 @@ After defining a variable, you can refer to it by name (prefixed with `$`) in XP
 
 - `select` attribute in `x:context`, `x:param`, `x:expect`, and `x:variable`
 - `test` attribute in `x:expect`
-- An attribute value template in user content, such as `<x:context><mycontext role="{$myv:myvariable}"/></x:context>`
+- An [attribute value template](#attribute-value-templates) in user content, such as `<x:context><mycontext role="{$myv:myvariable}"/></x:context>`
 
 Here is an example showing several references to XSpec variables. The example assumes you have declared namespaces (with prefixes `my` for code, `myv` for XSpec variables, and `db` for elements in the XML content), defined the `my:select-figure` function, and created a suitable `mydoc.xml` XML document with a section containing several child `figure` elements.
 
