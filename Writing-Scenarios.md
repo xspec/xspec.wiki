@@ -77,6 +77,17 @@ The `x:context` element can also have a `mode` attribute that supplies the mode 
 </x:scenario>
 ```
 
+The `x:param` element in `x:context` supplies a parameter to apply templates with:
+
+```xml
+<x:scenario label="when processing a para element with an 'indent' parameter">
+   <x:context>
+      <x:param name="indent" select="'2'" />
+      <para>...</para>
+   </x:context>
+   ...
+</x:scenario>
+```
 
 ## Function Scenarios
 
