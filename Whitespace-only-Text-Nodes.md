@@ -2,37 +2,40 @@
 
 When XSpec compares the actual result and the expected result, all nodes are considered as significant. Whitespace-only text nodes are _not_ ignored.
 
-tested.xsl (Note that the `p` element has no inner indentation.)
+tested.xsl (Note that the constructed `body` element will have no whitespace-only text nodes (unless it is serialized with indentation and then reloaded).)
 
 ```xsl
 <xsl:stylesheet exclude-result-prefixes="#all" version="3.0"
    xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-   <xsl:template as="element(p)" name="construct-p">
-      <p><span>abc</span></p>
+   <xsl:template as="element(body)" name="construct-body">
+      <body>
+         <p>abc</p>
+      </body>
    </xsl:template>
 </xsl:stylesheet>
+
 ```
 
-expected.xml (The `p` element has indentation.)
+expected.xml (Note that this `body` element was serialized with indentation.)
 
 ```xml
-<p>
-   <span>abc</span>
-</p>
+<body>
+   <p>abc</p>
+</body>
 ```
 
 test.xspec
 
 ```xml
 <x:description stylesheet="tested.xsl" xmlns:x="http://www.jenitennison.com/xslt/xspec">
-   <x:scenario label="Calling p constructor template">
-      <x:call template="construct-p" />
-      <x:expect href="expected.xml" label="Expect p" select="p" />
+   <x:scenario label="Calling body constructor template">
+      <x:call template="construct-body" />
+      <x:expect label="Expect body" href="expected.xml" select="body" />
    </x:scenario>
 </x:description>
 ```
 
-The result of this `x:expect` is Failure, because of differences between the actual result (`<p><span>abc</span></p>`) and the expected result (`<p>&#x0A;&#x20;&#x20;&#x20;<span>abc</span>&#x0A;</p>`).
+The result of this `x:expect` is Failure, because of differences between the actual result (`<body><p>abc</p></body>`) and the expected result (`<body>&#x0A;&#x20;&#x20;&#x20;<p>abc</p>&#x0A;</body>`).
 
 Whitespace-only text nodes in the comparison report are represented as [grey `\t`, `\n`, `\r` and `␣` characters](Understanding-Test-Results#whitespace-only-text-node).
 
