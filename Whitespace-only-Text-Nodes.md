@@ -1,3 +1,43 @@
+## Comparing the actual result and the expected result containing whitespace-only text nodes
+
+When XSpec compares the actual result and the expected result, all nodes are considered as significant. Whitespace-only text nodes are _not_ ignored.
+
+tested.xsl (Note that the `p` element has no inner indentation.)
+
+```xsl
+<xsl:stylesheet exclude-result-prefixes="#all" version="3.0"
+   xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+   <xsl:template as="element(p)" name="construct-p">
+      <p><span>abc</span></p>
+   </xsl:template>
+</xsl:stylesheet>
+```
+
+expected.xml (The `p` element has indentation.)
+
+```xml
+<p>
+   <span>abc</span>
+</p>
+```
+
+test.xspec
+
+```xml
+<x:description stylesheet="tested.xsl" xmlns:x="http://www.jenitennison.com/xslt/xspec">
+   <x:scenario label="Calling p constructor template">
+      <x:call template="construct-p" />
+      <x:expect href="expected.xml" label="Expect p" select="p" />
+   </x:scenario>
+</x:description>
+```
+
+The result of this `x:expect` is Failure, because of differences between the actual result (`<p><span>abc</span></p>`) and the expected result (`<p>&#x0A;&#x20;&#x20;&#x20;<span>abc</span>&#x0A;</p>`).
+
+Whitespace-only text nodes in the comparison report are represented as [grey `\t`, `\n`, `\r` and `␣` characters](Understanding-Test-Results#whitespace-only-text-node).
+
+## Loading user-specified content containing whitespace-only text nodes
+
 By default, XSpec discards whitespace-only text nodes when loading user-specified content such as `x:param`.
 
 In this example
@@ -60,16 +100,24 @@ You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 
 By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, `RECOGNIZE_URI_QUERY_PARAMETERS`. To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
 
-Linux/macOS
+- Command line
 
-```shell
-export SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
-```
+  Linux/macOS
 
-Windows
+  ```shell
+  export SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
+  ```
 
-```winbatch
-set SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
-```
+  Windows
 
-Unfortunately the `RECOGNIZE_URI_QUERY_PARAMETERS` option does not work side by side with [XML Catalog](XML-Catalog-support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
+  ```winbatch
+  set SAXON_CUSTOM_OPTIONS=--recognize-uri-query-parameters:true
+  ```
+
+- Ant
+
+  ```shell
+  ant ... -Dsaxon.custom.options=--recognize-uri-query-parameters:true ...
+  ```
+
+Unfortunately the `RECOGNIZE_URI_QUERY_PARAMETERS` option (`--recognize-uri-query-parameters` command line parameter) does not work side by side with [XML Catalog](XML-Catalog-support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
