@@ -1,0 +1,87 @@
+XSpec v2.0 introduced a new feature which is controlled by `/x:description/@run-as`.
+
+When `@run-as` does not exist or it is `@run-as="import"`, XSpec behaves in the same way as its earlier versions:
+
+- XSpec imports the tested stylesheet with `xsl:import`.
+- XSpec invokes the tested templates and functions directly.
+
+When `@run-as="external"`, XSpec changes its way of handling the tested stylesheet:
+
+- XSpec does not import the tested stylesheet.
+- XSpec invokes the tested templates and functions indirectly via `fn:transform()`.
+
+`@run-as="external"` is currently an **experimental** feature and subject to change. Any feedback is welcome.
+
+`@run-as="external"` is only for XSLT. `@run-as` is ignored on XQuery.
+
+## Use Cases
+
+`@run-as="external"` will help when you need to
+
+- test an XSLT package
+- test with a source node or test a full transformation ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ))
+- test with a static parameter (`/x:description/x:param/@static`)
+- specify a Saxon configuration per scenario
+
+## Using This Feature
+
+Set `/x:description/@run-as` = `external`.
+
+Examples can be found in [`test/external_*.xspec`](https://github.com/xspec/xspec/search?q=filename%3Aexternal+extension%3Axspec+path%3A%2Ftest&type=code).
+
+## Caveats
+
+Do not think that `@run-as="external"` is universally better just because it's newer. You might find that some of your existing tests cannot use this option.
+
+- You can't test components in a package unless they are exposed or are made accessible via another component.
+  - Note in particular that functions are not exposed by default even if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`). If the test uses `x:call/@function` with functions that don't declare any visibility, the test will issue an error like `XTDE0041: Cannot invoke function foo#1 externally, because it is not public`.
+  - To test private components, you may want to
+    - wrap them in an explicit package and expose them [using `xsl:expose`](https://stackoverflow.com/q/57198992), if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`).
+    - temporarily change their visibility [using static parameters](https://github.com/xspec/xspec/issues/1017#issuecomment-663959484), if they are in an explicit package.
+- In XPath expressions in XSpec files (`x:expect/@select` etc.), you can't access variables and functions defined in the tested stylesheet.
+- Saxon 9.8.0.8 or later is required, because of a breaking change in `vendor-options` of `fn:transform()`.
+
+## Global Context Item
+
+The global context item is a context item where global `xsl:param` and `xsl:variable` are evaluated.
+
+When `@run-as` does not exist or it is `@run-as="import"`, the global context item is [always absent](Writing-Scenarios#global-context-item).
+
+When `@run-as=external`, every XSpec scenario has a different global context item depending on how the tested component is invoked:
+
+### _apply-templates_ invocation (`x:context` without `x:call[@template]`)
+
+- If `x:context` is a single node, the root node of the `x:context` tree becomes the global context item.
+- If `x:context` is not a single node, the global context item is absent.
+
+### _call-template_ invocation (`x:call[@template]`)
+
+- If `x:call` is preceded by `x:context`, the template is invoked once for each item in `x:context`. Each item in `x:context` is the global context item of each invocation.
+- If `x:call` is not preceded by `x:context`, the global context item is absent.
+
+### _call-function_ invocation (`x:call[@function]`)
+
+- The global context item is absent.
+
+## XSpec Global Parameters and Variables
+
+### XSpec global parameters (`/x:description/x:param`)
+
+They take effect in the tested stylesheet. (Their corresponding global `xsl:param` must be declared in the tested stylesheet.)
+
+### XSpec global variables (`/x:description/x:variable`)
+
+They do not take effect in the tested stylesheet. They can be used only in XPath expressions in XSpec files (`x:expect/@select` etc.)
+
+## Saxon Configuration
+
+For your convenience, `$x:saxon-config` declared by `x:variable` is passed to `fn:transform()` as `QName('http://saxon.sf.net/', 'configuration')` of `vendor-options`.
+
+Note:
+
+- On Saxon 9.9.1.6 or less, URI in `$x:saxon-config` may need to be absolute due to a Saxon [bug](https://saxonica.plan.io/issues/4471).
+- When you use `$x:saxon-config`, the tested stylesheet can't call a function passed as a parameter. ([example](https://github.com/xspec/xspec/issues/762#issuecomment-607489027))
+
+## Code Coverage
+
+[Code Coverage](Code-Coverage) does not support `xsl:use-package`. Stylesheets specified by `xsl:use-package` do not appear in the coverage report.

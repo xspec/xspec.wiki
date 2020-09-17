@@ -22,6 +22,7 @@
 - [[Whitespace-only Text Nodes]]
 - [[Testing Dynamic Errors]]
 - [[Integrating Your Own Test Helpers]]
+- [[External Transformation]]
 - [[Understanding Test Results]]
 
 **XQuery**
