@@ -1,4 +1,3 @@
-
 ## Colors in Diff
 
 <!-- https://github.com/xspec/xspec/pull/662#pullrequestreview-301002574 -->
@@ -35,7 +34,7 @@
 
 ## `Expected Result` and `Expecting`
 
-`x:expect/@test` has dual functions depending on whether it's `xs:boolean` or not.  Reflecting its duality, the right-hand side of the test result is either **Expected Result** or **Expecting**.
+`x:expect/@test` has dual functions depending on whether it's `xs:boolean` or not. Reflecting its duality, the right-hand side of the test result is either **Expected Result** or **Expecting**.
 
 <details>
 <summary>Details</summary>
@@ -51,7 +50,6 @@
 For the details about `@test` duality, see [Expectations](Writing-Scenarios#expectations).
 
 </details>
-
 
 <details>
 <summary>Examples</summary>

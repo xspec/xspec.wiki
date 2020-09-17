@@ -1,9 +1,10 @@
 ## Introduction
 
-[BaseX](http://basex.org/) is an open source XML database engine and XPath/XQuery 3.1 processor. BaseX can be run as [standalone](http://docs.basex.org/wiki/Standalone_Mode), [web application](http://docs.basex.org/wiki/Web_Application), [database server](http://docs.basex.org/wiki/Database_Server), [GUI application](http://docs.basex.org/wiki/Graphical_User_Interface), etc. 
+[BaseX](http://basex.org/) is an open source XML database engine and XPath/XQuery 3.1 processor. BaseX can be run as [standalone](http://docs.basex.org/wiki/Standalone_Mode), [web application](http://docs.basex.org/wiki/Web_Application), [database server](http://docs.basex.org/wiki/Database_Server), [GUI application](http://docs.basex.org/wiki/Graphical_User_Interface), etc.
 
 ## Dependencies
-In order to run XSpec tests with BaseX an XProc implementation needs to be installed first. [XML Calabash](http://xmlcalabash.com/) is used here as an example, follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows). 
+
+In order to run XSpec tests with BaseX an XProc implementation needs to be installed first. [XML Calabash](http://xmlcalabash.com/) is used here as an example, follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows).
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
@@ -66,6 +67,7 @@ To run XSpec with BaseX server using its RESTful API, run XProc just like [the s
 * Instead of `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
 
 For Linux/MacOS:
+
 ```bash
 java -cp ~/xml/xmlcalabash/xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main \
      -i source=tutorial/xquery-tutorial.xspec \
@@ -79,6 +81,7 @@ java -cp ~/xml/xmlcalabash/xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Mai
 ```
 
 For Windows:
+
 ```winbatch
 java -cp C:\xmlcalabash\xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main ^
      -i source=tutorial/xquery-tutorial.xspec ^

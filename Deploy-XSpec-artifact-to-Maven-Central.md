@@ -1,4 +1,4 @@
-Here are the instructions to set up and deploy an XSpec artifact to Maven Central for the first time. 
+Here are the instructions to set up and deploy an XSpec artifact to Maven Central for the first time.
 
 [@cirulls](https://github.com/cirulls/) has already done this setup on his machine to release previous versions of XSpec so the only command to execute prior to a release is:
 
@@ -6,14 +6,14 @@ Here are the instructions to set up and deploy an XSpec artifact to Maven Centra
 mvn -Prelease deploy
 ```
 
-After the successful completion of the command, the new artifact should appear within few minutes under [repo1.maven.org](https://repo1.maven.org/maven2/io/xspec/xspec/) and within few hours under 
-[search.maven.org](https://search.maven.org/search?q=g:io.xspec%20AND%20a:xspec&core=gav). 
+After the successful completion of the command, the new artifact should appear within few minutes under [repo1.maven.org](https://repo1.maven.org/maven2/io/xspec/xspec/) and within few hours under
+[search.maven.org](https://search.maven.org/search?q=g:io.xspec%20AND%20a:xspec&core=gav).
 
 ## Instructions for first time setup
 
-[@cirulls](https://github.com/cirulls/) can help other contributors to do this setup for future releases (as the setup contains secrets it cannot be shared on GitHub).  
+[@cirulls](https://github.com/cirulls/) can help other contributors to do this setup for future releases (as the setup contains secrets it cannot be shared on GitHub).
 
-The POM file to deploy the XSpec artifact to Maven Central is located [here](https://github.com/xspec/xspec/blob/master/pom.xml). 
+The POM file to deploy the XSpec artifact to Maven Central is located [here](https://github.com/xspec/xspec/blob/master/pom.xml).
 
 Note that you cannot deploy directly to Maven Central and you have to deploy first to another repository which will be automatically synchronized with Maven Central. For example, use [https://oss.sonatype.org](https://oss.sonatype.org), create an account there to get a login and password.
 
@@ -130,6 +130,5 @@ mvn -Prelease org.sonatype.plugins:nexus-staging-maven-plugin:staging:release
 ```
 
 or use the Nexus web application to convert you artifact to a release.
-
 
 _This article is translated and adapted from @cmarchand [original article in French](http://blog.oxiane.com/2016/08/31/deployer-son-artifact-sur-maven-central/)._
