@@ -5,7 +5,6 @@
 - [Running XSpec's Ant build file from the command line](#running-xspecs-ant-build-file-from-the-command-line)
 - [Using Ant to run multiple XSpec tests](#using-ant-to-run-multiple-xspec-tests)
 - [Useful Properties](#useful-properties)
-- [Additional jar libraries](#additional-jar-libraries)
 
 ## Introduction
 
