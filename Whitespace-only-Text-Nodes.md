@@ -101,7 +101,7 @@ You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 <x:param href="space.xml?strip-space=yes" />
 ```
 
-By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, `RECOGNIZE_URI_QUERY_PARAMETERS`. To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
+By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, [`RECOGNIZE_URI_QUERY_PARAMETERS`](https://www.saxonica.com/documentation/index.html#!configuration/config-features). To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
 
 - Command line
 
