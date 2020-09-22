@@ -52,7 +52,7 @@ The test runner imports your helper modules after importing the test target modu
   - For example, if you want to change the behavior of the test target for the purposes of unit testing, you can write some templates in a helper stylesheet and override the test target stylesheet. That's exactly the same as what you usually do using `xsl:import`.
   - Make sure your helper module fulfills only a specific and limited purpose. Otherwise, your helper may produce adverse side effects on the behavior of the test target and make your tests misleading. Likewise, the test target may also have side effects on your helper and you may need to protect the helper against it ([example](https://github.com/xspec/xspec/blob/d490d5ed50f871061c1ebb7e6037ccf8d2d3735e/tutorial/helper/ws-only-text/test-helper.xsl#L21-L24)).
 
-`x:helper` is a rather new feature and its details are subject to change. Any feedback is welcome.
+`x:helper` is a rather new feature (v2.0) and its details are subject to change. Any feedback is welcome.
 
 ### Helper XSLT Packages
 
