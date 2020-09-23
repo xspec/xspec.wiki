@@ -19,6 +19,7 @@ tested.xsl (Note that the constructed `body` element will have no whitespace-onl
 expected.xml (Note that this `body` element was serialized with indentation.)
 
 ```xml
+<?xml version="1.0" encoding="UTF-8"?>
 <body>
   <p>abc</p>
 </body>
@@ -39,21 +40,21 @@ The result of this `x:expect` is Failure, because of differences between the act
 
 Whitespace-only text nodes in the comparison report are represented as [grey `\t`, `\n`, `\r` and `␣` characters](Understanding-Test-Results#whitespace-only-text-node).
 
-## Loading user-specified content containing whitespace-only text nodes
+## Loading embedded XML containing whitespace-only text nodes
 
-By default, XSpec discards whitespace-only text nodes when loading user-specified content such as `x:param`.
+XSpec discards whitespace-only text nodes when loading embedded XML.
 
-In this example
+In this example XSpec
 
 ```xml
-<x:param name="p">
+<x:param name="span">
   <span>&#x09;&#x0A;&#x0D;&#x20;</span>
 </x:param>
 ```
 
-`$p` is not `&#x0A;&#x20;&#x20;<span>&#x09;&#x0A;&#x0D;&#x20;</span>&#x0A;` but `<span/>`.
+`$span` is not `&#x0A;&#x20;&#x20;<span>&#x09;&#x0A;&#x0D;&#x20;</span>&#x0A;` but `<span/>`.
 
-XSpec keeps a whitespace-only text node intact only when one of the following conditions is met:
+A whitespace-only text node in embedded XML is kept intact only when one of the following conditions is met:
 
 - Its nearest ancestor element with `@xml:space` has `@xml:space="preserve"`. For example,
 
@@ -79,17 +80,43 @@ XSpec keeps a whitespace-only text node intact only when one of the following co
   </x:expect>
   ```
 
-- It's in a document loaded via `@href`. For example,
+## Loading external XML containing whitespace-only text nodes
 
-  ```xml
-  <x:param href="space.xml" />
-  ```
+XSpec keeps whitespace-only text nodes intact when loading external XML. For example,
 
-## Controlling Whitespace-only Text Nodes Loaded via `@href`
+XSpec
 
-XSpec keeps whitespace-only text nodes intact when they are in a document loaded via `@href`. You may want to remove some or all of them. There is more than one way to do it.
+```xml
+<x:param name="href" href="body.xml" />
+<x:param name="doc" select="doc('.../body.xml')" />
+```
 
-### Remove whitespace-only text nodes after loading a document
+body.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<body>
+  <p>abc</p>
+</body>
+```
+
+`$href` and `$doc` are not `<body><p>abc</p></body>` but `<body>&#x0A;&#x20;&#x20;<p>abc</p>&#x0A;</body>`.
+
+`x:*/@xml:space` and `/x:description/@preserve-space` have no effect on external XML. For example, this XSpec has no effect on whitespace-only text nodes in `body.xml`:
+
+```xml
+<x:description preserve-space="p">
+  ...
+  <x:param name="href" href="body.xml" xml:space="default" />
+  <x:param name="doc" select="doc('.../body.xml')" xml:space="default" />
+  ...
+```
+
+## Controlling whitespace-only text nodes in external XML
+
+You may want to remove some or all of whitespace-only text nodes when they are in external XML. There is more than one way to do it.
+
+### Remove whitespace-only text nodes after loading external XML
 
 You can write a [test helper](Integrating-Your-Own-Test-Helpers) function and use it in `@select`. For example, see [`tutorial/helper/ws-only-text/`](https://github.com/xspec/xspec/tree/master/tutorial/helper/ws-only-text).
 
