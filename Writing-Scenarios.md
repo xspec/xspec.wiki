@@ -173,78 +173,92 @@ Optionally you can provide a context item (`x:context` element) in which the nam
 
 Each scenario can have one or more "expectations": things that should be true of the result of the function or template invocation described by the scenario. Each expectation is specified with an `x:expect` element. The `label` attribute on the `x:expect` element gives a human-readable description of the expectation.
 
-There are two main kinds of expectations:
+There are three ways of describing expectations in `x:expect`:
 
-- a value that the result should match, which may be
-  - an atomic value
-  - an XML snippet
-- an arbitrary XPath test that should be true of the result
+- Describe only the expected result.
+  - XSpec compares it with the actual result.
+- Describe the expected result and filter the actual result.
+  - XSpec compares the described expected result with the filtered actual result.
+- Describe an `xs:boolean` XPath expression.
+  - Your XPath expression determines whether the test is Success (`xs:boolean` true) or Failure (`xs:boolean` false).
 
-To specify an atomic value, use the `select` attribute on the `x:expect` element. For example:
+### Describing only the expected result
 
-```xml
-<x:scenario label="when capitalising a string">
-   <x:call function="eg:capital-case">
-      <x:param select="'an example string'"/>
-      <x:param select="true()"/>
-   </x:call>
-   <x:expect label="it should capitalise every word in the string" select="'An Example String'"/>
-</x:scenario>
-```
+If you describe only the expected result, XSpec compares it with the actual result. If they are deep-equal, the test is Success.
 
-To specify some XML, put it within the `x:expect` element. For example:
+You can use `@select`, embedded XML and `@href` (external XML) to describe the expected result:
 
-```xml
-<x:scenario label="when processing a para element">
-   <x:context>
-      <para>...</para>
-   </x:context>
-   <x:expect label="it should produce a p element">
-      <p>...</p>
-   </x:expect>
-</x:scenario>
-```
+- Only `@select`
 
-One thing to note here is that when comparing the actual result with the expected result, three dots in an element or attribute value within the expected XML means that the values aren't compared. If the actual result is:
+  ```xml
+  <x:scenario label="when calling a template">
+     <x:call template="generate-strings" />
+        <x:expect
+           label="the result should be a sequence of two strings"
+           select="'foo', 'bar'"/>
+  </x:scenario>
+  ```
 
-```xml
-<p>A sample para</p>
-```
+- Embedded XML
 
-and the expected result is given as:
+  ```xml
+  <x:scenario label="when calling a template">
+     <x:call template="generate-element" />
+     <x:expect label="the result should be a foo element containing a bar element">
+        <foo>
+           <bar />
+        </foo>
+     </x:expect>
+  </x:scenario>
+  ```
 
-```xml
-<p>...</p>
-```
+- `@href`
 
-then these match. If the expected result is:
+  ```xml
+  <x:scenario label="when calling a template">
+     <x:call template="generate-doc" />
+     <x:expect
+        label="the result should be the same as expected.xml"
+        href="expected.xml" />
+  </x:scenario>
+  ```
 
-```xml
-<p>Some other para</p>
-```
+- Embedded XML and `@select`
 
-then they don't. For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/three-dots-result.html).
+  ```xml
+  <x:scenario label="when calling a template">
+     <x:call template="generate-attribute" />
+     <x:expect
+        label="the result should be a foo attribute whose value is bar"
+        select="e/@* treat as attribute(foo)">
+        <e foo="bar">
+     </x:expect>
+  </x:scenario>
+  ```
 
-To specify an arbitrary XPath test, use the `test` attribute on `x:expect`. For example:
+  Note that you must be careful writing `@select`. In this example, if you write `select="e/@bar"` and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
-```xml
-<x:scenario label="when creating a table with two columns containing three values">
-   <x:call template="createTable">
-      <x:param name="nodes">
-         <value>A</value>
-         <value>B</value>
-         <value>C</value>
-      </x:param>
-      <x:param name="cols" select="2"/>
-   </x:call>
-   <x:expect label="the resulting table should have two columns"
-             test="count(/table/colspec/col) = 2"/>
-</x:scenario>
-```
+- `@href` and `@select`
 
-Within the XPath expression, you can use the variable `$x:result` to access the result of the test (i.e. the result of calling the function or the template, or of applying the template rule). In addition, if the result is a sequence of nodes (except attribute and namespace nodes), it is wrapped in a document node and this document is set as the context node of the expression. (This context node is not available on XQuery.)
+  ```xml
+  <x:scenario label="when calling a template">
+     <x:call template="generate-element" />
+     <x:expect
+        label="the result should be the same as the bar element in expected.xml"
+        href="expected.xml"
+        select="foo/bar => exactly-one()" />
+  </x:scenario>
+  ```
 
-You can also combine the `test` attribute with the content of the `x:expect` element if you want to just test a portion of the result. For example:
+  Note that you must be careful writing `@select`. In this example, if you write `select="foo/bar"` when `expected.xml` does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
+
+### Describing the expected result and filter the actual result
+
+If you want to test only some portions of the actual result, you can filter the actual result with `@test`. XSpec evaluates `@test` and compares its evaluation result with the expected result. If they are deep-equal, the test is Success.
+
+Even when `@test` is used, the way of describing the expected result is still the same as [describing only the expected result](#describing-only-the-expected-result).
+
+For example:
 
 ```xml
 <x:scenario label="when creating a table with two columns containing three values">
@@ -256,18 +270,164 @@ You can also combine the `test` attribute with the content of the `x:expect` ele
       </x:param>
       <x:param name="cols" select="2" />
    </x:call>
-   <x:expect label="the resulting table should have two columns"
-             test="count(/table/colspec/col) = 2" />
-   <x:expect label="the first row should contain the first two values"
-             test="/table/tbody/tr[1]">
+   <x:expect
+      label="the table should have two columns"
+      test="/table/colgroup/col => count()"
+      select="2" />
+   <x:expect
+      label="the first row should contain the first two values as described in this embedded XML"
+      test="/table/tbody/tr[1]">
       <tr>
-         <td>A</td><td>B</td>
+         <td>A</td>
+         <td>B</td>
       </tr>
+   </x:expect>
+   <x:expect
+      label="the second row should be the same as the third row in expected.xml"
+      test="/table/tbody/tr[2]"
+      href="expected.xml"
+      select="/html/body/table/tbody/tr[3]" />
    </x:expect>
 </x:scenario>
 ```
 
-Depending on the result, the context item (`.`) in the `test` attribute may not always exist and may be different from what you expect. In the `test` attribute, if you like to inspect the result as is, use `$x:result` instead of the context item (`.`).
+Note that `@test` must _not_ be an instance of `xs:boolean`. If `@test` is an instance of `xs:boolean`, then `x:expect` is considered to be [expressing the boolean test result](#describing-an-xsboolean-xpath-expression) and any other factors in `x:expect` are ignored. For example,
+
+```xml
+<x:scenario label="Calling a function">
+   <x:call function="eg:func" />
+   <x:expect
+      label="should return false??"
+      test="$x:result"
+      select="false()" />
+</x:scenario>
+```
+
+This test is Success when the tested function returns `true()`, whatever you write in `@select`.
+
+### Describing an `xs:boolean` XPath expression
+
+Sometimes you may want to determine Success or Failure by yourself instead of letting XSpec compare the expected result with the actual result. In that case, describe an `xs:boolean` XPath expression in `@test` and do not describe the expected result anywhere else in `x:expect`. Then your XPath expression determines whether the test is Success (`xs:boolean` true) or Failure (`xs:boolean` false).
+
+For example:
+
+```xml
+<x:scenario label="when creating a table">
+   <x:call template="createTable" />
+   <x:expect
+      label="its width should be greater than 100"
+      test="/table/@width >= 100"/>
+</x:scenario>
+```
+
+#### Describing an `xs:boolean` XPath expression in `@test` is error prone
+
+The boolean usage of XSpec `@test` does _not_ work like XSLT `xsl:if/@test`:
+
+- The boolean usage of XSpec `@test` must be an instance of `xs:boolean`. The other types including an empty sequence are not considered as the boolean usage.
+- XSLT `xsl:if/@test` takes the [effective boolean value](https://www.w3.org/TR/xpath-30/#dt-ebv).
+
+For example:
+
+```xml
+<x:scenario label="when creating a table">
+   <x:call template="createTable" />
+   <x:expect
+      label="its width should be greater than 100"
+      test="/table/@width gt 100"/>
+</x:scenario>
+```
+
+This test will be Success when the `createTable` template generates no `@width`, because `@test` is evaluated to be an empty sequence and you did not describe the expected result anywhere else in `x:expect` (i.e. you expect an empty sequence).
+
+See also [this example](https://github.com/expath/xspec/issues/5).
+
+### Ignoring some portions (`...`) in the expected result
+
+When comparing the actual result with the expected result, `...` (three dots) in an element or attribute value within the expected XML means that the corresponding portions aren't compared.
+
+For example, if the actual result is
+
+```xml
+<p>A sample para</p>
+```
+
+and the expected result is given as
+
+```xml
+<p>...</p>
+```
+
+then they match. If the expected result is
+
+```xml
+<p>Some other para</p>
+```
+
+then they don't.
+
+For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/three-dots-result.html).
+
+### Accessing the raw actual result (`$x:result`) in `@test`
+
+In `@test`, you can use the variable `$x:result` to access the actual result as is (i.e. the raw result of calling the function or the template, or of applying the template rule).
+
+### Context node (`.`) in `@test`
+
+If the actual result is a sequence of nodes except attribute and namespace nodes, it is wrapped in a document node and this document node is set as the context node (`.`) of the XPath expression in `@test`.
+
+The most notable differences between `.` and `$x:result` are
+
+- Nodes in `.` always have tree relationship. Items in `$x:result` do not always have a common root.
+- Adjacent text nodes in `.` are always combined. It doesn't happen in `$x:result` unless it happened within the tested stylesheet.
+
+For example, with this stylesheet and XSpec, all `x:expect` tests are Success:
+
+Stylesheet
+
+```xml
+<xsl:template name="multiple-elements" as="element()+">
+   <foo />
+   <bar />
+</xsl:template>
+
+<xsl:template name="multiple-text-nodes" as="text()+">
+   <xsl:text>foo</xsl:text>
+   <xsl:value-of select="'bar'" />
+</xsl:template>
+```
+
+XSpec
+
+```xml
+<x:scenario label="generate multiple elements">
+   <x:call template="multiple-elements" />
+   <x:expect label="the first child element is followed by a bar element, when the actual result is wrapped in a document node"
+      test="element()[1]/following-sibling::element()">
+      <bar />
+   </x:expect>
+   <x:expect label="the first item in the raw actual result is an element followed by no nodes"
+      test="
+         ($x:result[1] treat as element())/following-sibling::node()
+         => empty()" />
+</x:scenario>
+
+<x:scenario label="generate multiple text nodes">
+   <x:call template="multiple-text-nodes" />
+   <x:expect label="only one child text node exists, when the actual result is wrapped in a document node"
+      test="text() => count()"
+      select="1" />
+   <x:expect label="Two text nodes exist in the raw actual result"
+      test="$x:result/self::text() => count()"
+      select="2" />
+</x:scenario>
+```
+
+#### Context node (`.`) is not always available in `@test`
+
+Note that depending on the actual result, the context node (`.`) in `@test` may not always exist and may be different from what you expect. In `@test`, if you like to inspect the actual result as is, you must use `$x:result` instead of the context node (`.`).
+
+The context node (`.`) in `@test` is available only on XSLT. On XQuery, `@test` is evaluated without any context item.
 
 ## Nesting Scenarios
 
@@ -288,12 +448,16 @@ You can nest scenarios inside each other. The nested scenarios inherit the conte
          <x:call>
             <x:param name="cols" select="2"/>
          </x:call>
-         <x:expect label="the resulting table should have two columns"
-                   test="count(/table/colspec/col) = 2"/>
-         <x:expect label="the first row should contain the first two values"
-                   test="/table/tbody/tr[1]">
+         <x:expect
+            label="the table should have two columns"
+            test="/table/colgroup/col => count()"
+            select="2" />
+         <x:expect
+            label="the first row should contain the first two values"
+            test="/table/tbody/tr[1]">
             <tr>
-               <td>A</td><td>B</td>
+               <td>A</td>
+               <td>B</td>
             </tr>
          </x:expect>
       </x:scenario>
