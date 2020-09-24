@@ -252,7 +252,7 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
 
   Note that you must be careful writing `@select`. In this example, if you write `select="foo/bar"` when `expected.xml` does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
-### Describing the expected result and filter the actual result
+### Describing the expected result and filtering the actual result
 
 If you want to test only some portions of the actual result, you can filter the actual result with `@test`. XSpec evaluates `@test` and compares its evaluation result with the expected result. If they are deep-equal, the test is Success.
 
