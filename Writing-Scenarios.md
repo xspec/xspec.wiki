@@ -316,7 +316,7 @@ For example:
    <x:call template="createTable" />
    <x:expect
       label="its width should be greater than 100"
-      test="/table/@width >= 100"/>
+      test="/table/@width > 100"/>
 </x:scenario>
 ```
 
