@@ -337,7 +337,7 @@ For example:
 </x:scenario>
 ```
 
-This test will be Success when the `createTable` template generates no `@width`, because `@test` is evaluated to be an empty sequence and you did not describe the expected result anywhere else in `x:expect` (i.e. you expect an empty sequence).
+This test will be Success when the tested template generates no `@width`, because `@test` is evaluated to be an empty sequence and you did not describe the expected result anywhere else in `x:expect` (i.e. you expect an empty sequence).
 
 See also [this example](https://github.com/expath/xspec/issues/5).
 
