@@ -44,7 +44,7 @@
 | `@test` | Left-hand side `Result` | Right-hand side title | Right-hand side contents |
 | -- | -- | -- | -- |
 | `xs:boolean` | `$x:result` | **Expecting** | XPath expression in `@test`. You expected this expression to be `true` when evaluated in the context of `$x:result` |
-| Not `xs:boolean` | `@test` evaluated in the context of `$x:result` | **Expected Result** | Your expected item(s). You expected `@test` to be this item(s) when evaluated in the context of `$x:result`. |
+| Not `xs:boolean` | Result of `@test` evaluated in the context of `$x:result` | **Expected Result** | Your expected item(s). You expected `@test` to be this item(s) when evaluated in the context of `$x:result`. |
 | Does not exist | `$x:result` | **Expected Result** | Your expected item(s). You expected `$x:result` to be this item(s). |
 
 For the details about `@test` duality, see [Expectations](Writing-Scenarios#expectations).
