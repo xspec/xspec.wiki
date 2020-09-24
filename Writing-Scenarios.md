@@ -49,7 +49,7 @@ The first method is useful if you already have example XML documents that you wa
 
 ```xml
 <x:scenario label="when processing a para element">
-   <x:context href="source/test.xml" select="/doc/body/p[1]"/>
+   <x:context href="source/test.xml" select="/doc/body/p[1]" />
    ...
 </x:scenario>
 ```
@@ -111,8 +111,8 @@ The `x:param` elements can specify node values in the same way as the [`x:contex
 ```xml
 <x:scenario label="when capitalising a string">
    <x:call function="eg:capital-case">
-      <x:param select="'an example string'"/>
-      <x:param select="true()"/>
+      <x:param select="'an example string'" />
+      <x:param select="true()" />
    </x:call>
    ...
 </x:scenario>
@@ -123,8 +123,8 @@ will result in the function call `eg:capital-case('an example string', true())`,
 ```xml
 <x:scenario label="when capitalising a string">
    <x:call function="eg:capital-case">
-      <x:param select="true()" position="2"/>
-      <x:param select="'an example string'" position="1"/>
+      <x:param select="true()" position="2" />
+      <x:param select="'an example string'" position="1" />
    </x:call>
    ...
 </x:scenario>
@@ -144,8 +144,8 @@ For example:
 ```xml
 <x:scenario label="when capitalising a string">
    <x:call template="capital-case">
-      <x:param name="input-string" select="'an example string'"/>
-      <x:param name="each-word" select="true()"/>
+      <x:param name="input-string" select="'an example string'" />
+      <x:param name="each-word" select="true()" />
    </x:call>
    ...
 </x:scenario>
@@ -163,7 +163,7 @@ Optionally you can provide a context item (`x:context` element) in which the nam
       </data>
    </x:context>
    <x:call template="createTable" />
-      <x:param name="cols" select="2"/>
+      <x:param name="cols" select="2" />
    </x:call>
    ...
 </x:scenario>
@@ -193,9 +193,9 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
   ```xml
   <x:scenario label="when calling a template">
      <x:call template="generate-strings" />
-        <x:expect
-           label="the result should be a sequence of two strings"
-           select="'foo', 'bar'"/>
+     <x:expect
+        label="the result should be a sequence of two strings"
+        select="'foo', 'bar'" />
   </x:scenario>
   ```
 
@@ -287,7 +287,6 @@ For example:
       test="/table/tbody/tr[2]"
       href="expected.xml"
       select="/html/body/table/tbody/tr[3]" />
-   </x:expect>
 </x:scenario>
 ```
 
@@ -316,7 +315,7 @@ For example:
    <x:call template="createTable" />
    <x:expect
       label="its width should be greater than 100"
-      test="/table/@width > 100"/>
+      test="/table/@width > 100" />
 </x:scenario>
 ```
 
@@ -334,7 +333,7 @@ For example:
    <x:call template="createTable" />
    <x:expect
       label="its width should be greater than 100"
-      test="/table/@width gt 100"/>
+      test="/table/@width gt 100" />
 </x:scenario>
 ```
 
@@ -402,11 +401,13 @@ XSpec
 ```xml
 <x:scenario label="generate multiple elements">
    <x:call template="multiple-elements" />
-   <x:expect label="the first child element is followed by a bar element, when the actual result is wrapped in a document node"
+   <x:expect
+      label="the first child element is followed by a bar element, when the actual result is wrapped in a document node"
       test="element()[1]/following-sibling::element()">
       <bar />
    </x:expect>
-   <x:expect label="the first item in the raw actual result is an element followed by no nodes"
+   <x:expect
+      label="the first item in the raw actual result is an element followed by no nodes"
       test="
          ($x:result[1] treat as element())/following-sibling::node()
          => empty()" />
@@ -414,10 +415,12 @@ XSpec
 
 <x:scenario label="generate multiple text nodes">
    <x:call template="multiple-text-nodes" />
-   <x:expect label="only one child text node exists, when the actual result is wrapped in a document node"
+   <x:expect
+      label="only one child text node exists, when the actual result is wrapped in a document node"
       test="text() => count()"
       select="1" />
-   <x:expect label="Two text nodes exist in the raw actual result"
+   <x:expect
+      label="Two text nodes exist in the raw actual result"
       test="$x:result/self::text() => count()"
       select="2" />
 </x:scenario>
@@ -446,7 +449,7 @@ You can nest scenarios inside each other. The nested scenarios inherit the conte
       </x:call>
       <x:scenario label="in two columns">
          <x:call>
-            <x:param name="cols" select="2"/>
+            <x:param name="cols" select="2" />
          </x:call>
          <x:expect
             label="the table should have two columns"
@@ -476,7 +479,7 @@ XSpec descriptions can get quite large, which can mean that running the tests ta
 First, you can import other XSpec description documents into your main one using `x:import`. The `href` attribute holds the location of the imported document. All the scenarios from the referenced document are imported into this one, and will be run when you execute it. For example:
 
 ```xml
-<x:import href="other_xspec.xml"/>
+<x:import href="other_xspec.xml" />
 ```
 
 It helps if the imported XSpec description documents can stand alone; this enables you to perform a subset of the tests. To work effectively, you'll want the imported XSpec description documents to cover the same stylesheet as the main one, or a stylesheet module that's included or imported into that stylesheet.
@@ -514,10 +517,10 @@ Third, you can mark any scenario as having the current "focus" by adding a `focu
 ```xml
 <x:scenario focus="getting capitalisation working" label="when capitalising a string">
    <x:call function="eg:capital-case">
-      <x:param select="'an example string'"/>
-      <x:param select="true()"/>
+      <x:param select="'an example string'" />
+      <x:param select="true()" />
    </x:call>
-   <x:expect label="it should capitalise every word in the string" select="'An Example String'"/>
+   <x:expect label="it should capitalise every word in the string" select="'An Example String'" />
 </x:scenario>
 ```
 
@@ -531,9 +534,9 @@ With the current implementation, it isn't possible to have different scenarios u
 
 ```xml
 <xsl:template name="createTable">
-   <xsl:param name="nodes" as="node()+" required="yes"/>
-   <xsl:param name="cols" as="xs:integer" required="yes"/>
-   <xsl:param name="tableClass" as="xs:string" select="$tableClass"/>
+   <xsl:param name="nodes" as="node()+" required="yes" />
+   <xsl:param name="cols" as="xs:integer" required="yes" />
+   <xsl:param name="tableClass" as="xs:string" select="$tableClass" />
    ...
 </xsl:template>
 ```
@@ -581,14 +584,14 @@ Define the value of the variable using one of these approaches:
 Here are some examples of variable definitions, assuming you have bound a namespace to the prefix `myv`.
 
 ```xml
-<x:variable name="myv:mystring" select="'text'" as="xs:string"/>
-<x:variable name="myv:mydoc" href="mydoc.xml" as="document-node()?"/>
-<x:variable name="myv:mysections" href="mydoc.xml" select="//section" as="element()*"/>
+<x:variable name="myv:mystring" select="'text'" as="xs:string" />
+<x:variable name="myv:mydoc" href="mydoc.xml" as="document-node()?" />
+<x:variable name="myv:mysections" href="mydoc.xml" select="//section" as="element()*" />
 <x:variable name="myv:mypara" as="element(p)">
-  <p><span>text</span></p>
+   <p><span>text</span></p>
 </x:variable>
 <x:variable name="myv:myspan" select="//span" as="element(span)">
-  <p><span>text</span></p>
+   <p><span>text</span></p>
 </x:variable>
 ```
 
@@ -596,34 +599,34 @@ After defining a variable, you can refer to it by name (prefixed with `$`) in XP
 
 - `select` attribute in `x:context`, `x:param`, `x:expect`, and `x:variable`
 - `test` attribute in `x:expect`
-- An [attribute value template](#attribute-value-templates) in user content, such as `<x:context><mycontext role="{$myv:myvariable}"/></x:context>`
+- An [attribute value template](#attribute-value-templates) in user content, such as `<x:context><mycontext role="{$myv:myvariable}" /></x:context>`
 - A [text value template](#text-value-templates) in user content, such as `<x:context><x:text expand-text="yes">{$myv:myvariable}</x:text></x:context>`
 
 Here is an example showing several references to XSpec variables. The example assumes you have declared namespaces (with prefixes `my` for code, `myv` for XSpec variables, and `db` for elements in the XML content), defined the `my:select-figure` function, and created a suitable `mydoc.xml` XML document with a section containing several child `figure` elements.
 
 ```xml
 <x:scenario label="select-figure function">
-  <x:variable name="myv:topic" as="element(db:section)"
-    href="mydoc.xml" select="//db:section[@xml:id = 'topicwithimages']"/>
-  <x:scenario label="with one nonempty argument">
-    <x:call function="my:select-figure">
-      <x:param select="$myv:topic"/>
-      <x:param select="''"/>
-    </x:call>
-    <x:variable name="myv:last-figure" as="element(db:figure)"
-      select="($myv:topic/db:figure)[last()]"/>
-    <x:expect label="selects the last figure in the section"
-      test="deep-equal($x:result, $myv:last-figure)"/>
-  </x:scenario>
-  <x:scenario label="with two nonempty arguments">
-    <x:variable name="myv:sample-id" select="'scatterplot'" as="xs:string"/>
-    <x:call function="my:select-figure">
-      <x:param select="$myv:topic"/>
-      <x:param select="$myv:sample-id"/>
-    </x:call>
-    <x:expect label="selects the figure with specified ID"
-      select="$myv:topic/db:figure[@xml:id = $myv:sample-id]"/>
-  </x:scenario>
+   <x:variable name="myv:topic" as="element(db:section)"
+      href="mydoc.xml" select="//db:section[@xml:id = 'topicwithimages']" />
+   <x:scenario label="with one nonempty argument">
+      <x:call function="my:select-figure">
+         <x:param select="$myv:topic" />
+         <x:param select="''" />
+      </x:call>
+      <x:variable name="myv:last-figure" as="element(db:figure)"
+         select="($myv:topic/db:figure)[last()]" />
+      <x:expect label="selects the last figure in the section"
+         test="deep-equal($x:result, $myv:last-figure)" />
+   </x:scenario>
+   <x:scenario label="with two nonempty arguments">
+      <x:variable name="myv:sample-id" select="'scatterplot'" as="xs:string" />
+      <x:call function="my:select-figure">
+         <x:param select="$myv:topic" />
+         <x:param select="$myv:sample-id" />
+      </x:call>
+      <x:expect label="selects the figure with specified ID"
+         select="$myv:topic/db:figure[@xml:id = $myv:sample-id]" />
+   </x:scenario>
 </x:scenario>
 ```
 
@@ -635,17 +638,17 @@ You can use the `@select` attribute on `x:param`, `x:variable`, `x:context` and 
 
 ```xml
 <x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param select="/a/b">
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
+   <x:call function="eg:get-child-element-name">
+      <x:param select="/a/b">
+         <a>
+            <b>
+               <c>Text</c>
+            </b>
+         </a>
+      </x:param>
+   </x:call>
 
-    <x:expect label="it should return the name of the child element" select="'c'"/>
+   <x:expect label="it should return the name of the child element" select="'c'" />
 </x:scenario>
 ```
 
@@ -655,17 +658,17 @@ If you specify no `@select`
 
 ```xml
 <x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param>
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
+   <x:call function="eg:get-child-element-name">
+      <x:param>
+         <a>
+            <b>
+               <c>Text</c>
+            </b>
+         </a>
+      </x:param>
+   </x:call>
 
-    <x:expect label="it should return the name of the child element" select="'b'"/>
+   <x:expect label="it should return the name of the child element" select="'b'" />
 </x:scenario>
 ```
 
@@ -675,17 +678,17 @@ If you want to specify the document node, specify so in `@select`
 
 ```xml
 <x:scenario label="When passing a node to function get-child-element-name">
-    <x:call function="eg:get-child-element-name">
-        <x:param select="/">
-            <a>
-                <b>
-                    <c>Text</c>
-                </b>
-            </a>
-        </x:param>
-    </x:call>
+   <x:call function="eg:get-child-element-name">
+      <x:param select="/">
+         <a>
+            <b>
+               <c>Text</c>
+            </b>
+         </a>
+      </x:param>
+   </x:call>
 
-    <x:expect label="it should return the name of the child element" select="'a'"/>
+   <x:expect label="it should return the name of the child element" select="'a'" />
 </x:scenario>
 ```
 
@@ -701,13 +704,13 @@ Depending on your purpose, you can use an expression:
 <x:param name="base-uri" select="'http://www.example.com/'" />
 
 <x:scenario label="when using expression in attribute">
-  <x:call function="my:func">
-    <!-- Will be resolved as <option file="http://www.example.com/dir/file.txt" /> -->
-    <x:param>
-      <option file="{$base-uri}dir/file.txt" />
-    </x:param>
-  </x:call>
-  ...
+   <x:call function="my:func">
+      <!-- Will be resolved as <option file="http://www.example.com/dir/file.txt" /> -->
+      <x:param>
+         <option file="{$base-uri}dir/file.txt" />
+      </x:param>
+   </x:call>
+   ...
 </x:scenario>
 ```
 
@@ -715,11 +718,11 @@ or you may need to escape (i.e. double) the curly braces:
 
 ```xml
 <x:scenario label="when escaping curly braces in attribute">
-  <!-- Will be resolved as <element path="/Q{http://www.example.com}foo" /> -->
-  <x:context>
-    <element path="/Q{{http://www.example.com}}foo" />
-  </x:context>
-  ...
+   <!-- Will be resolved as <element path="/Q{http://www.example.com}foo" /> -->
+   <x:context>
+      <element path="/Q{{http://www.example.com}}foo" />
+   </x:context>
+   ...
 </x:scenario>
 ```
 
@@ -729,15 +732,15 @@ Just like XSLT 3.0's [Text Value Templates](https://www.w3.org/TR/xslt-30/#text-
 
 Enabling/disabling TVT is controlled by `@expand-text` (or `@x:expand-text` within user content). For example:
 
-```xspec
+```xml
 <x:context expand-text="yes">
-  <test>{1 to 9}</test>
+   <test>{1 to 9}</test>
 </x:context>
 ```
 
-```xspec
+```xml
 <x:context>
-  <test x:expand-text="yes">{1 to 9}</test>
+   <test x:expand-text="yes">{1 to 9}</test>
 </x:context>
 ```
 
