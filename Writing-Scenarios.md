@@ -376,7 +376,7 @@ In `@test`, you can use the variable `$x:result` to access the actual result as 
 
 If the actual result is a sequence of nodes except attribute and namespace nodes, it is wrapped in a document node and this document node is set as the context node (`.`) of the XPath expression in `@test`.
 
-The most notable differences between `.` and `$x:result` are
+The most notable differences between `.` and [`$x:result`](#accessing-the-raw-actual-result-xresult-in-test) are
 
 - Nodes in `.` always have tree relationship. Items in `$x:result` do not always have a common root.
 - Adjacent text nodes in `.` are always combined. It doesn't happen in `$x:result` unless it happened within the tested stylesheet.
@@ -425,7 +425,7 @@ XSpec
 
 #### Context node (`.`) is not always available in `@test`
 
-Note that depending on the actual result, the context node (`.`) in `@test` may not always exist and may be different from what you expect. In `@test`, if you like to inspect the actual result as is, you must use `$x:result` instead of the context node (`.`).
+Note that depending on the actual result, the context node (`.`) in `@test` may not always exist and may be different from what you expect. In `@test`, if you like to inspect the actual result as is, you must use [`$x:result`](#accessing-the-raw-actual-result-xresult-in-test) instead of the context node (`.`).
 
 The context node (`.`) in `@test` is available only on XSLT. On XQuery, `@test` is evaluated without any context item.
 
