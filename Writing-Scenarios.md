@@ -231,7 +231,7 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
      <x:expect
         label="the result should be a foo attribute whose value is bar"
         select="e/@* treat as attribute(foo)">
-        <e foo="bar">
+        <e foo="bar" />
      </x:expect>
   </x:scenario>
   ```
