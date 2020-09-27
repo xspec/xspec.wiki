@@ -556,17 +556,17 @@ For example, in this stylesheet
    <xsl:variable name="v" select="base-uri()" />
 ```
 
-`$p` and `$v` rely on the global context item. Testing this stylesheet does not work (the test will be terminated prematurely), because `.` is absent when evaluating `@select` of `$p` and `$v` during the test. You need to override `$p` and `$v` with global `x:param` and `x:variable`:
+`$p` and `$v` rely on the global context item. Testing this stylesheet does not work (the test will be terminated prematurely), because `.` is absent when evaluating `@select` of `$p` and `$v` during the test. You need to override `$p` and `$v` with global `x:param`:
 
 ```xml
 <x:description ...>
    <x:param name="p" href="source-document.xml" select="foo" />
-   <x:variable name="v" href="source-document.xml" select="base-uri()" />
+   <x:param name="v" href="source-document.xml" select="base-uri()" />
 
    <x:scenario ...>
 ```
 
-Alternatively, you may want to refactor your stylesheet so that the global context item is always accessed indirectly as a single global variable and then your XSpec can override it with a global `x:variable`. See [`tutorial/global-context-item/`](https://github.com/xspec/xspec/tree/master/tutorial/global-context-item).
+Alternatively, you may want to refactor your stylesheet so that the global context item is always accessed indirectly as a single global parameter and then your XSpec can override it with a global `x:param`. See [`tutorial/global-context-item/`](https://github.com/xspec/xspec/tree/master/tutorial/global-context-item).
 
 ## XSpec Variables
 
