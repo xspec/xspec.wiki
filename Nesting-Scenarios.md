@@ -44,3 +44,7 @@ Here's an example of nesting the call:
 ```
 
 When you create scenarios like this, the labels of the nested scenarios are concatenated to create the label for the scenario. In the above example, the third scenario has the label "when creating a table holding three values in two columns".
+
+## Nesting Context
+
+See [`test/nested-context.xspec`](https://github.com/xspec/xspec/blob/master/test/nested-context.xspec) for an example of nesting the context.
