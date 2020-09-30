@@ -1,6 +1,6 @@
-Just like XSLT 3.0's [Text Value Templates](https://www.w3.org/TR/xslt-30/#text-value-templates), `{ }` in user content (such as `x:param` and `x:context`) can be evaluated dynamically.
+Just like XSLT 3.0's [Text Value Templates](https://www.w3.org/TR/xslt-30/#text-value-templates), `{ }` in embedded XML can be evaluated dynamically.
 
-Enabling/disabling TVT is controlled by `@expand-text` (or `@x:expand-text` within user content). For example:
+Enabling/disabling TVT is controlled by `@expand-text` (or `@x:expand-text` within embedded XML). For example:
 
 ```xml
 <x:context expand-text="yes">

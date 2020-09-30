@@ -1,4 +1,4 @@
-Attribute values in user content (such as `x:param` and `x:context`) work as [AVT](https://www.w3.org/TR/xslt20/#attribute-value-templates).
+Attribute values in embedded XML work as [AVT](https://www.w3.org/TR/xslt20/#attribute-value-templates).
 
 Depending on your purpose, you can use an expression:
 
