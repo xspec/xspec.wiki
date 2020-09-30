@@ -10,9 +10,6 @@
 - [Global Parameters](#global-parameters)
 - [Global Context Item](#global-context-item)
 - [XSpec Variables](#xspec-variables)
-- [Selecting Nodes](#selecting-nodes)
-- [Attribute Value Templates](#attribute-value-templates)
-- [Text Value Templates](#text-value-templates)
 
 ## Introduction
 
@@ -599,8 +596,8 @@ After defining a variable, you can refer to it by name (prefixed with `$`) in XP
 
 - `select` attribute in `x:context`, `x:param`, `x:expect`, and `x:variable`
 - `test` attribute in `x:expect`
-- An [attribute value template](#attribute-value-templates) in user content, such as `<x:context><mycontext role="{$myv:myvariable}" /></x:context>`
-- A [text value template](#text-value-templates) in user content, such as `<x:context><x:text expand-text="yes">{$myv:myvariable}</x:text></x:context>`
+- An [attribute value template](Attribute-Value-Templates) in user content, such as `<x:context><mycontext role="{$myv:myvariable}" /></x:context>`
+- A [text value template](Text-Value-Templates) in user content, such as `<x:context><x:text expand-text="yes">{$myv:myvariable}</x:text></x:context>`
 
 Here is an example showing several references to XSpec variables. The example assumes you have declared namespaces (with prefixes `my` for code, `myv` for XSpec variables, and `db` for elements in the XML content), defined the `my:select-figure` function, and created a suitable `mydoc.xml` XML document with a section containing several child `figure` elements.
 
@@ -631,123 +628,3 @@ Here is an example showing several references to XSpec variables. The example as
 ```
 
 Due to inheritance, you can refer to any XSpec variables that are defined in the same scenario, an ancestor scenario, or at the top level.
-
-## Selecting Nodes
-
-You can use the `@select` attribute on `x:param`, `x:variable`, `x:context` and `x:expect` elements to select a specific node:
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-   <x:call function="eg:get-child-element-name">
-      <x:param select="/a/b">
-         <a>
-            <b>
-               <c>Text</c>
-            </b>
-         </a>
-      </x:param>
-   </x:call>
-
-   <x:expect label="it should return the name of the child element" select="'c'" />
-</x:scenario>
-```
-
-In this case, the function parameter is `<b><c>Text</c></b>` (type `element(b)`). Also note that the [whitespace-only text nodes](Whitespace-only-Text-Nodes) are discarded.
-
-If you specify no `@select`
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-   <x:call function="eg:get-child-element-name">
-      <x:param>
-         <a>
-            <b>
-               <c>Text</c>
-            </b>
-         </a>
-      </x:param>
-   </x:call>
-
-   <x:expect label="it should return the name of the child element" select="'b'" />
-</x:scenario>
-```
-
-the parameter is `<a><b><c>Text</c></b></a>` (type `element(a)`).
-
-If you want to specify the document node, specify so in `@select`
-
-```xml
-<x:scenario label="When passing a node to function get-child-element-name">
-   <x:call function="eg:get-child-element-name">
-      <x:param select="/">
-         <a>
-            <b>
-               <c>Text</c>
-            </b>
-         </a>
-      </x:param>
-   </x:call>
-
-   <x:expect label="it should return the name of the child element" select="'a'" />
-</x:scenario>
-```
-
-and then the parameter is a document node containing `<a><b><c>Text</c></b></a>` (type `document-node(element(a))`). Specifying `select="self::document-node()"` also results in the same parameter.
-
-## Attribute Value Templates
-
-Attribute values in user content (such as `x:param` and `x:context`) work as [AVT](https://www.w3.org/TR/xslt20/#attribute-value-templates).
-
-Depending on your purpose, you can use an expression:
-
-```xml
-<x:param name="base-uri" select="'http://www.example.com/'" />
-
-<x:scenario label="when using expression in attribute">
-   <x:call function="my:func">
-      <!-- Will be resolved as <option file="http://www.example.com/dir/file.txt" /> -->
-      <x:param>
-         <option file="{$base-uri}dir/file.txt" />
-      </x:param>
-   </x:call>
-   ...
-</x:scenario>
-```
-
-or you may need to escape (i.e. double) the curly braces:
-
-```xml
-<x:scenario label="when escaping curly braces in attribute">
-   <!-- Will be resolved as <element path="/Q{http://www.example.com}foo" /> -->
-   <x:context>
-      <element path="/Q{{http://www.example.com}}foo" />
-   </x:context>
-   ...
-</x:scenario>
-```
-
-## Text Value Templates
-
-Just like XSLT 3.0's [Text Value Templates](https://www.w3.org/TR/xslt-30/#text-value-templates), `{ }` in user content (such as `x:param` and `x:context`) can be evaluated dynamically.
-
-Enabling/disabling TVT is controlled by `@expand-text` (or `@x:expand-text` within user content). For example:
-
-```xml
-<x:context expand-text="yes">
-   <test>{1 to 9}</test>
-</x:context>
-```
-
-```xml
-<x:context>
-   <test x:expand-text="yes">{1 to 9}</test>
-</x:context>
-```
-
-In both cases, `<test>` is expanded:
-
-```xml
-<test>1 2 3 4 5 6 7 8 9</test>
-```
-
-(`@x:expand-text` is removed.)

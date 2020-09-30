@@ -1,42 +1,51 @@
-**Intro**
+### Intro
 
 - [[What is XSpec]]?
 
-**Installation**
+### Installation
 
 - [[Requirements]]
 - [[Installation on Mac and Linux]]
 - [[Installation on Windows]]
 
-**Getting Started**
+### Getting Started
 
 - [[Getting Started]]
+
+### Writing Scenarios
+
 - [[Writing Scenarios]]
+- [[Selecting Nodes]]
+- [[Whitespace-only Text Nodes]]
+- [[Attribute Value Templates]]
+- [[Text Value Templates]]
+
+### Running Scenarios
+
 - [[Running Scenarios]]
 
-**Advanced Topics**
+### Advanced Topics
 
 - [[Code Coverage]]
 - [[XML Catalog support]]
 - [[Environment Variables]]
-- [[Whitespace-only Text Nodes]]
 - [[Testing Dynamic Errors]]
 - [[Integrating Your Own Test Helpers]]
 - [[External Transformation]]
 - [[Understanding Test Results]]
 
-**XQuery**
+### XQuery
 
 - [[Getting Started with XSpec and XQuery]]
 - [[Running with BaseX]]
 
-**Schematron**
+### Schematron
 
 - [[Getting Started with XSpec and Schematron]]
 - [[Writing Scenarios for Schematron]]
 - [[Testing Schematron with Text Nodes]]
 
-**Tools Integration**
+### Tools Integration
 
 - [[Running with Oxygen]]
 - [[Running with Ant]]
@@ -44,14 +53,14 @@
 - [[Running with Emacs]]
 - [[Running with XProc]]
 
-**Continuous Integration**
+### Continuous Integration
 
 - [[Integration with Jenkins]]
 - [[Integration with Travis]]
 - [[Integration with TeamCity]]
 - [[Integration with Bitbucket Pipelines]]
 
-**Under the hood**
+### Under the hood
 
 - [[How XSpec works]]
 - [[Release Workflow]]
