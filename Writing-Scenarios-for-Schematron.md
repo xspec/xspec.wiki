@@ -55,7 +55,7 @@ Parameters that are specified in the `x:param` elements are passed into the Sche
 <x:param name="phase">thephase</x:param>
 ```
 
-Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Writing-Scenarios#nesting-scenarios), shared, [focused, or pending](Writing-Scenarios#focusing-your-efforts).
+Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Writing-Scenarios#focusing-your-efforts).
 
 ```xml
 <x:scenario label="description">
