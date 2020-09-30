@@ -1,14 +1,18 @@
-In order to run the tests the XSpec test suite is transformed into an XSLT stylesheet which imports the stylesheet being tested. Running this stylesheet results in an XML document that holds the results which is then transformed into an HTML report. The two stylesheets involved in this process are:
+In order to run the tests, the XSpec test suite is compiled into a stylesheet or a query which imports the stylesheet or query being tested. Running this compiled stylesheet or query results in an XML document that holds the test results. This XML report is then formatted into an HTML report.
 
-- [generate-xspec-tests.xsl](https://github.com/xspec/xspec/blob/master/src/compiler/generate-xspec-tests.xsl) to transform the XSpec document into XSLT
-- [format-xspec-report.xsl](https://github.com/xspec/xspec/blob/master/src/reporter/format-xspec-report.xsl) to transform the XML report into HTML
+Several facilities are provided for you to perform this pipeline:
 
-Two scripts are provided that will perform this pipeline for you:
+## Shell/Batch Scripts
 
-- [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat) a Windows batch script
-- [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh) a bash script for Mac and Linux
+- [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh)
 
-Note that you will have to set up the environment variables to match the location of Saxon on your system. Make sure that you follow the installation instructions for [Mac/Linux](Installation-on-Mac-and-Linux) or [Windows](Installation-on-Windows) before running the script. To run the batch/shell scripts, run the following command from the `xspec` root directory.
+  a bash script for Mac and Linux
+
+- [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat)
+
+  a Windows batch script
+
+Note that you will have to set up the environment variables to match the location of Saxon on your system. Make sure that you follow the installation instructions for [Mac/Linux](Installation-on-Mac-and-Linux) or [Windows](Installation-on-Windows) before running the script. To run the shell/batch scripts, run the following command from the XSpec root directory.
 
 For Mac/Linux:
 
@@ -22,6 +26,10 @@ For Windows:
 bin\xspec.bat my-tests.xspec
 ```
 
-If you prefer, you can run XSpec with [Ant](Running-with-Ant) which is far faster and more feature-rich than the batch/shell scripts.
+## Ant
+
+If you prefer, you can run XSpec with [Ant](Running-with-Ant) which is far faster and more feature-rich than the shell/batch scripts.
+
+## Other Tools
 
 Other tools you can integrate XSpec with are [Maven](Running-with-Maven), [XProc](Running-with-XProc) and [Oxygen](Running-with-Oxygen).
