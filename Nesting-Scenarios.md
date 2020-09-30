@@ -1,4 +1,4 @@
-You can nest scenarios inside each other. The nested scenarios inherit the context or call from its ancestor scenarios. All the scenarios in a particular tree have to be of the same type (matching, function or named template). Usually only the lowest level of the scenarios will contain any expectations. Here's an example:
+You can nest scenarios inside each other. The nested scenarios inherit the context or call from its ancestor scenarios. All the scenarios in a particular tree have to be of the same type ([matching](Writing-Scenarios#matching-scenarios), [function](Writing-Scenarios#function-scenarios) or [named template](Writing-Scenarios#named-template-scenarios)). Usually only the lowest level of the scenarios will contain any expectations.
 
 ```xml
 <x:scenario label="when creating a table">
