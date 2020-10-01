@@ -7,17 +7,7 @@ Make sure that XSpec is installed correctly by running the help message at the e
 
 ## Running the Tutorial Examples
 
-Using [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat) or [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh), use the `-s` option to specify a unit test for Schematron and give the path to the XSpec file. The demo examples in the [tutorial folder](https://github.com/xspec/xspec/tree/master/tutorial/schematron) can be run as follows.
-
-For Windows:
-
-```winbatch
-bin\xspec.bat -s tutorial\schematron\demo-01.xspec
-bin\xspec.bat -s tutorial\schematron\demo-02-PhaseA.xspec
-bin\xspec.bat -s tutorial\schematron\demo-02-PhaseB.xspec
-bin\xspec.bat -s tutorial\schematron\demo-03.xspec
-bin\xspec.bat -s tutorial\schematron\demo-04.xspec
-```
+Using [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh) or [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat), use the `-s` option to specify a unit test for Schematron and give the path to the XSpec file. The demo examples in the [`tutorial` folder](https://github.com/xspec/xspec/tree/master/tutorial/schematron) can be run as follows.
 
 For Mac/Linux:
 
@@ -29,7 +19,17 @@ bin/xspec.bat -s tutorial/schematron/demo-03.xspec
 bin/xspec.bat -s tutorial/schematron/demo-04.xspec
 ```
 
-Test results will be written to `tutorial\schematron\xspec` (or `tutorial/schematron/xspec` for Mac/Linux) as:
+For Windows:
+
+```winbatch
+bin\xspec.bat -s tutorial\schematron\demo-01.xspec
+bin\xspec.bat -s tutorial\schematron\demo-02-PhaseA.xspec
+bin\xspec.bat -s tutorial\schematron\demo-02-PhaseB.xspec
+bin\xspec.bat -s tutorial\schematron\demo-03.xspec
+bin\xspec.bat -s tutorial\schematron\demo-04.xspec
+```
+
+Test results will be written to `tutorial/schematron/xspec/` (or `tutorial\schematron\xspec\` for Windows) as:
 
 ```
 demo-01-result.html
@@ -49,10 +49,11 @@ The root element of a test file is `x:description`. To test a Schematron schema,
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="filename.sch">
 ```
 
-Parameters that are specified in the `x:param` elements are passed into the Schematron compilation. If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding a `x:param` element with name `"phase"` and provide the name of the phase. For example:
+Parameters that are specified in the global `x:param` elements are passed into the Schematron compilation. If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding a `x:param` element with name `"phase"` and provide the name of the phase. For example:
 
 ```xml
-<x:param name="phase">thephase</x:param>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="filename.sch">
+  <x:param name="phase">thephase</x:param>
 ```
 
 Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
@@ -99,8 +100,7 @@ Although not required, it is helpful if the `assert` and `report` elements in th
 
 It is good practice to test each Schematron `assert` and `report` at least twice: once using XML that is valid according to the rule and once using XML that should cause the `assert` or `report` to be thrown (XML that is invalid according to the rule). Use `x:expect-not-assert` and `x:expect-not-report` to verify that a Schematron passes validation on XML that is valid according to the `assert` or `report`. Use `x:expect-assert` and `x:expect-report` to verify that a Schematron identifies XML that causes the `assert` or `report` to be thrown (XML that is invalid according to the rule).
 
-`@count` can be used to describe the number of times an `assert` or `report` is expected to be thrown.
-For example, if you expect one specific `assert` and no other `assert` to be thrown, you would write:
+`@count` can be used to describe the number of times an `assert` or `report` is expected to be thrown. For example, if you expect one specific `assert` and no other `assert` to be thrown, you would write:
 
 ```xml
 <x:scenario label="Only unknown-pi assert should be thrown">
