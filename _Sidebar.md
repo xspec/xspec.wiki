@@ -16,6 +16,7 @@
 
 - [[Writing Scenarios]]
 - [[Nesting Scenarios]]
+- [[Global Context Item]]
 - [[Selecting Nodes]]
 - [[Whitespace-only Text Nodes]]
 - [[Attribute Value Templates]]

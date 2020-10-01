@@ -45,7 +45,7 @@ Do not think that `@run-as="external"` is universally better just because it's n
 
 The global context item is a context item where global `xsl:param` and `xsl:variable` are evaluated.
 
-When `@run-as` does not exist or it is `@run-as="import"`, the global context item is [always absent](Writing-Scenarios#global-context-item).
+When `@run-as` does not exist or it is `@run-as="import"`, the global context item is [always absent](Global-Context-Item).
 
 When `@run-as=external`, every XSpec scenario has a different global context item depending on how the tested component is invoked:
 
