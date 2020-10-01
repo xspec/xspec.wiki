@@ -31,7 +31,7 @@ bin\xspec.bat -s tutorial\schematron\demo-01.xspec
 
 The output in the command line should be similar to this:
 
-```
+```console
 Saxon script not found, invoking JVM directly instead.
 
 Creating XSpec Directory at tutorial/schematron/xspec...
@@ -86,14 +86,14 @@ The XML file contains the following:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <article>
-<title>Example</title>
-<section>
-	<title>Introduction</title>
-	<p>This is an example.</p>
-</section>
-<section>
-	<p>This is an example.</p>
-</section>
+  <title>Example</title>
+  <section>
+    <title>Introduction</title>
+    <p>This is an example.</p>
+  </section>
+  <section>
+    <p>This is an example.</p>
+  </section>
 </article>
 ```
 
@@ -123,7 +123,6 @@ The XSpec test is associated with the Schematron file inside `x:description` usi
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-model href="../../src/schemas/xspec.rnc" type="application/relax-ng-compact-syntax"?>
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="demo-01.sch">
     <x:scenario label="demo-01">
         <x:context href="demo-01.xml"/>
