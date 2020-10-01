@@ -1,5 +1,7 @@
 XSpec descriptions can get quite large, which can mean that running the tests takes some time. There are three ways of dealing with this.
 
+## Importing Other XSpec Documents
+
 First, you can import other XSpec description documents into your main one using `x:import`. The `href` attribute holds the location of the imported document. All the scenarios from the referenced document are imported into this one, and will be run when you execute it. For example:
 
 ```xml
@@ -7,6 +9,8 @@ First, you can import other XSpec description documents into your main one using
 ```
 
 It helps if the imported XSpec description documents can stand alone; this enables you to perform a subset of the tests. To work effectively, you'll want the imported XSpec description documents to cover the same stylesheet as the main one, or a stylesheet module that's included or imported into that stylesheet.
+
+## Marking Scenario or Expectation as "pending"
 
 Second, you can mark any scenario or expectation as "pending" by wrapping them within a `x:pending` element or adding a `pending` attribute to the `x:scenario` element. When the tests are run, any pending scenarios or expectations aren't tested (though they still appear, greyed out, in the test report). The `x:pending` element can have a `label` attribute to describe why the particular description is pending; for example it might hold "TODO". If you use the `pending` attribute, its value should give the reason the tests are pending. For example:
 
@@ -35,6 +39,8 @@ or:
    </x:expect>
 </x:scenario>
 ```
+
+## Marking Scenario as Having the Current "focus"
 
 Third, you can mark any scenario as having the current "focus" by adding a `focus` attribute to a `<x:scenario>` element. Effectively, this marks every _other_ scenario as "pending", with the label given as the value of the `focus` attribute. For example:
 
