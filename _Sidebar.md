@@ -16,6 +16,7 @@
 
 - [[Writing Scenarios]]
 - [[Nesting Scenarios]]
+- [[Focusing Your Efforts]]
 - [[Global Context Item]]
 - [[Selecting Nodes]]
 - [[Whitespace-only Text Nodes]]
