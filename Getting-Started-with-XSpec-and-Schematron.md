@@ -65,7 +65,7 @@ Open the HTML report at `tutorial/schematron/xspec/demo-01-result.html` with you
 
 ![XSpec HTML Report for Schematron](images/schematronreport.png "XSpec HTML Report for Schematron")
 
-Note that you invoke the XSpec script against the *test*, not the Schematron rule.  The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L3) on the `schematron` attribute:
+Note that you invoke the XSpec script against the *test*, not the Schematron rule.  The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L2) on the `schematron` attribute:
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="demo-01.sch">
