@@ -3,6 +3,7 @@ Here is a list of presentations and demos featuring XSpec at conferences, worksh
 
 Title | Presenter | Conference | Location | Date | Materials 
 --- | ---- | -- | --- | --- | ---
+[XSpec in the Cloud with Diamonds](https://markupuk.org/2019/schedule.html#sunday) | [Sandro Cirulli](https://markupuk.org/2019/author-bios.xhtml#sandro-bio) | [Markup UK 2019](https://markupuk.org/2019/) | King's College, London, UK | 9 June 2019 | [WebHelp](https://markupuk.org/2019/webhelp/ar16.html), [PDF](https://markupuk.org/2019/Markup-UK-2019-proceedings.pdf#page=205)
 XSpec | Vincent Lizzi | [JATS-Con 2018](https://jats.nlm.nih.gov/jats-con) | U.S. National Library of Medicine, Bethesda, Maryland, US | 18 April 2018 | [Slides and files](https://github.com/xspec/xspec-presentations/tree/master/2018/JATS-Con)
 Using Maven with XML projects | Christophe Marchand and Matthieu Ricaud-Dussarget | [XML Prague 2018](http://www.xmlprague.cz/day2-2018/#cm) | University of Economics, Prague, Czech Republic | 9 February 2018 | [Paper](http://archive.xmlprague.cz/2018/files/xmlprague-2018-proceedings.pdf#page=61), [Slides](http://archive.xmlprague.cz/2018/files/presentations/XMLPRAGUE2018_maven-for-xml-projects_slides.pdf)
 Testing Schematron with XSpec | Sandro Cirulli | [XML Prague 2018](http://www.xmlprague.cz/day1-2018/#schematron) | University of Economics, Prague, Czech Republic | 8 February 2018 | [Slides](https://github.com/xspec/xspec-presentations/blob/master/2018/xmlprague/schematron-users-meetup.pdf)
