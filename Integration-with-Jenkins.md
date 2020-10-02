@@ -8,8 +8,8 @@ Install the [Jenkins Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git
 
 In Build -> Execute shell set the path to your Saxon version (here Saxon EE) and execute your XSpec test (here I'm using the tutorial file that ships with XSpec). Note the following:
 
-- Use the ```-j``` flag to generate JUnit results
-- In Post-build Actions set the directory where the JUnit file is generated  
+- Use the `-j` flag to generate JUnit results
+- In Post-build Actions set the directory where the JUnit file is generated
 
 ![jenkins_build_configuration](https://cloud.githubusercontent.com/assets/13256236/17651882/5b62c9f8-6267-11e6-953d-0af94509663f.png)
 
