@@ -30,15 +30,18 @@
 - [[Running with Maven]]
 - [[Running with XProc]]
 
-### Advanced Topics
+### Understanding Test Results
+
+- [[Understanding Test Results]]
+
+### Advanced Usage
 
 - [[Code Coverage]]
-- [[XML Catalog support]]
+- [[XML Catalog Support]]
 - [[Environment Variables]]
 - [[Testing Dynamic Errors]]
 - [[Integrating Your Own Test Helpers]]
 - [[External Transformation]]
-- [[Understanding Test Results]]
 
 ### XQuery
 
