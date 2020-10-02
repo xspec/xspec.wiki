@@ -120,13 +120,13 @@ The first scenario is simple, it just calls the function `functx:escape-for-rege
 
 ```xml
 <x:scenario label="No escaping">
-      <!-- call the function with the string 'Hello' -->
-      <x:call function="functx:escape-for-regex">
-         <x:param select="'Hello'"/>
-      </x:call>
-      <!-- check the result -->
-      <x:expect label="Must not be escaped at all" select="'Hello'"/>
-   </x:scenario>
+   <!-- call the function with the string 'Hello' -->
+   <x:call function="functx:escape-for-regex">
+      <x:param select="'Hello'"/>
+   </x:call>
+   <!-- check the result -->
+   <x:expect label="Must not be escaped at all" select="'Hello'"/>
+</x:scenario>
 ```
 
 Scenarios can be nested and the second top-level scenario is an example as it contains two scenarios that test two aspects of the function `functx:escape-for-regex()`. The first nested scenario is an equality test, just like the first-top level scenario. The second nested scenario is more interesting as it tests the output of a function against an XPath expression given in `@test`. Note that we can have as many expectations as we like within a scenario.
@@ -134,55 +134,55 @@ Scenarios can be nested and the second top-level scenario is an example as it co
 ```xml
 <x:scenario label="Test simple patterns">
 
-      <!-- first sub-scenario -->
-      <x:scenario label="When encountering parentheses">
-         <!-- call the function -->
-         <x:call function="functx:escape-for-regex">
-            <x:param name="arg" select="'(Hello)'"/>
-         </x:call>
-         <!-- check the result -->
-         <x:expect label="escape them." select="'\(Hello\)'"/>
-      </x:scenario>
-
-      <!-- second sub-scenario -->
-      <x:scenario label="When encountering a whitespace character class">
-         <!-- call the function with another parameter -->
-         <x:call function="functx:escape-for-regex">
-            <x:param name="arg" select="'\sHello'"/>
-         </x:call>
-         <!-- check the result -->
-         <x:expect label="escape the backslash" select="'\\sHello'"/>
-         <!-- we can have several checks on the same result -->
-         <x:expect label="result should have one more character than source"
-                   test="string-length(.) = 8"/>
-      </x:scenario>
-
+   <!-- first sub-scenario -->
+   <x:scenario label="When encountering parentheses">
+      <!-- call the function -->
+      <x:call function="functx:escape-for-regex">
+         <x:param name="arg" select="'(Hello)'"/>
+      </x:call>
+      <!-- check the result -->
+      <x:expect label="escape them." select="'\(Hello\)'"/>
    </x:scenario>
+
+   <!-- second sub-scenario -->
+   <x:scenario label="When encountering a whitespace character class">
+      <!-- call the function with another parameter -->
+      <x:call function="functx:escape-for-regex">
+         <x:param name="arg" select="'\sHello'"/>
+      </x:call>
+      <!-- check the result -->
+      <x:expect label="escape the backslash" select="'\\sHello'"/>
+      <!-- we can have several checks on the same result -->
+      <x:expect label="result should have one more character than source"
+                test="string-length(.) = 8"/>
+   </x:scenario>
+
+</x:scenario>
 ```
 
 The third top-level scenario tests the templates in the transform. An `x:context` element contains a nodeset we want to apply templates to. It has two expectations: the first a simple XPath test and the second demonstrates how we can directly compare a nodeset to the output by including the nodeset as descendants of an `x:expect` element.
 
 ```xml
 <x:scenario label="When processing a list of phrases">
-      <!-- apply template rules to this element -->
-      <x:context>
-         <phrases>
-            <phrase>Hello!</phrase>
-            <phrase>Goodbye!</phrase>
-            <phrase>(So long!)</phrase>
+   <!-- apply template rules to this element -->
+   <x:context>
+      <phrases>
+         <phrase>Hello!</phrase>
+         <phrase>Goodbye!</phrase>
+         <phrase>(So long!)</phrase>
+      </phrases>
+   </x:context>
+   <!-- check the result -->
+   <x:expect label="All phrase elements should remain"
+             test="count(phrases/phrase) = 3"/>
+   <x:expect label="Strings should be escaped and status attributes should be added">
+      <phrases>
+         <phrase status="same">Hello!</phrase>
+         <phrase status="same">Goodbye!</phrase>
+         <phrase status="changed">\(So long!\)</phrase>
          </phrases>
-      </x:context>
-      <!-- check the result -->
-      <x:expect label="All phrase elements should remain"
-                test="count(phrases/phrase) = 3"/>
-      <x:expect label="Strings should be escaped and status attributes should be added">
-         <phrases>
-            <phrase status="same">Hello!</phrase>
-            <phrase status="same">Goodbye!</phrase>
-            <phrase status="changed">\(So long!\)</phrase>
-            </phrases>
-      </x:expect>
-   </x:scenario>
+   </x:expect>
+</x:scenario>
 ```
 
 Although it's not shown here, both `x:context` and `x:call` elements have optional `@href` and `@select` attributes, which can be a very powerful way to define tests. `@href` is used to point to an external document, and `@select` is used to select certain nodes to test against.
