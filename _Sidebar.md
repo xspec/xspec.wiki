@@ -66,11 +66,14 @@
 - [[Integration with TeamCity]]
 - [[Integration with Bitbucket Pipelines]]
 
+### Related Information
+
+- [[Presentations and Demos]]
+- [[Related Projects]]
+
 ### Under the hood
 
 - [[How XSpec works]]
 - [[Release Workflow]]
 - [[Deploy XSpec artifact to Maven Central]]
 - [[How to Run the Test Suite Locally]]
-- [[Presentations and demos on XSpec]]
-- [[Related Projects]]
