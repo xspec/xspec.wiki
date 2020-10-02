@@ -187,7 +187,7 @@ The third top-level scenario tests the templates in the transform. An `x:context
 
 Although it's not shown here, both `x:context` and `x:call` elements have optional `@href` and `@select` attributes, which can be a very powerful way to define tests. `@href` is used to point to an external document, and `@select` is used to select certain nodes to test against.
 
-One of the tests failed, so let's fix it. When a test fails in XSpec, the report shows both the actual result and the expected result side-by-side, with differences highlighted in red. From this report, we can see that the failed scenario is labelled "When processing a list of phrases" and the specific expectation that failed is labelled "Strings should be escaped and status attributes should be added." The difference is that the `@status` attributes contain the wrong values. Change line 35 of the transform in the XSLT stylesheet to read:
+One of the tests failed, so let's fix it. When a test fails in XSpec, the report shows both the actual result and the expected result side-by-side, with differences highlighted in red. From this report, we can see that the failed scenario is labelled "When processing a list of phrases" and the specific expectation that failed is labelled "Strings should be escaped and status attributes should be added." The difference is that the `@status` attributes contain the wrong values. Change line 35 of the stylesheet to read:
 
 ```xml
 <phrase status="{ if (. = $escaped-text) then 'same' else 'changed' }">
