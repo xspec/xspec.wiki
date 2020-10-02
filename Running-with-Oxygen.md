@@ -142,7 +142,7 @@ To take this approach, you duplicate the built-in transformation scenario and sp
 
 1. XSpec v2.x: If the **catalog** parameter is `${xmlCatalogFilesList}`, the **catalog.is.uri** parameter must be `true`. If the parameter is missing, click **New** to add it.
 
-1. Depending on your Oxygen version, you may need to edit or add more [parameters](Running-with-Ant#useful-properties) such as `test.type` or `xspec.fail`.
+1. Depending on your Oxygen version, you may need to edit or add more [parameters](Running-with-Ant#ant-properties) such as `test.type` or `xspec.fail`.
 
 1. If you normally customize the standard **Run XSpec Test** scenario, such as to specify additional libraries, JVM options, or saxon.custom.options, do that now.
 

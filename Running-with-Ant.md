@@ -4,7 +4,7 @@
 - [Running XSpec tests from your Ant build file](#running-xspec-tests-from-your-ant-build-file)
 - [Running XSpec's Ant build file from the command line](#running-xspecs-ant-build-file-from-the-command-line)
 - [Using Ant to run multiple XSpec tests](#using-ant-to-run-multiple-xspec-tests)
-- [Useful Properties](#useful-properties)
+- [Ant Properties](#ant-properties)
 
 ## Introduction
 
@@ -26,7 +26,7 @@ The simplest way is to just include XSpec's file:
 
 (or use [`import`](http://ant.apache.org/manual/Tasks/import.html) if you _really_ need and if you know its effect. In most cases, [`include`](http://ant.apache.org/manual/Tasks/include.html) will work just fine.)
 
-When you need to override (by predefining) the [properties](#useful-properties) used in XSpec's `build.xml`, you can either:
+When you need to override (by predefining) the [Ant properties](#ant-properties) used in XSpec's `build.xml`, you can either:
 
 - Define the properties individually in your own build file; or
 - Define a `xspec.properties` property that refers to a property file that will be used by XSpec's `build.xml`.
@@ -117,7 +117,7 @@ ant -lib C:\path\to\saxon.jar ^
 
 The only difference with the XSLT version is the `test.type` option set to `s` which allows to run a test for a Schematron file.
 
-As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [useful properties](#useful-properties).
+As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [Ant properties](#ant-properties).
 
 ### Running XQuery tests on Ant
 
@@ -208,9 +208,9 @@ ant -buildfile test\ant\build.xml ^
 
 Note that this test driver is developed only for XSpec repository's internal testing purposes. It is subject to change at any time and not recommended for production purposes. But it would give you an idea of your own test driver implementation.
 
-## Useful Properties
+## Ant Properties
 
-The XSpec `build.xml` file contains reasonable default values for the properties that it uses - except `xspec.xml` since that's the file with the XSpec tests.
+The XSpec `build.xml` file contains reasonable default values for the Ant properties that it uses - except `xspec.xml` since that's the file with the XSpec tests.
 
 You can override the defaults by predefining the property:
 
@@ -218,7 +218,7 @@ You can override the defaults by predefining the property:
 - In a build file that includes/imports XSpec's `build.xml`
 - In a `xspec.properties` file in the XSpec installation directory (the name of the file can be overloaded with the property `xspec.properties`)
 
-The useful properties are listed below.
+The Ant properties for XSpec are listed below.
 
 | Name                                  | Description                                                                                                                                                                                                                                                                                               |
 | :------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

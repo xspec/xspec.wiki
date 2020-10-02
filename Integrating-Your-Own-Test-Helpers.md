@@ -65,7 +65,7 @@ You can specify XSLT packages in `x:helper`.
   ...
 ```
 
-Specifying an XSLT package will just insert the equivalent `<xsl:use-package>` in the test runner. To make the inserted `<xsl:use-package>` work, the user should set up a Saxon configuration and specify the package information in it. The Saxon configuration is usually set up by [`SAXON_CUSTOM_OPTIONS`](Environment-Variables) (CLI) or [`saxon.custom.options`](Running-with-Ant#useful-properties) (Ant).
+Specifying an XSLT package will just insert the equivalent `<xsl:use-package>` in the test runner. To make the inserted `<xsl:use-package>` work, the user should set up a Saxon configuration and specify the package information in it. The Saxon configuration is usually set up by [`SAXON_CUSTOM_OPTIONS`](Environment-Variables) (CLI) or [`saxon.custom.options`](Running-with-Ant#ant-properties) (Ant).
 
 ### `x:helper` and `@run-as="external"`
 
