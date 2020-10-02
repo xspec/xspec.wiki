@@ -8,7 +8,7 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
-1. Download the [.jar file of BaseX](http://files.basex.org/maven/org/basex/basex/8.6.4/basex-8.6.4.jar) (BaseX 8.6.4 is used here) and store it in a local directory (e.g. ```~/xml/basex``` for Linux/MacOS or ```C:\basex``` for Windows).
+1. Download the [.jar file of BaseX](http://files.basex.org/maven/org/basex/basex/8.6.4/basex-8.6.4.jar) (BaseX 8.6.4 is used here) and store it in a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
 
 1. Make sure Java 1.7 or better is installed, e.g.:
 
@@ -16,7 +16,7 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
    java -version
    ```
 
-1. Make sure XSpec is available in a local path (e.g. ```~/xml/xspec``` for Linux/MacOS or ```C:\xspec``` for Windows).
+1. Make sure XSpec is available in a local path (e.g. `~/xml/xspec` for Linux/MacOS or `C:\xspec` for Windows).
 1. Navigate to your XSpec directory.
 1. Run an XSpec test for XQuery as follows:
 
@@ -44,12 +44,12 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
 
    where:
 
-   - ```-cp``` is the classpath where XML Calabash is installed
-   - ```-i source``` is the input port with the XSpec test for XQuery to be executed
-   - ```-o result``` is the output port where the HTML report will be stored
-   - ```-p xspec-home``` is the absolute URI of the XSpec installation
-   - ```-p basex-jar``` is the jar file of BaseX 
-   - ```basex-standalone-xquery-harness.xproc``` is the XProc harness for BaseX standalone
+   - `-cp` is the classpath where XML Calabash is installed
+   - `-i source` is the input port with the XSpec test for XQuery to be executed
+   - `-o result` is the output port where the HTML report will be stored
+   - `-p xspec-home` is the absolute URI of the XSpec installation
+   - `-p basex-jar` is the jar file of BaseX
+   - `basex-standalone-xquery-harness.xproc` is the XProc harness for BaseX standalone
 
 The output result from the command line may look like this:
 
@@ -63,8 +63,8 @@ And the HTML report file is created in the location specified by `-o result=`.
 
 To run XSpec with BaseX server using its RESTful API, run XProc just like [the steps with BaseX standalone](#run-an-xspec-test-for-xquery-with-basex-standalone) but with these differences:
 
-* Instead of `basex-jar` parameter, provide `endpoint`, `username`, `password` and `auth-method`
-* Instead of `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
+- Instead of `basex-jar` parameter, provide `endpoint`, `username`, `password` and `auth-method`
+- Instead of `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
 
 For Linux/MacOS:
 
