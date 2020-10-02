@@ -55,7 +55,7 @@ Once your key created, declare it in your `~/.m2/settings.xml`:
 
 This will allow you to use your key to sign artifacts from Maven. Your keys are simple files that can be moved from a computer to another.
 
-Then, you **must** register your `groupId`. You should own a domain name and declare a `groupId` based on this domain name. Create an issue on [Sonatype JIRA](https://issues.sonatype.org) (you may need to sign up for an account if you don't have one already). In the *Issue type* field, choose **New Project**. Be careful, it's not a **new project**, it's your `groupId` root, so create a **new groupId root**. @cmarchand owns *marchand.top* so for example he created an issue for `top.marchand`. Once the issue is processed (usually within 48h max), you'll get the URL of the repositories where you can deploy.
+Then, you **must** register your `groupId`. You should own a domain name and declare a `groupId` based on this domain name. Create an issue on [Sonatype JIRA](https://issues.sonatype.org) (you may need to sign up for an account if you don't have one already). In the _Issue type_ field, choose **New Project**. Be careful, it's not a **new project**, it's your `groupId` root, so create a **new groupId root**. @cmarchand owns _marchand.top_ so for example he created an issue for `top.marchand`. Once the issue is processed (usually within 48h max), you'll get the URL of the repositories where you can deploy.
 
 An open source artifact **must** have certain values otherwise it'll be refused. These are:
 
