@@ -154,16 +154,15 @@ By default, this test driver runs all `test/*.xspec` files in parallel using all
 ```console
 $ test/run-xspec-tests-ant.sh -quiet
 ...
-     [echo] Testing generate-tests-utils.xspec [t]
-     [echo] Testing generate-query-utils.xspec [q]
+     [echo] Testing atomic-value-eq.xspec [q]
+     [echo] Testing atomic-value-eq.xspec [t]
+     [xslt] passed: 14 / pending: 0 / failed: 0 / total: 14
+     [echo] Testing avt.xspec [q]
+     [xslt] passed: 14 / pending: 0 / failed: 0 / total: 14
+     [echo] Testing avt.xspec [t]
 ...
-     [xslt] passed: 7 / pending: 0 / failed: 0 / total: 7
-     [echo] Testing generate-x-utils.xspec [q]
-     [xslt]
-     [xslt] passed: 67 / pending: 0 / failed: 0 / total: 67
-     [echo] Testing generate-x-utils.xspec [t]
-     [xslt]
-     [xslt] passed: 49 / pending: 0 / failed: 0 / total: 49
+     [xslt] passed: 20 / pending: 0 / failed: 0 / total: 20
+     [echo] Testing avt_schematron.xspec [s]
 ...
 BUILD SUCCESSFUL
 ```
@@ -173,13 +172,13 @@ BUILD SUCCESSFUL
 ```console
 C:\xspec>test\run-xspec-tests-ant.cmd -quiet
 ...
-     [echo] Testing generate-x-utils.xspec [t]
-     [echo] Testing generate-query-utils.xspec [q]
-     [echo] Testing sch-location-compare.xspec [t]
+     [echo] Testing atomic-value-eq.xspec [q]
+     [echo] Testing avt.xspec [t]
+     [echo] Testing avt_schematron.xspec [s]
 ...
-     [xslt] passed: 15 / pending: 0 / failed: 0 / total: 15
+     [xslt] passed: 14 / pending: 0 / failed: 0 / total: 14
      [xslt] passed: 7 / pending: 0 / failed: 0 / total: 7
-     [xslt] passed: 3 / pending: 0 / failed: 0 / total: 3
+     [xslt] passed: 14 / pending: 0 / failed: 0 / total: 14
 ...
 BUILD SUCCESSFUL
 ```
