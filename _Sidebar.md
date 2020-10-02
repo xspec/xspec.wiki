@@ -26,6 +26,9 @@
 ### Running Scenarios
 
 - [[Running Scenarios]]
+- [[Running with Ant]]
+- [[Running with Maven]]
+- [[Running with XProc]]
 
 ### Advanced Topics
 
@@ -48,13 +51,10 @@
 - [[Writing Scenarios for Schematron]]
 - [[Testing Schematron with Text Nodes]]
 
-### Tools Integration
+### Editors Integration
 
 - [[Running with Oxygen]]
-- [[Running with Ant]]
-- [[Running with Maven]]
-- [[Running with Emacs]]
-- [[Running with XProc]]
+- [[Integrating with Emacs]]
 
 ### Continuous Integration
 

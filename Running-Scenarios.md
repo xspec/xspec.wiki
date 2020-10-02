@@ -30,6 +30,6 @@ bin\xspec.bat my-tests.xspec
 
 If you prefer, you can run XSpec with [Ant](Running-with-Ant) which is far faster and more feature-rich than the shell/batch scripts.
 
-## Other Tools
+## Other Environments
 
-Other tools you can integrate XSpec with are [Maven](Running-with-Maven), [XProc](Running-with-XProc) and [Oxygen](Running-with-Oxygen).
+Other environments you can run XSpec with are [Maven](Running-with-Maven) and [XProc](Running-with-XProc).
