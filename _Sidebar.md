@@ -71,9 +71,15 @@
 - [[Presentations and Demos]]
 - [[Related Projects]]
 
-### Under the hood
+### Under the Hood
 
-- [[How XSpec works]]
+- [[How XSpec Works]]
+
+### Developing XSpec
+
+- [[How to Run the Test Suite Locally]]
+
+### Managing XSpec Project
+
 - [[Release Workflow]]
 - [[Deploy XSpec artifact to Maven Central]]
-- [[How to Run the Test Suite Locally]]
