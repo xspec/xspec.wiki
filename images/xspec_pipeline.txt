@@ -1,0 +1,64 @@
+@startuml run-xspec-tests-ant
+
+skinparam roundcorner	5
+skinparam sequence {
+	ArrowThickness		1.4
+	ParticipantFontName	Monospaced
+}
+
+hide footbox
+
+actor		"User"														as USER
+participant	".xspec file"												as XSPEC_FILE
+participant	"xspec.sh\n(or .cmd)"										as SCRIPT
+participant	"compile-xslt-tests.xsl\n(or compile-xquery-tests.xsl)"		as COMPILER
+participant	"Compiled stylesheet\n(or query)"							as TEST_RUNNER
+participant	"XML report"												as XML_REPORT
+participant	"format-xspec-report.xsl"									as FORMATTER
+participant	"HTML report"												as HTML_REPORT
+
+autonumber
+
+create XSPEC_FILE
+USER -> XSPEC_FILE: Put
+
+USER -> SCRIPT: Run
+activate SCRIPT
+
+' == Compile ==
+
+SCRIPT -> COMPILER: Run
+activate COMPILER
+COMPILER -> XSPEC_FILE: Compile
+create TEST_RUNNER
+XSPEC_FILE --> TEST_RUNNER: Compiled
+COMPILER --> SCRIPT: Done
+deactivate COMPILER
+
+' == Test ==
+
+SCRIPT -> TEST_RUNNER: Run
+activate TEST_RUNNER
+hnote over TEST_RUNNER #FEFECE: Perform tests
+TEST_RUNNER --> USER: Print test result
+create XML_REPORT
+TEST_RUNNER -> XML_REPORT: Generate
+TEST_RUNNER --> SCRIPT: Done
+deactivate TEST_RUNNER
+
+' == Format ==
+
+SCRIPT -> FORMATTER: Run
+activate FORMATTER
+FORMATTER -> XML_REPORT: Format
+create HTML_REPORT
+XML_REPORT --> HTML_REPORT: Formatted
+FORMATTER -> SCRIPT: Done
+deactivate FORMATTER
+
+SCRIPT --> USER: Done
+deactivate SCRIPT
+
+USER -> HTML_REPORT: Browse
+
+@enduml
