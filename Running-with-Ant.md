@@ -145,7 +145,7 @@ ant -lib C:\path\to\saxon.jar ^
 
 XSpec does not have a built-in support to run multiple XSpec tests. You need to implement your own test driver.
 
-For example, XSpec repository tests itself using an Ant-based test driver. See [the test directory](https://github.com/xspec/xspec/tree/master/test/ant) for details.
+For example, XSpec repository tests itself using an Ant-based test driver. See [`test/ant/`](https://github.com/xspec/xspec/tree/master/test/ant) for details.
 
 By default, this test driver runs all `test/*.xspec` files in parallel using all logical processors:
 
