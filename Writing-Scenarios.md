@@ -224,13 +224,14 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
      <x:call template="generate-attribute" />
      <x:expect
         label="the result should be a foo attribute whose value is bar"
-        select="e/@* treat as attribute(foo)">
+        select="e/@*"
+        as="attribute(foo)">
         <e foo="bar" />
      </x:expect>
   </x:scenario>
   ```
 
-  Note that you must be careful writing `@select`. In this example, if you write `select="e/@bar"` and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
+  Note that you must be careful writing `@select`. In this example, if you write `select="e/@bar"` without `@as` and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
 - `@href` and `@select`
 
@@ -240,11 +241,12 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
      <x:expect
         label="the result should be the same as the bar element in expected.xml"
         href="expected.xml"
-        select="foo/bar => exactly-one()" />
+        select="foo/bar"
+        as="element(bar)" />
   </x:scenario>
   ```
 
-  Note that you must be careful writing `@select`. In this example, if you write `select="foo/bar"` when `expected.xml` does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
+  Note that you must be careful writing `@select`. In this example, if you omit `@as` when `expected.xml` does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
 ### Describing the expected result and filtering the actual result
 
