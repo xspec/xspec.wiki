@@ -124,6 +124,7 @@ The first scenario is simple, it just calls the function `functx:escape-for-rege
    <x:call function="functx:escape-for-regex">
       <x:param select="'Hello'"/>
    </x:call>
+
    <!-- check the result -->
    <x:expect label="Must not be escaped at all" select="'Hello'"/>
 </x:scenario>
@@ -133,30 +134,34 @@ Scenarios can be nested and the second top-level scenario is an example as it co
 
 ```xml
 <x:scenario label="Test simple patterns">
+   <!-- call the function -->
+   <x:call function="functx:escape-for-regex" />
 
    <!-- first sub-scenario -->
    <x:scenario label="When encountering parentheses">
-      <!-- call the function -->
-      <x:call function="functx:escape-for-regex">
-         <x:param name="arg" select="'(Hello)'"/>
+      <!-- with a parameter -->
+      <x:call>
+         <x:param select="'(Hello)'"/>
       </x:call>
+
       <!-- check the result -->
       <x:expect label="escape them." select="'\(Hello\)'"/>
    </x:scenario>
 
    <!-- second sub-scenario -->
    <x:scenario label="When encountering a whitespace character class">
-      <!-- call the function with another parameter -->
-      <x:call function="functx:escape-for-regex">
-         <x:param name="arg" select="'\sHello'"/>
+      <!-- with another parameter -->
+      <x:call>
+         <x:param select="'\sHello'"/>
       </x:call>
+
       <!-- check the result -->
       <x:expect label="escape the backslash" select="'\\sHello'"/>
+
       <!-- we can have several checks on the same result -->
       <x:expect label="result should have one more character than source"
                 test="string-length(.) = 8"/>
    </x:scenario>
-
 </x:scenario>
 ```
 
@@ -172,6 +177,7 @@ The third top-level scenario tests the templates in the transform. An `x:context
          <phrase>(So long!)</phrase>
       </phrases>
    </x:context>
+
    <!-- check the result -->
    <x:expect label="All phrase elements should remain"
              test="count(phrases/phrase) = 3"/>
@@ -180,7 +186,7 @@ The third top-level scenario tests the templates in the transform. An `x:context
          <phrase status="same">Hello!</phrase>
          <phrase status="same">Goodbye!</phrase>
          <phrase status="changed">\(So long!\)</phrase>
-         </phrases>
+      </phrases>
    </x:expect>
 </x:scenario>
 ```
@@ -226,5 +232,7 @@ There are many ways to integrate XSpec into your workflow. Here are a few tips:
   ```
 
   This works well when you don't want to clutter up your project folders with XSpec results.
+
+- Running XSpec with [Ant](Running-with-Ant) is far faster and more feature-rich than the shell/batch scripts.
 
 - XSpec is integrated in the [Oxygen XML editor](Running-with-Oxygen).
