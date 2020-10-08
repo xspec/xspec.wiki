@@ -1,4 +1,3 @@
-
 Here is a list of presentations and demos featuring XSpec at conferences, workshops, trainings, etc. Slides, papers, and code are available in the [xspec-presentations repository](https://github.com/xspec/xspec-presentations).
 
 Title | Presenter | Conference | Location | Date | Materials 
