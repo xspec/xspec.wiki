@@ -1,6 +1,6 @@
 [Travis](https://travis-ci.org/) is a popular Continuous Integration service for testing GitHub hosted projets. [XSpec](https://travis-ci.org/cirulls/xspec) itself [is tested using Travis CI](https://github.com/xspec/xspec/blob/master/.travis.yml).
 
-The following example taken from the XSpec project illustrates how to run XSpec tests in a Travis build for a project hosted on GitHub.
+The following example illustrates how to run XSpec tests in a Travis build for a project hosted on GitHub.
 
 1. Create the following `.travis.yml`:
 
