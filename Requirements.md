@@ -31,5 +31,3 @@ Testing XQuery requires an XQuery 3.1 processor. XSpec is tested with the follow
 
 - [Saxon](Getting-Started-with-XSpec-and-XQuery)
 - [BaseX](Running-with-BaseX)
-
-XSpec may potentially work with [some other XQuery processors](https://github.com/xspec/xspec/tree/master/src/harnesses), although they are not tested.
