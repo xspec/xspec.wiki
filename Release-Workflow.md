@@ -22,7 +22,6 @@ This is the workflow for releasing a new version of XSpec:
 
 1. Start the next development
    1. Create a pull request [incrementing](#version-scheme) the version (_with_ `-SNAPSHOT`) of `pom.xml` and merge it into `master`
-   1. Create a pull request [updating](#updating-oxygen-add-on) the Oxygen add-on and merge it into `master`
 
 ## Version scheme
 
