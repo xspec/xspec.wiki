@@ -4,7 +4,7 @@ The diagram below illustrates how the XSpec pipeline is executed.
 
 <!-- "?v=" in the src parameter value is to invalidate cache -->
 
-![XSpec pipeline](https://www.plantuml.com/plantuml/proxy?src=https://github.com/xspec/xspec/wiki/images/xspec_pipeline.txt?v=2)
+![XSpec pipeline](https://www.plantuml.com/plantuml/proxy?src=https://github.com/xspec/xspec/wiki/images/xspec_pipeline.txt?v=3)
 
 Jeni Tennison presented <a href="http://archive.xmlprague.cz/2009/presentations/Jeni-Tennison-Testing-XSLT-with-XSpec.pdf" target="_blank">XSpec at XML Prague 2011</a>.
 

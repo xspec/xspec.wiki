@@ -9,13 +9,13 @@ skinparam sequence {
 hide footbox
 
 actor		"User"														as USER
-participant	".xspec file"												as XSPEC_FILE
+participant	".xspec\nfile"												as XSPEC_FILE
 participant	"xspec.sh\n(or .cmd)"										as SCRIPT
 participant	"compile-xslt-tests.xsl\n(or compile-xquery-tests.xsl)"		as COMPILER
-participant	"Compiled stylesheet\n(or query)"							as TEST_RUNNER
-participant	"XML report"												as XML_REPORT
+participant	"Compiled\nstylesheet\n(or query)"							as TEST_RUNNER
+participant	"XML\nreport"												as XML_REPORT
 participant	"format-xspec-report.xsl"									as FORMATTER
-participant	"HTML report"												as HTML_REPORT
+participant	"HTML\nreport"												as HTML_REPORT
 
 autonumber
 
