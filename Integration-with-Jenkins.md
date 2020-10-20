@@ -2,7 +2,7 @@
 
 Here are some screenshot showing how to integrate XSpec tests in Jenkins.
 
-Install the [Jenkins Git Plugin](https://wiki.jenkins-ci.org/display/JENKINS/Git+Plugin) and configure it so that it pulls out XSpec from the GitHub repository:
+Install the [Jenkins Git Plugin](https://plugins.jenkins.io/git/) and configure it so that it pulls out XSpec from the GitHub repository:
 
 ![git configuration](images/git-configuration.png "git configuration")
 
