@@ -4,7 +4,13 @@ To add support for XSpec in nXML mode such that nXML mode will use the XSpec sch
 
 1. Select `rng-schema-locating-files` for customization:
 
-   1. Either, using the menu, select **Options** - **Customize Emacs** - **Specific Option**, or, using the keyboard, enter `M-x customize-variable RET`
+   1. Either,
+
+      * using the menu, select **Options** - **Customize Emacs** - **Specific Option**,
+
+      or,
+
+      * using the keyboard, enter `M-x customize-variable RET`
 
    1. Enter `rng-schema-locating-files RET`
 
