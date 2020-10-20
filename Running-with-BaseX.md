@@ -8,9 +8,9 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
-1. Download the [`.jar` file of BaseX](https://basex.org/download/) (version 9.4.3 is used here) and store it in a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
+1. Download the [ZIP package of BaseX](https://basex.org/download/) and extract it to a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
 
-1. Make sure Java 1.7 or better is installed, e.g.:
+1. Make sure a required version of [Java Runtime Environment](Requirements#java) is installed, e.g.:
 
    ```console
    java -version
@@ -23,10 +23,10 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
    For Linux/MacOS:
 
    ```bash
-   java -cp ~/xml/xmlcalabash/xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main \
+   java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/xquery-tutorial.xspec \
         -p xspec-home=file:///home/myself/xml/xspec/ \
-        -p basex-jar=/home/myself/xml/basex/basex-8.6.4.jar \
+        -p basex-jar=/home/myself/xml/basex/BaseX.jar \
         -o result=tutorial/xquery-tutorial-result.html \
         src/harnesses/basex/basex-standalone-xquery-harness.xproc
    ```
@@ -34,10 +34,10 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
    For Windows:
 
    ```winbatch
-   java -cp C:\xmlcalabash\xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main ^
+   java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
         -i source=tutorial/xquery-tutorial.xspec ^
         -p xspec-home=file:///C:/xspec/ ^
-        -p basex-jar=C:\basex\basex-8.6.4.jar ^
+        -p basex-jar=C:\basex\BaseX.jar ^
         -o result=tutorial/xquery-tutorial-result.html ^
         src\harnesses\basex\basex-standalone-xquery-harness.xproc
    ```
@@ -69,7 +69,7 @@ To run XSpec with BaseX server using its RESTful API, run XProc just like [the s
 For Linux/MacOS:
 
 ```bash
-java -cp ~/xml/xmlcalabash/xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main \
+java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
      -i source=tutorial/xquery-tutorial.xspec \
      -p xspec-home=file:///home/myself/xml/xspec/ \
      -p endpoint=http://localhost:8984/rest \
@@ -83,7 +83,7 @@ java -cp ~/xml/xmlcalabash/xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Mai
 For Windows:
 
 ```winbatch
-java -cp C:\xmlcalabash\xmlcalabash-1.1.16-97.jar com.xmlcalabash.drivers.Main ^
+java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
      -i source=tutorial/xquery-tutorial.xspec ^
      -p xspec-home=file:///C:/xspec/ ^
      -p endpoint=http://localhost:8984/rest ^

@@ -146,7 +146,7 @@ HTTP Server was stopped (port: 8984).
 Bats 0.4.0
 
 === Print environment variables
-XMLCALABASH_JAR=/tmp/xspec/xmlcalabash/xmlcalabash-1.1.30-99/xmlcalabash-1.1.30-99.jar
+XMLCALABASH_JAR=/tmp/xspec/xmlcalabash/xmlcalabash-1.2.5-99/xmlcalabash-1.2.5-99.jar
 XML_RESOLVER_JAR=/tmp/xspec/xml-resolver/resolver.jar
 BASEX_JAR=/tmp/xspec/basex/basex/BaseX.jar
 SAXON_JAR=/tmp/xspec/saxon/saxon9he.jar
@@ -204,7 +204,7 @@ HTTP Server was stopped (port: 8984).
 === Print environment variables
 BASEX_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\basex\basex\BaseX.jar
 SAXON_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\saxon\saxon9he.jar
-XMLCALABASH_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\xmlcalabash\xmlcalabash-1.1.30-99\xmlcalabash-1.1.30-99.jar
+XMLCALABASH_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\xmlcalabash\xmlcalabash-1.2.5-99\xmlcalabash-1.2.5-99.jar
 XML_RESOLVER_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\xml-resolver\resolver.jar
 ```
 

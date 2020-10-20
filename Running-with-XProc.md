@@ -23,7 +23,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    For Linux/MacOS:
 
    ```bash
-   java -jar /tmp/xmlcalabash/xmlcalabash-1.1.27-99.jar \
+   java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/escape-for-regex.xspec \
         -o result=tutorial/escape-for-regex-result.html \
         -p xspec-home=file:///tmp/xspec/ \
@@ -33,7 +33,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    For Windows:
 
    ```winbatch
-   java -jar C:\xmlcalabash\xmlcalabash-1.1.27-99 ^
+   java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
         -i source=tutorial/escape-for-regex.xspec ^
         -o result=tutorial/escape-for-regex-result.html ^
         -p xspec-home=file:///C:/xspec/ ^
@@ -76,7 +76,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    For Linux/MacOS:
 
    ```bash
-   java -jar /tmp/xmlcalabash/xmlcalabash-1.1.27-99.jar \
+   java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/xquery-tutorial.xspec \
         -o result=tutorial/xquery-tutorial-result.html \
         -p xspec-home=file:///tmp/xspec/ \
@@ -86,7 +86,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    For Windows:
 
    ```winbatch
-   java -jar C:\xmlcalabash\xmlcalabash-1.1.27-99 ^
+   java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
         -i source=tutorial/xquery-tutorial.xspec ^
         -o result=tutorial/xquery-tutorial-result.html ^
         -p xspec-home=file:///C:/xspec/ ^
