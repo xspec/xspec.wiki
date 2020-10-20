@@ -1,14 +1,14 @@
 ## Overview
 
-The diagram below illustrates how the XSpec pipeline is executed.
+The diagram below illustrates how the XSpec pipeline is executed:
 
 <!-- "?v=" in the src parameter value is to invalidate cache -->
 
 ![XSpec pipeline](https://www.plantuml.com/plantuml/proxy?src=https://github.com/xspec/xspec/wiki/images/xspec_pipeline.txt?v=3)
 
-Jeni Tennison presented <a href="http://archive.xmlprague.cz/2009/presentations/Jeni-Tennison-Testing-XSLT-with-XSpec.pdf" target="_blank">XSpec at XML Prague 2011</a>.
+Jeni Tennison presented [XSpec at XML Prague 2009](https://archive.xmlprague.cz/2009/sessions.html#test_xslt_with_xspec):
 
-<a href="https://www.youtube.com/watch?v=iPOntyq6JiE" target="_blank"><img src="http://img.youtube.com/vi/iPOntyq6JiE/0.jpg" alt="Jeni Tennison's presentation at XML Prague 2011 - Test XSLT with XSpec" width="800"/></a>
+[![Jeni Tennison's presentation at XML Prague 2009 - Test XSLT with XSpec](https://img.youtube.com/vi/iPOntyq6JiE/hqdefault.jpg)](https://www.youtube.com/watch?v=iPOntyq6JiE)
 
 ## Compilation
 

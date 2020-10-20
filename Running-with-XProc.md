@@ -1,6 +1,6 @@
 ## Introduction
 
-[XProc](http://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](http://xproc.org/implementations/).
+[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html).
 
 ## Run an XSpec test with XProc
 

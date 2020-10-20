@@ -1,6 +1,6 @@
 ## Introduction
 
-[BaseX](http://basex.org/) is an open source XML database engine and XPath/XQuery 3.1 processor. BaseX can be run as [standalone](http://docs.basex.org/wiki/Standalone_Mode), [web application](http://docs.basex.org/wiki/Web_Application), [database server](http://docs.basex.org/wiki/Database_Server), [GUI application](http://docs.basex.org/wiki/Graphical_User_Interface), etc.
+[BaseX](https://basex.org/) is an open source XML database engine and XPath/XQuery 3.1 processor. BaseX can be run as [standalone](https://docs.basex.org/wiki/Standalone_Mode), [web application](https://docs.basex.org/wiki/Web_Application), [database server](https://docs.basex.org/wiki/Database_Server), [GUI application](https://docs.basex.org/wiki/Graphical_User_Interface), etc.
 
 ## Dependencies
 
@@ -8,7 +8,7 @@ In order to run XSpec tests with BaseX an XProc implementation needs to be insta
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
-1. Download the [.jar file of BaseX](http://files.basex.org/maven/org/basex/basex/8.6.4/basex-8.6.4.jar) (BaseX 8.6.4 is used here) and store it in a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
+1. Download the [`.jar` file of BaseX](https://basex.org/download/) (version 9.4.3 is used here) and store it in a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
 
 1. Make sure Java 1.7 or better is installed, e.g.:
 

@@ -31,7 +31,7 @@ First, declare the authentication in your `~/.m2/settings.xml` :
 </settings>
 ```
 
-Then, you'll need to sign artifacts to make them deployable. Maven has a plugin to sign artifacts but it requires GPG keys. Depending on your OS, create your GPG key and deploy it to a server (see [these instructions](http://central.sonatype.org/pages/working-with-pgp-signatures.html)). To make life simpler, create a key with no expiration date.
+Then, you'll need to sign artifacts to make them deployable. Maven has a plugin to sign artifacts but it requires GPG keys. Depending on your OS, create your GPG key and deploy it to a server (see [these instructions](https://central.sonatype.org/pages/working-with-pgp-signatures.html)). To make life simpler, create a key with no expiration date.
 
 Once your key created, declare it in your `~/.m2/settings.xml`:
 
@@ -131,4 +131,4 @@ mvn -Prelease org.sonatype.plugins:nexus-staging-maven-plugin:staging:release
 
 or use the Nexus web application to convert you artifact to a release.
 
-_This article is translated and adapted from @cmarchand [original article in French](http://blog.oxiane.com/2016/08/31/deployer-son-artifact-sur-maven-central/)._
+_This article is translated and adapted from @cmarchand [original article in French](https://blog.oxiane.com/2016/08/31/deployer-son-artifact-sur-maven-central/)._

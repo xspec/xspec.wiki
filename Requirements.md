@@ -10,8 +10,8 @@ XSpec requires Saxon XSLT processor running on Java.
 
 Saxon can be downloaded from:
 
-- [Saxon HE](http://sourceforge.net/projects/saxon/files/Saxon-HE) (open source)
-- [Saxon PE/EE](http://saxonica.com/download/download_page.xml) (commercial products)
+- [Saxon HE](https://sourceforge.net/projects/saxon/files/Saxon-HE/) (open source)
+- [Saxon PE/EE](https://www.saxonica.com/download/download_page.xml) (commercial products)
 
 XSpec v1.6 is tested on Saxon 9.9 (recommended), 9.8, 10 and 9.7.
 

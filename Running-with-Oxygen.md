@@ -1,8 +1,8 @@
-XSpec is integrated with the <a href="http://www.oxygenxml.com" target="_blank">Oxygen XML editor</a> since version 14.0. Check out the <a href="https://www.oxygenxml.com/doc/ug-editor/topics/xslt-unit-test-xspec.html" target="_blank">official Oxygen documentation</a>.
+XSpec is integrated with the SyncRO Soft [Oxygen XML Editor](https://www.oxygenxml.com/) since version 14.0. Check out its [official Oxygen documentation](https://www.oxygenxml.com/doc/ug-editor/topics/xslt-unit-test-xspec.html).
 
-Oxygen published a <a href="https://www.oxygenxml.com/events/2018/webinar_xspec_unit_testing_for_xslt_and_schematron.html" target="_blank">webinar on testing XSLT and Schematron with XSpec</a>.
+SyncRO Soft published a webinar on testing XSLT and Schematron with XSpec:
 
-<a href="https://www.oxygenxml.com/events/2018/webinar_xspec_unit_testing_for_xslt_and_schematron.html" target="_blank"><img src="https://img.youtube.com/vi/Njo4tauHZbQ/maxresdefault.jpg" alt="Oxygen Webinar - XSpec Unit Testing for XSLT and Schematron" width="800"/></a>
+[![Oxygen Webinar - XSpec Unit Testing for XSLT and Schematron](https://img.youtube.com/vi/Njo4tauHZbQ/maxresdefault.jpg)](https://www.oxygenxml.com/events/2018/webinar_xspec_unit_testing_for_xslt_and_schematron.html)
 
 ## Running the Latest Version of XSpec with Oxygen
 

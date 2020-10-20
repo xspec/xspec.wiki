@@ -48,7 +48,7 @@ The first method is useful if you already have example XML documents that you wa
 </x:scenario>
 ```
 
-The second method is related to the concept of a <a href="http://en.wikipedia.org/wiki/Mock_object" target="_blank">mock object</a>: it is an example of some XML which you have created simply for testing purposes. The XML might not be legal; it only needs to have the attributes or content necessary for the particular behaviour that needs to be tested. For example:
+The second method is related to the concept of a [mock object](https://en.wikipedia.org/wiki/Mock_object): It is an example of some XML which you have created simply for testing purposes. The XML might not be legal; it only needs to have the attributes or content necessary for the particular behaviour that needs to be tested. For example:
 
 ```xml
 <x:scenario label="when processing a para element">
