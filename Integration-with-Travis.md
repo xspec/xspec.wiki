@@ -24,23 +24,24 @@ The following example illustrates how to run XSpec tests in a Travis build for a
 2. Create the shell script `run-xspec-tests.sh` that runs all the XSpec tests in the `test` directory (modify the path `/tmp/xspec/bin/xspec.sh` in the second line if needed):
 
    ```shell
-   for xspectest in *.xspec;
-   do /tmp/xspec/bin/xspec.sh $xspectest &> result.log;
-       if grep -q ".*failed:\s[1-9]" result.log || grep -q -E "\*+\sError\s(running|compiling)\sthe\stest\ssuite" result.log;
-           then
-               echo "FAILED: $xspectest";
-               echo "---------- result.log";
-               cat result.log;
-               echo "----------";
-               exit 1;
-           else echo "OK: $xspectest";
+   #! /bin/bash
+
+   for xspecfile in *.xspec; do
+       if /tmp/xspec/bin/xspec.sh -e "${xspecfile}" &> result.log; then
+           echo "OK: ${xspecfile}"
+       else
+           echo "FAILED: ${xspecfile}"
+           echo "---------- result.log"
+           cat result.log
+           echo "----------"
+           exit 1
        fi
    done
    ```
 
    This shell script outputs the name of the successful XSpec test executed. If an XSpec fails, the script stops, provides the name of the failing test and output the error message stored in the log file `result.log`.
 
-   Note that this `run-xspec-tests.sh` is only for illustration purposes. It is not only very slow but also error-prone. For more serious purposes, consider using [Ant](Running-with-Ant).
+   Note that this `run-xspec-tests.sh` is only for illustration purposes. It is very slow. For more serious purposes, consider using [Ant](Running-with-Ant).
 
 3. Push to your GitHub repository the following files:
 
