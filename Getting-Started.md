@@ -219,7 +219,7 @@ There are many ways to integrate XSpec into your workflow. Here are a few tips:
   SET PATH=%PATH%;C:\xspec\bin
   ```
 
-- By default, XSpec stores its result documents in the subdirectory `xspec` of the folder where the particular stylesheet that you are testing resides. You may want to change the variable `TEST_DIR` to the system temporary folder:
+- By default, XSpec stores its result documents in the subdirectory `xspec` of the folder where the particular XSpec file that you are testing resides. You may want to change the variable `TEST_DIR` to the system temporary folder:
 
   ```bash
   export TEST_DIR=/tmp/xspec
