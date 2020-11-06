@@ -79,6 +79,7 @@ Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-h] file
   -c             output test coverage report (XSLT only)
   -j             output JUnit report
   -catalog file  use XML Catalog file to locate resources
+  -e             treat failed tests as error
   -h             display this help message
 $ ant -buildfile target/dependency/xspec-2.0-SNAPSHOT/build.xml -projecthelp
 Buildfile: .../target/dependency/xspec-2.0-SNAPSHOT/build.xml

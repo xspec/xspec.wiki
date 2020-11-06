@@ -61,6 +61,7 @@ For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C
      -c             output test coverage report (XSLT only)
      -j             output JUnit report
      -catalog file  use XML Catalog file to locate resources
+     -e             treat failed tests as error
      -h             display this help message
    ```
 
