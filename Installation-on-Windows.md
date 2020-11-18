@@ -39,7 +39,7 @@ For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C
 
    `SAXON_CP` has precedence over `SAXON_HOME`.
 
-   If you want to make the change permanent, set the environment variable in System Control Panel (or `setx` command).
+   If you want to make the change permanent, set the environment variable in System Control Panel (or [`setx` command](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/setx)).
 
 3. Test the batch script with this command:
 
