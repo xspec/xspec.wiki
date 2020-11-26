@@ -13,43 +13,43 @@ Starting with v2.0, Maven artifact [`io.xspec:xspec`](https://search.maven.org/a
 For example, with this `pom.xml`
 
 ```xml
-    <repositories>
-        <!-- Added to get the 2.0-SNAPSHOT of XSpec. Can be removed when the 2.0 stable is released -->
-        <repository>
-            <id>ossrh-snapshot</id>
-            <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
 
-    <build>
-        <plugins>
-            <plugin>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>unpack-xspec</id>
-                        <goals>
-                            <goal>unpack</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <artifactItems>
-                        <artifactItem>
-                            <groupId>io.xspec</groupId>
-                            <artifactId>xspec</artifactId>
-                            <version>2.0-SNAPSHOT</version>
-                            <classifier>enduser-files</classifier>
-                            <type>zip</type><!-- tar.gz is also available -->
-                        </artifactItem>
-                    </artifactItems>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
+  <groupId>com.mycompany.app</groupId>
+  <artifactId>my-app</artifactId>
+  <version>1</version>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>unpack-xspec</id>
+            <goals>
+              <goal>unpack</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <artifactItems>
+            <artifactItem>
+              <groupId>io.xspec</groupId>
+              <artifactId>xspec</artifactId>
+              <version>2.0.7</version>
+              <classifier>enduser-files</classifier>
+              <type>zip</type><!-- "tar.gz" is also available -->
+            </artifactItem>
+          </artifactItems>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
 ```
 
 you can fetch the XSpec file set
@@ -57,20 +57,21 @@ you can fetch the XSpec file set
 ```console
 $ mvn dependency:unpack
 ...
-[INFO] --- maven-dependency-plugin:2.8:unpack (default-cli) @ ... ---
-[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.0-SNAPSHOT:zip
+[INFO] --- maven-dependency-plugin:2.8:unpack (default-cli) @ my-app ---
+[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.0.7:zip
 Downloading from ...
+Downloaded from ...
 [INFO] Unpacking ...
 ```
 
 and once fetched, you can run XSpec from there:
 
 ```console
-$ target/dependency/xspec-2.0-SNAPSHOT/bin/xspec.sh -h
+$ target/dependency/xspec-2.0.7/bin/xspec.sh -h
 Saxon script not found, invoking JVM directly instead.
 
 SAXON_CP and SAXON_HOME both not set!
-Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-h] file
+Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 
   file           the XSpec document
   -t             test an XSLT stylesheet (the default)
@@ -81,8 +82,8 @@ Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-h] file
   -catalog file  use XML Catalog file to locate resources
   -e             treat failed tests as error
   -h             display this help message
-$ ant -buildfile target/dependency/xspec-2.0-SNAPSHOT/build.xml -projecthelp
-Buildfile: .../target/dependency/xspec-2.0-SNAPSHOT/build.xml
+$ ant -buildfile target/dependency/xspec-2.0.7/build.xml -projecthelp
+Buildfile: .../target/dependency/xspec-2.0.7/build.xml
 
     Usage:
 
