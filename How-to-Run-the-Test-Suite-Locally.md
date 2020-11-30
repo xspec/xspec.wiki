@@ -1,4 +1,4 @@
-XSpec is automatically tested via GitHub Actions, Travis CI, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the master branch. Contributors can also run the test suite locally before submitting a pull request, this usually avoids breaking tests and speeds up the review process.
+XSpec is automatically tested via GitHub Actions, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the master branch. Contributors can also run the test suite locally before submitting a pull request, this usually avoids breaking tests and speeds up the review process.
 
 ## Contents
 
