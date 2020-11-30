@@ -19,9 +19,10 @@ When `@run-as="external"`, XSpec changes its way of handling the tested styleshe
 `@run-as="external"` will help when you need to
 
 - test an XSLT package
-- test with a source node or test a full transformation ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ))
 - test with a static parameter (`/x:description/x:param/@static`)
-- specify a Saxon configuration per scenario
+- specify a Saxon configuration per scenario (`$x:saxon-config`)
+- test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
+- test with a source node or test a full transformation ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ))
 
 ## Using This Feature
 
