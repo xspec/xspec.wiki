@@ -22,3 +22,7 @@ For example, in this stylesheet
 ```
 
 Alternatively, you may want to refactor your stylesheet so that the global context item is always accessed indirectly as a single global parameter and then your XSpec can override it with a global `x:param`. See [`tutorial/global-context-item/`](https://github.com/xspec/xspec/tree/master/tutorial/global-context-item).
+
+## Different global context item in each scenario
+
+When `/x:description/@run-as` is `external`, every XSpec scenario has a different global context item depending on how the tested component is invoked. See its [page](External-Transformation#global-context-item) for details.
