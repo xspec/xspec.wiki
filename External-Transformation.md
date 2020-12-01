@@ -22,7 +22,7 @@ When `@run-as="external"`, XSpec changes its way of handling the tested styleshe
 - test with a static parameter (`/x:description/x:param/@static`)
 - specify a Saxon configuration per scenario (`$x:saxon-config`)
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
-- test with a source node or test a full transformation ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ))
+- expect `x:context` to be the global context item ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ), [example](https://github.com/xspec/xspec/issues/132))
 
 ## Using This Feature
 
