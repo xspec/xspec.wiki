@@ -290,7 +290,7 @@ Note that in this case, `@test` must _not_ be an instance of `xs:boolean`. If `@
 
 ### Describing an `xs:boolean` XPath expression
 
-Sometimes you may want to determine Success or Failure by yourself instead of letting XSpec compare the expected result with the actual result. In that case, describe an `xs:boolean` XPath expression in `@test` and do not describe the expected result anywhere else in `x:expect`. Then your XPath expression determines whether the test is Success (`xs:boolean` true) or Failure (`xs:boolean` false).
+Sometimes you may want to determine Success or Failure by yourself instead of letting XSpec compare the expected result with the actual result. In that case, you should describe an `xs:boolean` XPath expression in `@test` and do not describe the expected result anywhere else in `x:expect`. Then your XPath expression determines whether the test is Success (`xs:boolean` true) or Failure (`xs:boolean` false).
 
 For example:
 
@@ -303,27 +303,9 @@ For example:
 </x:scenario>
 ```
 
-#### Describing an `xs:boolean` XPath expression in `@test` is error prone
+Note that in this case, `@test` must be an instance of `xs:boolean`. If `@test` is not an instance of `xs:boolean`, then `x:expect` is considered to be [filtering the actual result](#describing-the-expected-result-and-filtering-the-actual-result).
 
-The boolean usage of XSpec `@test` does _not_ work like XSLT `xsl:if/@test`:
-
-- The boolean usage of XSpec `@test` must be an instance of `xs:boolean`. The other types including an empty sequence are not considered as the boolean usage.
-- XSLT `xsl:if/@test` takes the [effective boolean value](https://www.w3.org/TR/xpath-30/#dt-ebv).
-
-For example:
-
-```xml
-<x:scenario label="when creating a table">
-   <x:call template="createTable" />
-   <x:expect
-      label="its width should be greater than 100"
-      test="/table/@width gt 100" />
-</x:scenario>
-```
-
-This test will be Success when the tested template generates no `@width`, because `@test` is evaluated to be an empty sequence and you did not describe the expected result anywhere else in `x:expect` (i.e. you expect an empty sequence).
-
-See also [this example](https://github.com/expath/xspec/issues/5).
+Do not confuse `xs:boolean` with the [effective boolean value](https://www.w3.org/TR/xpath-30/#dt-ebv). XSpec's `@test` does not work like XSLT's `xsl:if/@test`. XSLT's `@test` takes the effective boolean value.
 
 ### Ignoring some portions (`...`) in the expected result
 
