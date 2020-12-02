@@ -212,7 +212,7 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
   <x:scenario label="when calling a template">
      <x:call template="generate-doc" />
      <x:expect
-        label="the result should be the same as expected.xml"
+        label="the result should be a document node equal to expected.xml"
         href="expected.xml" />
   </x:scenario>
   ```
@@ -231,7 +231,7 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
   </x:scenario>
   ```
 
-  Note that you must be careful writing `@select`. In this example, if you write `select="e/@bar"` without `@as` and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
+  Note that you must be careful writing `@select`. In this example, if you write `select="e/@bar"` (an inadvertent error in writing `select="e/@foo"`) without `@as` and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
 - `@href` and `@select`
 
@@ -239,14 +239,14 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
   <x:scenario label="when calling a template">
      <x:call template="generate-element" />
      <x:expect
-        label="the result should be the same as the bar element in expected.xml"
+        label="the result should be equal to the bar element in expected.xml"
         href="expected.xml"
         select="foo/bar"
         as="element(bar)" />
   </x:scenario>
   ```
 
-  Note that you must be careful writing `@select`. In this example, if you omit `@as` when `expected.xml` does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
+  Note that you must be careful writing `@select`. In this example, if you omit `@as` when `expected.xml` inadvertently does not have the specified `bar` element and the tested template generates an empty sequence, then the test is Success because `@select` is also an empty sequence.
 
 ### Describing the expected result and filtering the actual result
 
@@ -279,7 +279,7 @@ For example:
       </tr>
    </x:expect>
    <x:expect
-      label="the second row should be the same as the third row in expected.xml"
+      label="the second row should be equal to the third row in expected.xml"
       test="/table/tbody/tr[2]"
       href="expected.xml"
       select="/html/body/table/tbody/tr[3]" />
