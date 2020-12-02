@@ -337,14 +337,16 @@ For more examples of the three dot feature, see the test [scenarios](https://git
 
 In `@test`, you can use the variable `$x:result` to access the actual result as is (i.e. the raw result of calling the function or the template, or of applying the template rule).
 
-### Context node (`.`) in `@test`
+### Context item (`.`) in `@test`
 
-If the actual result is a sequence of nodes except attribute and namespace nodes, it is wrapped in a document node and this document node is set as the context node (`.`) of the XPath expression in `@test`.
+- If the actual result is a sequence of nodes except attribute and namespace nodes, it is wrapped in a document node and this document node is set as the context item (`.`) of the XPath expression in `@test`.
+- Else if the actual result is a single item, the raw actual result ([`$x:result`](#accessing-the-raw-actual-result-xresult-in-test)) is set as the context item (`.`) of `@test`.
+- Else the context item (`.`) in `@test` is absent.
 
-The most notable differences between `.` and [`$x:result`](#accessing-the-raw-actual-result-xresult-in-test) are
+#### Notable differences between the wrapped `.` and `$x:result` in `@test`
 
-- Nodes in `.` always have tree relationship. Items in `$x:result` do not always have a common root.
-- Adjacent text nodes in `.` are always combined. It doesn't happen in `$x:result` unless it happened within the tested stylesheet.
+- Nodes in the wrapped `.` always have tree relationship. Items in `$x:result` do not always have a common root.
+- Adjacent text nodes in the wrapped `.` are always combined. It doesn't happen in `$x:result` unless it happened within the tested stylesheet.
 
 For example, with this stylesheet and XSpec, all `x:expect` tests are Success:
 
@@ -392,11 +394,11 @@ XSpec
 </x:scenario>
 ```
 
-#### Context node (`.`) is not always available in `@test`
+#### Context item (`.`) is not always available in `@test`
 
-Note that depending on the actual result, the context node (`.`) in `@test` may not always exist and may be different from what you expect. In `@test`, if you like to inspect the actual result as is, you must use [`$x:result`](#accessing-the-raw-actual-result-xresult-in-test) instead of the context node (`.`).
+Depending on the actual result, the context item (`.`) in `@test` may be absent or may be different from what you expect. In `@test`, if you like to inspect the actual result as is, you must use [`$x:result`](#accessing-the-raw-actual-result-xresult-in-test) instead of the context item (`.`).
 
-The context node (`.`) in `@test` is available only on XSLT. On XQuery, `@test` is evaluated without any context item.
+The context item (`.`) in `@test` is available only on XSLT. On XQuery, the context item (`.`) in `@test` is always absent.
 
 ## Global Parameters
 
