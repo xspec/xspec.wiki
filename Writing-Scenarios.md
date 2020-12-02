@@ -286,19 +286,7 @@ For example:
 </x:scenario>
 ```
 
-Note that `@test` must _not_ be an instance of `xs:boolean`. If `@test` is an instance of `xs:boolean`, then `x:expect` is considered to be [expressing the boolean test result](#describing-an-xsboolean-xpath-expression) and any other factors in `x:expect` are ignored. For example,
-
-```xml
-<x:scenario label="Calling a function">
-   <x:call function="eg:func" />
-   <x:expect
-      label="should return false??"
-      test="$x:result"
-      select="false()" />
-</x:scenario>
-```
-
-This test is Success when the tested function returns `true()`, whatever you write in `@select`.
+Note that in this case, `@test` must _not_ be an instance of `xs:boolean`. If `@test` is an instance of `xs:boolean`, then `x:expect` is considered to be [expressing the boolean test result](#describing-an-xsboolean-xpath-expression).
 
 ### Describing an `xs:boolean` XPath expression
 
