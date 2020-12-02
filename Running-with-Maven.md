@@ -98,3 +98,45 @@ Main targets:
  xspec  Generates the result of XSpec tests
 Default target: xspec
 ```
+
+Or, just using command line without `pom.xml`:
+
+```console
+$ mvn dependency:unpack -Dartifact=io.xspec:xspec:2.0.7:tar.gz:enduser-files -DoutputDirectory=/tmp/xspec
+...
+[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.0.7:tar.gz
+Downloading from ...
+Downloaded from ...
+[INFO] Unpacking ...
+...
+$ /tmp/xspec/xspec-2.0.7/bin/xspec.sh -h
+Saxon script not found, invoking JVM directly instead.
+
+SAXON_CP and SAXON_HOME both not set!
+Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
+
+  file           the XSpec document
+  -t             test an XSLT stylesheet (the default)
+  -q             test an XQuery module (mutually exclusive with -t and -s)
+  -s             test a Schematron schema (mutually exclusive with -t and -q)
+  -c             output test coverage report (XSLT only)
+  -j             output JUnit report
+  -catalog file  use XML Catalog file to locate resources
+  -e             treat failed tests as error
+  -h             display this help message
+$ ant -buildfile /tmp/xspec/xspec-2.0.7/build.xml -projecthelp
+Buildfile: /tmp/xspec/xspec-2.0.7/build.xml
+
+    Usage:
+
+      * Command-line
+          https://github.com/xspec/xspec/wiki/Running-with-Ant
+
+      * Oxygen XSLT transformation scenario
+          https://github.com/xspec/xspec/wiki/Running-with-Oxygen
+
+Main targets:
+
+ xspec  Generates the result of XSpec tests
+Default target: xspec
+```
