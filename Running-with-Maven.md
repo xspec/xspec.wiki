@@ -6,7 +6,7 @@ An external project, [Jxsl](https://code.google.com/archive/p/jxsl/), provides a
 
 Another external project, [Maven Plugin for XSpec](https://github.com/nkutsche/xspec-maven-plugin/), is a Maven plugin wrapper to execute the native XSpec framework by an internal ANT process.
 
-## Fetching XSpec file set in Maven
+## Fetching XSpec file set in Maven [![Maven Central](https://img.shields.io/maven-central/v/io.xspec/xspec.svg?label=Maven%20Central)](https://search.maven.org/artifact/io.xspec/xspec)
 
 Starting with v2.0, Maven artifact [`io.xspec:xspec`](https://search.maven.org/artifact/io.xspec/xspec) provides `enduser-files` classifier. It is a zip file containing a subset of this repository, chosen for end-users. Files useless for end-users to run XSpec are not included.
 
