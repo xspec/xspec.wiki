@@ -12,7 +12,7 @@ When `@run-as="external"`, XSpec changes its way of handling the tested styleshe
 
 `@run-as="external"` is currently an **experimental** feature and subject to change. Any feedback is welcome.
 
-`@run-as="external"` is only for XSLT. `@run-as` is ignored on XQuery.
+`@run-as="external"` is only for XSLT and Schematron. `@run-as` is ignored on XQuery.
 
 ## Use Cases
 
@@ -20,9 +20,9 @@ When `@run-as="external"`, XSpec changes its way of handling the tested styleshe
 
 - test an XSLT package
 - test with a static parameter (`/x:description/x:param/@static`)
-- specify a Saxon configuration per scenario (`$x:saxon-config`)
+- expect `x:context` to be the [global context item](#global-context-item)
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
-- expect `x:context` to be the global context item ([example](https://groups.google.com/g/xspec-users/c/A06IijVXCPw/m/JuaP5Mv1AQAJ), [example](https://github.com/xspec/xspec/issues/132))
+- specify a Saxon configuration per scenario ([`$x:saxon-config`](#saxon-configuration))
 
 ## Using This Feature
 
