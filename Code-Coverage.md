@@ -10,8 +10,6 @@ This is an example of code coverage with the provided tutorial example included 
 
 ```console
 $ bin/xspec.sh -c tutorial/coverage/demo.xspec
-Saxon script not found, invoking JVM directly instead.
-
 Creating Test Stylesheet...
 
 Running Tests...

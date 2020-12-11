@@ -68,8 +68,6 @@ and once fetched, you can run XSpec from there:
 
 ```console
 $ target/dependency/xspec-2.0.7/bin/xspec.sh -h
-Saxon script not found, invoking JVM directly instead.
-
 SAXON_CP and SAXON_HOME both not set!
 Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 
@@ -110,8 +108,6 @@ Downloaded from ...
 [INFO] Unpacking ...
 ...
 $ /tmp/xspec/xspec-2.0.7/bin/xspec.sh -h
-Saxon script not found, invoking JVM directly instead.
-
 SAXON_CP and SAXON_HOME both not set!
 Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 

@@ -27,9 +27,7 @@ bin\xspec.bat -q tutorial\xquery-tutorial.xspec
 
 Note that you invoke the XSpec script with `-q` option against the _test_, not the XQuery. The output in the command line should be similar to this:
 
-```
-Saxon script not found, invoking JVM directly instead.
-
+```console
 Creating XSpec Directory at tutorial/xspec...
 
 Creating Test Stylesheet...

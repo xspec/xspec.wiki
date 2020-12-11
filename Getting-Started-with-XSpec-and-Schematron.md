@@ -32,8 +32,6 @@ bin\xspec.bat -s tutorial\schematron\demo-01.xspec
 The output in the command line should be similar to this:
 
 ```console
-Saxon script not found, invoking JVM directly instead.
-
 Creating XSpec Directory at tutorial/schematron/xspec...
 
 Setting up Schematron...
