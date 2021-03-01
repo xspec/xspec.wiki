@@ -1,4 +1,4 @@
-XSpec is a unit test and [behaviour-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development) (BDD) framework for XSLT, XQuery, and Schematron. It is based on the Spec framework of [RSpec](http://rspec.info/), which is a BDD framework for Ruby.
+XSpec is a unit test and [behaviour-driven development](https://en.wikipedia.org/wiki/Behavior-driven_development) (BDD) framework for XSLT, XQuery, and Schematron. It is based on the Spec framework of [RSpec](https://rspec.info/), which is a BDD framework for Ruby.
 
 XSpec consists of a syntax for describing the behaviour of XSLT, XQuery, or Schematron code, and some code that enables to test code against those descriptions.
 

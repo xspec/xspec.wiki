@@ -64,7 +64,7 @@ sudo apt install curl
 
 Windows 10 1803 or later has `curl` built-in.
 
-For older versions of Windows, installing [`curl`](https://curl.haxx.se/) and including it in `PATH` may work. (not tested)
+For older versions of Windows, installing [`curl`](https://curl.se/) and including it in `PATH` may work. (not tested)
 
 </details>
 

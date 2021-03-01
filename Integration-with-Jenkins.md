@@ -1,4 +1,4 @@
-[Jenkins](https://jenkins.io/) is one of the most popular Continuous Integration servers. XSpec tests can be easily integrated with Jenkins: XSpec test results are outputted in JUnit which is understood natively by Jenkins and this allows to automatically generate charts and metrics inside Jenkins.
+[Jenkins](https://www.jenkins.io/) is one of the most popular Continuous Integration servers. XSpec tests can be easily integrated with Jenkins: XSpec test results are outputted in JUnit which is understood natively by Jenkins and this allows to automatically generate charts and metrics inside Jenkins.
 
 Here are some screenshot showing how to integrate XSpec tests in Jenkins.
 
