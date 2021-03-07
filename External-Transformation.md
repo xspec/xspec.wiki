@@ -1,18 +1,13 @@
-XSpec v2.0 introduced a new feature which is controlled by `/x:description/@run-as`.
+XSpec v2.0 introduced a new, **experimental** feature that invokes the tested templates and functions indirectly via `fn:transform()` instead of by importing them directly. This feature is controlled by `/x:description/@run-as`. This table compares the options for this attribute:
 
-When `@run-as` does not exist or it is `@run-as="import"`, XSpec behaves in the same way as its earlier versions:
+|  | `@run-as="import"` or Attribute Omitted | `@run-as="external"` |
+| --- | --- |---|
+| XSpec Imports Tested Stylesheet with `xsl:import`? | Yes | No |
+| How XSpec Invokes Tested Templates and Functions | Directly  | Indirectly, via `fn:transform()` |
 
-- XSpec imports the tested stylesheet with `xsl:import`.
-- XSpec invokes the tested templates and functions directly.
+`@run-as="external"` is currently an experimental feature and subject to change. Any feedback is welcome.
 
-When `@run-as="external"`, XSpec changes its way of handling the tested stylesheet:
-
-- XSpec does not import the tested stylesheet.
-- XSpec invokes the tested templates and functions indirectly via `fn:transform()`.
-
-`@run-as="external"` is currently an **experimental** feature and subject to change. Any feedback is welcome.
-
-`@run-as="external"` is only for XSLT and Schematron. `@run-as` is ignored on XQuery.
+`@run-as="external"` is only for XSLT and Schematron. The `@run-as` attribute is ignored in tests for XQuery.
 
 ## Use Cases
 
@@ -24,22 +19,22 @@ When `@run-as="external"`, XSpec changes its way of handling the tested styleshe
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
 - specify a Saxon configuration per scenario ([`$x:saxon-config`](#saxon-configuration))
 
-## Using This Feature
+## How to Use This Feature
 
 Set `/x:description/@run-as` = `external`.
 
 Examples can be found in [`test/external_*.xspec`](https://github.com/xspec/xspec/search?q=filename%3Aexternal+extension%3Axspec+path%3A%2Ftest&type=code).
 
-## Caveats
+## Caveats and Limitations
 
 Do not think that `@run-as="external"` is universally better just because it's newer. You might find that some of your existing tests cannot use this option.
 
 - You can't test components in a package unless they are exposed or are made accessible via another component.
-  - Note in particular that functions are not exposed by default even if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`). If the test uses `x:call/@function` with functions that don't declare any visibility, the test will issue an error like `XTDE0041: Cannot invoke function foo#1 externally, because it is not public`.
+  - Note, in particular, that functions are not exposed by default even if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`). If the test uses `x:call/@function` with functions that don't declare any visibility, the test will issue an error like `XTDE0041: Cannot invoke function foo#1 externally, because it is not public`.
   - To test private components, you may want to
     - wrap them in an explicit package and expose them [using `xsl:expose`](https://stackoverflow.com/q/57198992), if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`).
     - temporarily change their visibility [using static parameters](https://github.com/xspec/xspec/issues/1017#issuecomment-663959484), if they are in an explicit package.
-- In XPath expressions in XSpec files (`x:expect/@select` etc.), you can't access variables and functions defined in the tested stylesheet.
+- In XPath expressions in XSpec files (such as `x:expect/@select`), you can't access variables and functions defined in the tested stylesheet.
 - You can't override global variables defined in the tested stylesheet.
 - Saxon 9.8.0.8 or later is required, because of a breaking change in `vendor-options` of `fn:transform()`.
 
@@ -49,7 +44,7 @@ The global context item is a context item where global `xsl:param` and `xsl:vari
 
 When `@run-as` does not exist or it is `@run-as="import"`, the global context item is [always absent](Global-Context-Item).
 
-When `@run-as=external`, every XSpec scenario has a different global context item depending on how the tested component is invoked:
+When `@run-as="external"`, every XSpec scenario has a different global context item depending on how the tested component is invoked:
 
 ### _apply-templates_ invocation (`x:context` without `x:call[@template]`)
 
@@ -77,11 +72,11 @@ They do not take effect in the tested stylesheet. They can be used only in XPath
 
 ## Saxon Configuration
 
-For your convenience, `$x:saxon-config` declared by `x:variable` is passed to `fn:transform()` as `QName('http://saxon.sf.net/', 'configuration')` of `vendor-options`.
+If you need to configure Saxon options for the external transform, you can use `x:variable` in your XSpec file to create a variable named `$x:saxon-config`. When the test invokes `fn:transform`, the input map that defines transformation options includes a `vendor-options` map entry whose key is `QName('http://saxon.sf.net/', 'configuration')` and whose value is your value of `$x:saxon-config`.
 
 Note:
 
-- On Saxon 9.9.1.6 or less, URI in `$x:saxon-config` may need to be absolute due to a Saxon [bug](https://saxonica.plan.io/issues/4471).
+- On Saxon 9.9.1.6 or earlier, URI in `$x:saxon-config` may need to be absolute due to a Saxon [bug](https://saxonica.plan.io/issues/4471).
 - When you use `$x:saxon-config`, the tested stylesheet can't call a function passed as a parameter. ([example](https://github.com/xspec/xspec/issues/762#issuecomment-607489027))
 
 ## Code Coverage
