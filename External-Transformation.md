@@ -40,6 +40,7 @@ Do not think that `@run-as="external"` is universally better just because it's n
     - wrap them in an explicit package and expose them [using `xsl:expose`](https://stackoverflow.com/q/57198992), if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`).
     - temporarily change their visibility [using static parameters](https://github.com/xspec/xspec/issues/1017#issuecomment-663959484), if they are in an explicit package.
 - In XPath expressions in XSpec files (`x:expect/@select` etc.), you can't access variables and functions defined in the tested stylesheet.
+- You can't override global variables defined in the tested stylesheet.
 - Saxon 9.8.0.8 or later is required, because of a breaking change in `vendor-options` of `fn:transform()`.
 
 ## Global Context Item
@@ -68,11 +69,11 @@ When `@run-as=external`, every XSpec scenario has a different global context ite
 
 ### XSpec global parameters (`/x:description/x:param`)
 
-They take effect in the tested stylesheet. (Their corresponding global `xsl:param` must be declared in the tested stylesheet.)
+They take effect in the tested stylesheet, overriding a global `xsl:param` element declared there. XSpec tests that use external transformations cannot override global `xsl:variable` elements in the tested stylesheet.
 
 ### XSpec global variables (`/x:description/x:variable`)
 
-They do not take effect in the tested stylesheet. They can be used only in XPath expressions in XSpec files (`x:expect/@select` etc.)
+They do not take effect in the tested stylesheet. They can be used only in XPath expressions in XSpec files (such as `x:expect/@select`).
 
 ## Saxon Configuration
 
