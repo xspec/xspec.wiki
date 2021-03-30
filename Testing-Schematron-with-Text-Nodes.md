@@ -28,7 +28,7 @@ And suppose you test it with this XSpec:
             </conbody>
         </x:context>
         <x:expect-report id="above-mentioned" role="info" />
-        <x:expect-report id="above-mentioned" location="/conbody[1]/p[1]/text()[1]" role="info" />
+        <x:expect-report id="above-mentioned" location="//text()[. eq 'above-mentioned']" role="info" />
     </x:scenario>
 </x:description>
 ```
@@ -40,13 +40,13 @@ C:\test>xspec.bat -s test1.xspec
 ...
 report above-mentioned info
       FAILED
-report above-mentioned info /conbody[1]/p[1]/text()[1]
+report above-mentioned info //text()[. eq 'above-mentioned']
       FAILED
 ...
 passed: 0 / pending: 0 / failed: 2 / total: 2
 ```
 
-They fail, because [the _skeleton_ Schematron implementation](https://github.com/Schematron/schematron) bundled with XSpec does not visit text nodes by default:
+They fail, because [the _skeleton_ Schematron implementation](https://github.com/Schematron/schematron) bundled into XSpec does not visit text nodes by default:
 
 - [_Default value for the "only-child-elements" parameter_](https://github.com/Schematron/schematron/issues/45)
 - [_Default value for the "visit-text" parameter_](https://github.com/Schematron/schematron/issues/46)
@@ -69,7 +69,7 @@ To make `<sch:rule context="text()">` work, you need to tell the _skeleton_ Sche
             </conbody>
         </x:context>
         <x:expect-report id="above-mentioned" role="info" />
-        <x:expect-report id="above-mentioned" location="/conbody[1]/p[1]/text()[1]" role="info" />
+        <x:expect-report id="above-mentioned" location="//text()[. eq 'above-mentioned']" role="info" />
     </x:scenario>
 </x:description>
 ```
@@ -82,7 +82,7 @@ This time the _skeleton_ Schematron implementation visits text nodes and the 1st
 C:\test>xspec.bat -s test2.xspec
 ...
 report above-mentioned info
-report above-mentioned info /conbody[1]/p[1]/text()[1]
+report above-mentioned info //text()[. eq 'above-mentioned']
       FAILED
 ...
 passed: 1 / pending: 0 / failed: 1 / total: 2
@@ -97,16 +97,16 @@ To make `@location` work with text nodes, you have to fix the _skeleton_ Schemat
 For example, you can use another Schematron implementation called [SchXslt](https://github.com/schxslt/schxslt):
 
 ```console
-C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.6.2/core/src/main/resources/xslt/2.0/include.xsl"
+C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.7/core/src/main/resources/xslt/2.0/include.xsl"
 
-C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.6.2/core/src/main/resources/xslt/2.0/expand.xsl"
+C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.7/core/src/main/resources/xslt/2.0/expand.xsl"
 
-C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.6.2/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
+C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.7/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
 
 C:\test>xspec.bat -s test1.xspec
 ...
 report above-mentioned info
-report above-mentioned info /conbody[1]/p[1]/text()[1]
+report above-mentioned info //text()[. eq 'above-mentioned']
 ...
 passed: 2 / pending: 0 / failed: 0 / total: 2
 ```
@@ -118,10 +118,10 @@ Also note that SchXslt visits text nodes by default. You don't need to set globa
 On Ant, specify the Schematron implementation via Ant properties:
 
 ```console
-C:\test>ant -buildfile "...\build.xml" -lib "...\saxon9he.jar" -Dtest.type=s -Dxspec.xml="...\test1.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.6.2-xslt-only\schxslt-1.6.2\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.6.2-xslt-only\schxslt-1.6.2\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.6.2-xslt-only\schxslt-1.6.2\2.0\compile-for-svrl.xsl"
+C:\test>ant -buildfile "...\build.xml" -lib "...\saxon9he.jar" -Dtest.type=s -Dxspec.xml="...\test1.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.7-xslt-only\schxslt-1.7\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.7-xslt-only\schxslt-1.7\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.7-xslt-only\schxslt-1.7\2.0\compile-for-svrl.xsl"
 ...
      [java] report above-mentioned info
-     [java] report above-mentioned info /conbody[1]/p[1]/text()[1]
+     [java] report above-mentioned info //text()[. eq 'above-mentioned']
 ...
      [xslt] passed: 2 / pending: 0 / failed: 0 / total: 2
 ```
