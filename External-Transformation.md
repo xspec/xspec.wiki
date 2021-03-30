@@ -1,9 +1,9 @@
 XSpec v2.0 introduced a new, **experimental** feature that invokes the tested templates and functions indirectly via `fn:transform()` instead of by importing them directly. This feature is controlled by `/x:description/@run-as`. This table compares the options for this attribute:
 
-|  | `@run-as="import"` or Attribute Omitted | `@run-as="external"` |
-| --- | --- |---|
-| XSpec Imports Tested Stylesheet with `xsl:import`? | Yes | No |
-| How XSpec Invokes Tested Templates and Functions | Directly  | Indirectly, via `fn:transform()` |
+|                                                    | `@run-as="import"` or Attribute Omitted | `@run-as="external"`             |
+| -------------------------------------------------- | --------------------------------------- | -------------------------------- |
+| XSpec Imports Tested Stylesheet with `xsl:import`? | Yes                                     | No                               |
+| How XSpec Invokes Tested Templates and Functions   | Directly                                | Indirectly, via `fn:transform()` |
 
 `@run-as="external"` is currently an experimental feature and subject to change. Any feedback is welcome.
 
