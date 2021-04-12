@@ -56,6 +56,17 @@ Parameters that are specified in the global `x:param` elements are passed into t
   <x:param name="phase">thephase</x:param>
 ```
 
+Parameters that are specified in the scenario-level `x:param` elements are passed into the compiled XSLT, not into the Schematron compilation.
+
+```xml
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               schematron="filename.sch"
+               run-as="external">
+  <x:scenario label="Scenario-level x:param">
+    <!-- This $p (//x:scenario/x:param) takes effect only in the compiled XSLT, not while compiling Schematron to XSLT. -->
+    <x:param name="p" select="'value'" />
+```
+
 Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
 
 ```xml

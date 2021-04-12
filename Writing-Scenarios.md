@@ -402,9 +402,9 @@ The context item (`.`) in `@test` is available only on XSLT. On XQuery, the cont
 
 ## Global Parameters
 
-You can put `x:param` elements at the top level of the XSpec description document (as a child of the `x:description` element). These effectively override any global parameters or variables that you have declared in your stylesheet. They are set in just the same way as setting parameters when testing [named templates](#named-template-scenarios) or [functions](#function-scenarios).
+You can put `x:param` elements at the top level of the XSpec description document (as a child of the `x:description` element) or at the scenario level (as a child of the `x:scenario` element). These effectively override any global parameters or variables that you have declared in your stylesheet. They are set in just the same way as setting parameters when testing [named templates](#named-template-scenarios) or [functions](#function-scenarios).
 
-With the current implementation, it isn't possible to have different scenarios use different values for global parameters. Testing is made easier if you declare local parameters on any templates or functions that use global parameters; these can default to the value of the global parameter, but be set explicitly when testing. For example, if `$tableClass` is a global parameter, you might do the following to enable the full testing of the `createTable` template:
+The scenario-level `x:param` is not available by default and therefore it isn't possible to have different scenarios use different values for global parameters. Testing is made easier if you declare local parameters on any templates or functions that use global parameters; these can default to the value of the global parameter, but be set explicitly when testing. For example, if `$tableClass` is a global parameter, you might do the following to enable the full testing of the `createTable` template:
 
 ```xml
 <xsl:template name="createTable">
@@ -414,6 +414,8 @@ With the current implementation, it isn't possible to have different scenarios u
    ...
 </xsl:template>
 ```
+
+The scenario-level `x:param` is available only when `/x:description/@run-as` is `external` and some restrictions are applied. See its [page](External-Transformation#xspec-global-parameters-xdescriptionxparam-and-scenario-level-parameters-xscenarioxparam) for details.
 
 ## XSpec Variables
 
