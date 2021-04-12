@@ -14,6 +14,7 @@ XSpec v2.0 introduced a new, **experimental** feature that invokes the tested te
 `@run-as="external"` will help when you need to
 
 - test an XSLT package
+- test different scenarios with different global XSLT parameters (`//x:scenario/x:param`)
 - test with a static parameter (`/x:description/x:param/@static`)
 - expect `x:context` to be the [global context item](#global-context-item)
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
@@ -60,9 +61,9 @@ When `@run-as="external"`, every XSpec scenario has a different global context i
 
 - The global context item is absent.
 
-## XSpec Global Parameters and Variables
+## XSpec Global Parameters, Scenario-level Parameters and Global Variables
 
-### XSpec global parameters (`/x:description/x:param`)
+### XSpec global parameters (`/x:description/x:param`) and scenario-level parameters (`//x:scenario/x:param`)
 
 They take effect in the tested stylesheet, overriding a global `xsl:param` element declared there. XSpec tests that use external transformations cannot override global `xsl:variable` elements in the tested stylesheet.
 
