@@ -100,14 +100,14 @@ Default target: xspec
 Or, just using command line without `pom.xml`:
 
 ```console
-$ mvn dependency:unpack -Dartifact=io.xspec:xspec:2.1.4:tar.gz:enduser-files -DoutputDirectory=/tmp/xspec
+$ mvn dependency:unpack -Dartifact=io.xspec:xspec:2.1.4:tar.gz:enduser-files -Dproject.basedir=/tmp/xspec
 ...
 [INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.1.4:tar.gz
 Downloading from ...
 Downloaded from ...
 [INFO] Unpacking ...
 ...
-$ /tmp/xspec/xspec-2.1.4/bin/xspec.sh -h
+$ /tmp/xspec/target/dependency/xspec-2.1.4/bin/xspec.sh -h
 SAXON_CP and SAXON_HOME both not set!
 Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 
@@ -120,8 +120,8 @@ Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
   -catalog file  use XML Catalog file to locate resources
   -e             treat failed tests as error
   -h             display this help message
-$ ant -buildfile /tmp/xspec/xspec-2.1.4/build.xml -projecthelp
-Buildfile: /tmp/xspec/xspec-2.1.4/build.xml
+$ ant -buildfile /tmp/xspec/target/dependency/xspec-2.1.4/build.xml -projecthelp
+Buildfile: /tmp/xspec/target/dependency/xspec-2.1.4/build.xml
 
     Usage:
 
