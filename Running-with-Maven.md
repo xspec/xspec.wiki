@@ -40,7 +40,7 @@ For example, with this `pom.xml`
             <artifactItem>
               <groupId>io.xspec</groupId>
               <artifactId>xspec</artifactId>
-              <version>2.0.7</version>
+              <version>2.1.4</version>
               <classifier>enduser-files</classifier>
               <type>zip</type><!-- "tar.gz" is also available -->
             </artifactItem>
@@ -58,7 +58,7 @@ you can fetch the XSpec file set
 $ mvn dependency:unpack
 ...
 [INFO] --- maven-dependency-plugin:2.8:unpack (default-cli) @ my-app ---
-[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.0.7:zip
+[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.1.4:zip
 Downloading from ...
 Downloaded from ...
 [INFO] Unpacking ...
@@ -67,7 +67,7 @@ Downloaded from ...
 and once fetched, you can run XSpec from there:
 
 ```console
-$ target/dependency/xspec-2.0.7/bin/xspec.sh -h
+$ target/dependency/xspec-2.1.4/bin/xspec.sh -h
 SAXON_CP and SAXON_HOME both not set!
 Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 
@@ -80,8 +80,8 @@ Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
   -catalog file  use XML Catalog file to locate resources
   -e             treat failed tests as error
   -h             display this help message
-$ ant -buildfile target/dependency/xspec-2.0.7/build.xml -projecthelp
-Buildfile: .../target/dependency/xspec-2.0.7/build.xml
+$ ant -buildfile target/dependency/xspec-2.1.4/build.xml -projecthelp
+Buildfile: .../target/dependency/xspec-2.1.4/build.xml
 
     Usage:
 
@@ -100,14 +100,14 @@ Default target: xspec
 Or, just using command line without `pom.xml`:
 
 ```console
-$ mvn dependency:unpack -Dartifact=io.xspec:xspec:2.0.7:tar.gz:enduser-files -DoutputDirectory=/tmp/xspec
+$ mvn dependency:unpack -Dartifact=io.xspec:xspec:2.1.4:tar.gz:enduser-files -DoutputDirectory=/tmp/xspec
 ...
-[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.0.7:tar.gz
+[INFO] Configured Artifact: io.xspec:xspec:enduser-files:2.1.4:tar.gz
 Downloading from ...
 Downloaded from ...
 [INFO] Unpacking ...
 ...
-$ /tmp/xspec/xspec-2.0.7/bin/xspec.sh -h
+$ /tmp/xspec/xspec-2.1.4/bin/xspec.sh -h
 SAXON_CP and SAXON_HOME both not set!
 Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
 
@@ -120,8 +120,8 @@ Usage: xspec [-t|-q|-s|-c|-j|-catalog file|-e|-h] file
   -catalog file  use XML Catalog file to locate resources
   -e             treat failed tests as error
   -h             display this help message
-$ ant -buildfile /tmp/xspec/xspec-2.0.7/build.xml -projecthelp
-Buildfile: /tmp/xspec/xspec-2.0.7/build.xml
+$ ant -buildfile /tmp/xspec/xspec-2.1.4/build.xml -projecthelp
+Buildfile: /tmp/xspec/xspec-2.1.4/build.xml
 
     Usage:
 
