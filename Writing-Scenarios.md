@@ -286,7 +286,10 @@ For example:
 </x:scenario>
 ```
 
-Note that in this case, `@test` must _not_ be an instance of `xs:boolean`. If `@test` is an instance of `xs:boolean`, then `x:expect` is considered to be [expressing the boolean test result](#describing-an-xsboolean-xpath-expression).
+Note that in this case,
+
+- `@test` must _not_ be an instance of `xs:boolean`. If `@test` is an instance of `xs:boolean`, then `x:expect` is considered to be [expressing the boolean test result](#describing-an-xsboolean-xpath-expression).
+- `x:expect` must have `@as`, `@href`, `@select` or a child node.
 
 ### Describing an `xs:boolean` XPath expression
 
@@ -303,7 +306,10 @@ For example:
 </x:scenario>
 ```
 
-Note that in this case, `@test` must be an instance of `xs:boolean`. If `@test` is not an instance of `xs:boolean`, then `x:expect` is considered to be [filtering the actual result](#describing-the-expected-result-and-filtering-the-actual-result).
+Note that in this case,
+
+- `@test` must be an instance of `xs:boolean`. If `@test` is not an instance of `xs:boolean`, then `x:expect` is considered to be [filtering the actual result](#describing-the-expected-result-and-filtering-the-actual-result).
+- `x:expect` must _not_ have `@as`, `@href`, `@select` or a child node.
 
 Do not confuse `xs:boolean` with the [effective boolean value](https://www.w3.org/TR/xpath-30/#dt-ebv). XSpec's `@test` does not work like XSLT's `xsl:if/@test`. XSLT's `@test` takes the effective boolean value.
 
