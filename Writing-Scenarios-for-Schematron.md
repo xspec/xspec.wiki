@@ -1,6 +1,6 @@
-## Writing Tests
+## Writing Tests for Schematron
 
-XSpec tests are written in an XML document that adheres to the RelaxNG schema [xspec.rnc](https://github.com/xspec/xspec/blob/master/src/schemas/xspec.rnc).
+XSpec tests for Schematron are written in an XML document that adheres to the RelaxNG schema [xspec.rnc](https://github.com/xspec/xspec/blob/master/src/schemas/xspec.rnc).
 
 ### `x:description`
 
