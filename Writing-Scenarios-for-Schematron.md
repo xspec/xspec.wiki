@@ -19,7 +19,7 @@ To test a Schematron schema, the `x:description` element must have `@schematron`
 
 Parameters that are specified in the global `x:param` elements are passed into the Schematron compilation.
 
-If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding a `x:param` element with name `"phase"` and provide the name of the phase. For example:
+If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding a `x:param` element with `@name="phase"` and provide the name of the phase. For example:
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
@@ -44,11 +44,13 @@ Parameters that are specified in the scenario-level `x:param` elements are passe
 
 ### `x:scenario`
 
-Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it. Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
+Tests are defined using `x:scenario` elements. Each scenario should have a label that describes it.
 
 ```xml
 <x:scenario label="description">
 ```
+
+ Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
 
 When the test file is executed by XSpec, each scenario will be evaluated by using the Schematron to validate the context XML and then checking the validation result to find out if the result matches the expectations.
 
@@ -60,7 +62,7 @@ The `x:context` element is used to provide XML to be validated by the Schematron
 <x:context href="filename.xml">
 ```
 
-Alternatively, context can be given as an XML fragment within the `x:context` element:
+Alternatively, the context XML can be given as an XML fragment within the `x:context` element:
 
 ```xml
 <x:context>
@@ -93,7 +95,10 @@ For example, say you expect an `assert` with `@id="a0001"` to be thrown (`sch:as
 
 Although not required, it is helpful if the `assert` and `report` elements in the Schematron being tested have an `@id` attribute. Test scenarios can be more specific by using the `@id` attribute to match expectations to `assert` and `report` elements in the Schematron. The file [quickfix.sch](https://github.com/xspec/xspec/blob/master/tutorial/schematron/quickfix.sch) included with the demos is a Schematron Quick Fix that can be used in oXygen to quickly add the `@id` attribute to `assert` and `report` elements.
 
-It is good practice to test each Schematron `assert` and `report` at least twice: once using XML that is valid according to the rule and once using XML that should cause the `assert` or `report` to be thrown (XML that is invalid according to the rule). Use `x:expect-not-assert` and `x:expect-not-report` to verify that a Schematron passes validation on XML that is valid according to the `assert` or `report`. Use `x:expect-assert` and `x:expect-report` to verify that a Schematron identifies XML that causes the `assert` or `report` to be thrown (XML that is invalid according to the rule).
+It is good practice to test each Schematron `assert` and `report` at least twice: once using XML that is valid according to the rule and once using XML that should cause the `assert` or `report` to be thrown (XML that is invalid according to the rule):
+
+- Use `x:expect-not-assert` and `x:expect-not-report` to verify that a Schematron passes validation on XML that is valid according to the `assert` or `report`.
+- Use `x:expect-assert` and `x:expect-report` to verify that a Schematron identifies XML that causes the `assert` or `report` to be thrown (XML that is invalid according to the rule).
 
 `@count` can be used to describe the number of times an `assert` or `report` is expected to be thrown. For example, if you expect one specific `assert` and no other `assert` to be thrown (only the specific `sch:assert` is evaluated as failure), you would write:
 
@@ -112,6 +117,6 @@ Scenarios can be imported from a separate file. This allows more flexibility for
 <x:import href="filename.xspec"/>
 ```
 
-### XSLT
+### Testing XSLT
 
-Anything that can be done in XSpec can be done in a XSpec test for Schematron. It is possible to test XSLT function definitions (`xsl:function`) that are embedded in a Schematron. A test scenario can also check the SVRL output of Schematron for specific things.
+Anything that can be done in XSpec test for XSLT can be done in a XSpec test for Schematron. It is possible to test XSLT function definitions (`xsl:function`) that are embedded in a Schematron. A test scenario can also check the SVRL output of Schematron for specific things.

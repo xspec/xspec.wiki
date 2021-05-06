@@ -13,11 +13,11 @@ Make sure that XSpec is installed correctly by running the help message at the e
 
 The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron) contains these files:
 
-- [demo-01.sch](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)<br/>
+- [`demo-01.sch`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)<br/>
   A sample Schematron schema.
-- [demo-01.xml](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)<br/>
+- [`demo-01.xml`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)<br/>
   An XML file to apply the Schematron to.
-- [demo-01.xspec](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)<br/>
+- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)<br/>
   An XSpec test to test the Schematron.
 
 ## Running the Test Suite for Schematron
@@ -41,18 +41,16 @@ The output in the command line should be similar to this:
 ```console
 Creating XSpec Directory at tutorial/schematron/xspec...
 
-Setting up Schematron...
-Parameters:
 
-Compiling the Schematron...
+Converting Schematron into XSLT...
 
-Compiling the Schematron tests...
+Converting Schematron XSpec into XSLT XSpec...
 
 Creating Test Stylesheet...
+ 
 
 Running Tests...
-Testing with SAXON HE 9.7.0.14
-Schematron: "demo-01.sch"
+Testing with SAXON HE 9.9.1.8
 demo-01
 ..article should have a title
 not assert a001
@@ -94,9 +92,9 @@ If everything worked, there should be a new `xspec` subdirectory in `~/xspec/tut
 
 Open the source files in your favourite XML editor to understand how to write an XSpec test for Schematron rules.
 
-- [demo-01.xml](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)
-- [demo-01.sch](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)
-- [demo-01.xspec](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)
+- [`demo-01.xml`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)
+- [`demo-01.sch`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)
+- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)
 
 ### `demo-01.xml`
 
@@ -172,13 +170,13 @@ This XSpec file contains one top-level scenario with two nested scenarios testin
 - `x:expect-assert` verifies that an `assert` is thrown. (`sch:assert` is evaluated as failure.)
 - `x:expect-not-assert` verifies that an `assert` is not thrown. (`sch:assert` is not evaluated as failure.)
 
-### `article should have a title` scenario
+### The `article should have a title` scenario
 
 The scenario labelled as `article should have a title` contains an `x:expect-not-assert`.
 
 The `x:expect-not-assert` in this scenario makes sure that an `assert` with `@id="a001"` is not thrown (`sch:assert[@id="a001"]` is not evaluated as failure) when the Schematron rule is applied to `demo-01.xml`.
 
-### `section should have a title` scenario
+### The `section should have a title` scenario
 
 The scenario labelled as `section should have a title` contains one `x:expect-not-assert` and one `x:expect-assert`.
 
@@ -208,18 +206,16 @@ bin\xspec.bat -s tutorial\schematron\demo-03.xspec
 bin\xspec.bat -s tutorial\schematron\demo-04.xspec
 ```
 
-Test results will be written to `tutorial/schematron/xspec/` (or `tutorial\schematron\xspec\` for Windows) as:
+Test results will be written to `tutorial/schematron/xspec/` (or `tutorial\schematron\xspec\` for Windows) as these files:
 
-```
-demo-02-PhaseA-result.html
-demo-02-PhaseB-result.html
-demo-03-result.html
-demo-04-result.html
-```
+- `demo-02-PhaseA-result.html`
+- `demo-02-PhaseB-result.html`
+- `demo-03-result.html`
+- `demo-04-result.html`
 
 ## Going Further
 
-For more details about Schematron support in XSpec, check [_Writing Scenarios for Schematron_](Writing-Scenarios-for-Schematron).
+Check out [_Writing Scenarios for Schematron_](Writing-Scenarios-for-Schematron) for more details about Schematron support in XSpec.
 
 ## Credits
 
