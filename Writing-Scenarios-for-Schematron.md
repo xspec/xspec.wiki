@@ -50,7 +50,7 @@ Tests are defined using `x:scenario` elements. Each scenario should have a label
 <x:scenario label="description">
 ```
 
- Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
+Scenarios can be [nested](Nesting-Scenarios), shared, [focused, or pending](Focusing-Your-Efforts).
 
 When the test file is executed by XSpec, each scenario will be evaluated by using the Schematron to validate the context XML and then checking the validation result to find out if the result matches the expectations.
 
