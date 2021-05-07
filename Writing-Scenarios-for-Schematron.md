@@ -59,7 +59,7 @@ When the test file is executed by XSpec, each scenario will be evaluated by usin
 The `x:context` element is used to provide XML to be validated by the Schematron for a particular test scenario. The context XML can be provided in a separate file that is specified by an `@href` attribute:
 
 ```xml
-<x:context href="filename.xml">
+<x:context href="filename.xml" />
 ```
 
 Alternatively, the context XML can be given as an XML fragment within the `x:context` element:
@@ -90,7 +90,7 @@ For example, say you expect an `assert` with `@id="a0001"` to be thrown (`sch:as
 
 ```xml
 <x:expect-assert id="a0001"
-                 location="/html[1]/body[1]/div[5]"/>
+                 location="/html[1]/body[1]/div[5]" />
 ```
 
 Although not required, it is helpful if the `assert` and `report` elements in the Schematron being tested have an `@id` attribute. Test scenarios can be more specific by using the `@id` attribute to match expectations to `assert` and `report` elements in the Schematron. The file [quickfix.sch](https://github.com/xspec/xspec/blob/master/tutorial/schematron/quickfix.sch) included with the demos is a Schematron Quick Fix that can be used in oXygen to quickly add the `@id` attribute to `assert` and `report` elements.
@@ -114,7 +114,7 @@ It is good practice to test each Schematron `assert` and `report` at least twice
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the `@href` attribute:
 
 ```xml
-<x:import href="filename.xspec"/>
+<x:import href="filename.xspec" />
 ```
 
 ### Testing XSLT
