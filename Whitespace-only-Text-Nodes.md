@@ -1,8 +1,29 @@
+## In short
+
+XSpec handles whitespace-only text nodes in a way similar to XSLT.
+
+### When comparing nodes
+
+- In XSLT, when `deep-equal()` compares nodes, whitepace-only text nodes are _not_ ignored.
+- Likewise, when XSpec compares the actual result and the expect result, whitespace-only text nodes are _not_ ignored.
+
+### When loading embedded XML
+
+- XSLT ignores whitespace-only text nodes written directly in a stylesheet.
+- Likewise, XSpec ignores whitespace-only text nodes written directly in an XSpec document.
+
+### When loading external XML
+
+- In XSLT, `doc()` and `document()` keep whitespace-only text nodes intact.
+- Likewise, in XSpec, `@href` keeps whitespace-only text nodes intact.
+
 ## Comparing the actual result and the expected result containing whitespace-only text nodes
 
 When XSpec compares the actual result and the expected result, all nodes are considered as significant. Whitespace-only text nodes are _not_ ignored.
 
-tested.xsl (Note that the constructed `body` element will have no whitespace-only text nodes (unless it is serialized with indentation and then reloaded).)
+**tested.xsl**
+
+Note that the constructed `body` element will have no whitespace-only text nodes (unless it is serialized with indentation and then reloaded).
 
 ```xsl
 <xsl:stylesheet exclude-result-prefixes="#all" version="3.0"
@@ -16,7 +37,9 @@ tested.xsl (Note that the constructed `body` element will have no whitespace-onl
 
 ```
 
-expected.xml (Note that this `body` element was serialized with indentation.)
+**expected.xml**
+
+Note that this `body` element was serialized with indentation.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -25,7 +48,7 @@ expected.xml (Note that this `body` element was serialized with indentation.)
 </body>
 ```
 
-test.xspec
+**test.xspec**
 
 ```xml
 <x:description stylesheet="tested.xsl" xmlns:x="http://www.jenitennison.com/xslt/xspec">
@@ -84,14 +107,14 @@ A whitespace-only text node in embedded XML is kept intact only when one of the 
 
 XSpec keeps whitespace-only text nodes intact when loading external XML. For example,
 
-XSpec
+**XSpec**
 
 ```xml
 <x:param name="href" href="body.xml" />
 <x:param name="doc" select="doc('.../body.xml')" />
 ```
 
-body.xml
+**body.xml**
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
