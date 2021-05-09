@@ -38,7 +38,8 @@ Parameters that are specified in the scenario-level `x:param` elements are passe
                schematron="filename.sch"
                run-as="external">
   <x:scenario label="Scenario-level x:param">
-    <!-- This $p (//x:scenario/x:param) takes effect only in the compiled XSLT, not while compiling Schematron to XSLT. -->
+    <!-- This $p (//x:scenario/x:param) takes effect only in the compiled XSLT,
+      not while compiling Schematron to XSLT. -->
     <x:param name="p" select="'value'" />
 ```
 
