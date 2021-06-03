@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description stylesheet="too-many-nodes.xsl" xmlns:x="http://www.jenitennison.com/xslt/xspec">
+	<x:scenario label="My test">
+		<x:call template="my-template" />
+		<x:expect label="Fail deliberately for inspecting the result" test="false()" />
+	</x:scenario>
+</x:description>

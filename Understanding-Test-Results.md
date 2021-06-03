@@ -177,3 +177,23 @@ XSpec handles whitespace-only text nodes in special ways. See [Whitespace-only T
 | `<pseudo-other>`          | This item cannot be expressed by the current XSpec reporting system |
 
 </details>
+
+## `result-*.xml`
+
+When reporting results of large documents, they get output as separate XML files (`result-*.xml`) rather than embedded directly in the report HTML.
+
+You can inspect the results by clicking their links in the report HTML.
+
+If you are running XSpec on Oxygen, the separate XML files may be deleted after running your tests. In that case, duplicate the built-in **Run XSpec Test** transformation scenario and set [`clean.output.dir`](Running-With-Ant#Ant-Properties) = `false` in the **Parameters** tab. Run it instead of the built-in **Run XSpec Test** transformation scenario. The link in HTML may be still broken, but the XML files should be found in `xspec` folder relative to the XSpec file.
+
+<details>
+<summary>Example</summary>
+
+- [Tested stylesheet](images/source/too-many-nodes.xsl)
+- [XSpec](images/source/too-many-nodes.xspec)
+
+### Test result
+
+![Test result](images/too-many-nodes.gif)
+
+</details>
