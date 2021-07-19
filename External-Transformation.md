@@ -47,19 +47,15 @@ When `@run-as` does not exist or it is `@run-as="import"`, the global context it
 
 When `@run-as="external"`, every XSpec scenario has a different global context item depending on how the tested component is invoked:
 
-### _apply-templates_ invocation (`x:context` without `x:call[@template]`)
+### _apply-templates_ invocation (`x:context` without `x:call`)
 
 - If `x:context` is a single node, the root node of the `x:context` tree becomes the global context item.
 - If `x:context` is not a single node, the global context item is absent.
 
-### _call-template_ invocation (`x:call[@template]`)
+### _call-template_ invocation (`x:call[@template]`) and _call-function_ invocation (`x:call[@function]`)
 
-- If `x:call` is preceded by `x:context`, the template is invoked once for each item in `x:context`. Each item in `x:context` is the global context item of each invocation.
+- If `x:call` is preceded by `x:context`, the template (`@template`) or the function (`@function`) is invoked once for each item in `x:context`. Each item in `x:context` is the global context item of each invocation.
 - If `x:call` is not preceded by `x:context`, the global context item is absent.
-
-### _call-function_ invocation (`x:call[@function]`)
-
-- The global context item is absent.
 
 ## XSpec Global Parameters, Scenario-level Parameters and Global Variables
 
