@@ -53,6 +53,7 @@
 - [[Getting Started with XSpec and Schematron]]
 - [[Writing Scenarios for Schematron]]
 - [[Testing Schematron with Text Nodes]]
+- [[Testing Schematron with Attributes]]
 
 ### Editors Integration
 
