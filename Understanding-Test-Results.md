@@ -178,7 +178,7 @@ XSpec handles whitespace-only text nodes in special ways. See [Whitespace-only T
 
 </details>
 
-## `result-*.xml`
+## `result-*.xml` (only on XSpec v2.2.0 or earlier)
 
 When reporting results of large documents, they get output as separate XML files (`result-*.xml`) rather than embedded directly in the report HTML.
 
