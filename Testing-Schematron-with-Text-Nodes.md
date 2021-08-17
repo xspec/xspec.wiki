@@ -83,12 +83,13 @@ C:\test>xspec.bat -s test2.xspec
 ...
 report above-mentioned info
 report above-mentioned info //text()[. eq 'above-mentioned']
-      FAILED
 ...
-passed: 1 / pending: 0 / failed: 1 / total: 2
+ERROR in svrl:successful-report/@location: Expression above-mentioned should point to one node.
+
+*** Error running the test suite
 ```
 
-The 2nd `expect-report` still fails, because it has `@location` and the _skeleton_ Schematron implementation cannot handle `@location` with text nodes.
+The 2nd `expect-report` generates a fatal error, because it has `@location` and the _skeleton_ Schematron implementation cannot handle `@location` with text nodes. In this case, the _skeleton_ Schematron implementation generates SVRL containing a broken `svrl:successful-report/@location`.
 
 ## Using another implementation of Schematron
 
@@ -97,11 +98,11 @@ To make `@location` work with text nodes, you have to fix the _skeleton_ Schemat
 For example, you can use another Schematron implementation called [SchXslt](https://github.com/schxslt/schxslt):
 
 ```console
-C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/include.xsl"
+C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.7.4/core/src/main/resources/xslt/2.0/include.xsl"
 
-C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/expand.xsl"
+C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.7.4/core/src/main/resources/xslt/2.0/expand.xsl"
 
-C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
+C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.7.4/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
 
 C:\test>xspec.bat -s test1.xspec
 ...
@@ -118,7 +119,7 @@ Also note that SchXslt visits text nodes by default. You don't need to set globa
 On Ant, specify the Schematron implementation via Ant properties:
 
 ```console
-C:\test>ant -buildfile "...\build.xml" -lib "...\saxon9he.jar" -Dtest.type=s -Dxspec.xml="...\test1.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\compile-for-svrl.xsl"
+C:\test>ant -buildfile "...\build.xml" -lib "...\saxon9he.jar" -Dtest.type=s -Dxspec.xml="...\test1.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.7.4-xslt-only\schxslt-1.7.4\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.7.4-xslt-only\schxslt-1.7.4\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.7.4-xslt-only\schxslt-1.7.4\2.0\compile-for-svrl.xsl"
 ...
      [java] report above-mentioned info
      [java] report above-mentioned info //text()[. eq 'above-mentioned']
