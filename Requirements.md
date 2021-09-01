@@ -19,7 +19,7 @@ XSpec is tested on Saxon 10, 9.9 (recommended) and 9.8 (deprecated).
 
 XSpec is partially tested on Saxon 9.8.
 
-A near-future version of XSpec will stop supporting Saxon 9.8 at all.
+XSpec v2.3 will stop supporting Saxon 9.8 at all.
 
 <!--
 ### Saxon 10 is recommended
