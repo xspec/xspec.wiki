@@ -38,7 +38,13 @@ For Linux/macOS, you need [Bats](https://github.com/bats-core/bats-core):
 #### Linux
 
 ```shell
-sudo apt install bats
+sudo npm install -g bats
+```
+
+#### macOS
+
+```shell
+brew install bats-core
 ```
 
 #### Windows
