@@ -389,3 +389,13 @@ Instead of running the script, you can run the test suite on oXygen.
   === END TEST CASES ==================================================
   EXIT_CODE=0
   ```
+
+- If you want to inspect temporary files after running Bats, you can set `--no-tempdir-cleanup` command line option and check the temporary directory:
+
+  ```console
+  $ test/run-bats.sh --no-tempdir-cleanup
+  ...
+  BATS_RUN_TMPDIR: /tmp/bats-run-qqggFd
+  ```
+
+  This option is not available on Windows.
