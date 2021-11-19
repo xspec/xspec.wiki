@@ -30,7 +30,7 @@ Download the installer from [Java SE Runtime Environment 8](https://www.oracle.c
 
 ### Bats
 
-For Linux/macOS, you need [Bats](https://github.com/bats-core/bats-core):
+For Linux/macOS, you need [Bats](https://github.com/bats-core/bats-core) v1.5.0+:
 
 <details>
 <summary>Details</summary>
@@ -342,7 +342,7 @@ Instead of running the script, you can run the test suite on oXygen.
   ```winbatch
   test\run-xspec-tests-ant.cmd -Dthread.count=1
   ```
-- If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` (requires Bats v1.2.0+) or `run-bats.cmd`:
+- If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` or `run-bats.cmd`:
 
   **Linux/macOS**
 
