@@ -399,3 +399,5 @@ Instead of running the script, you can run the test suite on oXygen.
   ```
 
   This option is not available on Windows.
+
+- XSpec tests run in parallel, and interspersed log messages can make it difficult to tell which test caused an Ant failure. When investigating a failure in your local workspace, consider temporarily modifying `test/ant/worker/generate.xsl` to remove the `<parallel failonany="true">` start tag, its end tag, and the child `<xsl:choose>` element. That way, XSpec tests will run sequentially.
