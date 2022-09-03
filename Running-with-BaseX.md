@@ -4,7 +4,7 @@
 
 ## Dependencies
 
-In order to run XSpec tests with BaseX an XProc implementation needs to be installed first. [XML Calabash](http://xmlcalabash.com/) is used here as an example, follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows).
+Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows).
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
@@ -63,8 +63,8 @@ And the HTML report file is created in the location specified by `-o result=`.
 
 To run XSpec with BaseX server using its RESTful API, run XProc just like [the steps with BaseX standalone](#run-an-xspec-test-for-xquery-with-basex-standalone) but with these differences:
 
-- Instead of `basex-jar` parameter, provide `endpoint`, `username`, `password` and `auth-method`
-- Instead of `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
+- Instead of the `basex-jar` parameter, provide `endpoint`, `username`, `password` and `auth-method`
+- Instead of the `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
 
 For Linux/MacOS:
 
