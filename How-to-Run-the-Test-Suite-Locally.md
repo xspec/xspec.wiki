@@ -338,10 +338,6 @@ Instead of running the script, you can run the test suite on oXygen.
 - Do not try to run all the test suite commands in parallel in multiple shell windows, as the commands can interfere with each other.
 - Do not press Ctrl+c before the tests finish running. That could cause intermediate files to remain in your workspace, which could cause your next test run to fail.
 - If you have in-progress test files with file names ending with `.xspec`, they might get run as part of the test suite. If you expect them to fail and don't want those failures to interfere with the test suite results, you can mark failing scenarios as pending or rename the files to avoid ending with `.xspec`.
-- By default, [XSpec tests](#xspec-tests) and [End-to-end tests](#end-to-end-tests) are multi-threaded. Multi-threading may intermingle the Ant log of different tests. To run the tests sequentially and get a straight log, specify `thread.count=1`:
-  ```winbatch
-  test\run-xspec-tests-ant.cmd -Dthread.count=1
-  ```
 - If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` or `run-bats.cmd`:
 
   **Linux/macOS**
@@ -400,4 +396,30 @@ Instead of running the script, you can run the test suite on oXygen.
 
   This option is not available on Windows.
 
-- XSpec tests run in parallel, and interspersed log messages can make it difficult to tell which test caused an Ant failure. When investigating a failure in your local workspace, consider temporarily modifying `test/ant/worker/generate.xsl` to remove the `<parallel failonany="true">` start tag, its end tag, and the child `<xsl:choose>` element. That way, XSpec tests will run sequentially.
+- [XSpec tests](#xspec-tests) and [End-to-end tests](#end-to-end-tests) run in parallel, and interspersed log messages can make it difficult to tell which test caused an Ant failure. When investigating a failure in your local workspace, consider temporarily specifying `thread.count=1` Ant property:
+
+  **Linux/macOS**
+
+  ```bash
+  test/run-xspec-tests-ant.sh -Dthread.count=1
+  ```
+
+  ```bash
+  test/end-to-end/run-e2e-tests.sh -Dthread.count=1
+  ```
+
+  **Windows**
+
+  ```winbatch
+  test\run-xspec-tests-ant.cmd -Dthread.count=1
+  ```
+
+  ```winbatch
+  test\end-to-end\run-e2e-tests.cmd -Dthread.count=1
+  ```
+
+  **Oxygen**
+
+  In the **Transformation Scenarios** pane, duplicate **ANT (with Saxon 9 EE XSLT support)** and set `thread.count` to `1` in the **Parameters** tab.
+
+  That way, XSpec tests will run sequentially.
