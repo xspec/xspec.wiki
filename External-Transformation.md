@@ -79,3 +79,11 @@ Note:
 ## Code Coverage
 
 [Code Coverage](Code-Coverage) does not support `xsl:use-package`. Stylesheets specified by `xsl:use-package` do not appear in the coverage report.
+
+## Effect of Default XSLT Mode
+
+The `@run-as` attribute determines whether an XSLT stylesheet's `@default-mode` parameter takes effect during testing of template rules.
+
+When `@run-as` does not exist or it is `@run-as="import"`, `x:context` elements without a `@mode` attribute use the _unnamed_ mode, even if the XSLT stylesheet specifies a default mode.
+
+When `@run-as="external"`, `x:context` elements without a `@mode` attribute use the mode specified in the stylesheet's `@default-mode` attribute.
