@@ -34,7 +34,11 @@ Scenarios fall into four main types:
 
 ## Matching Scenarios
 
-Matching scenarios hold a `x:context` element that describes a node to apply templates to. The context can be supplied in two main ways:
+Matching scenarios hold a `x:context` element that describes a node to apply templates to.
+
+### Indicating the context to match
+
+The context can be supplied in two main ways:
 
 - you can point to a node in an existing document by giving the document URI in the `href` attribute and, if you want, selecting a particular node by putting a path in the `select` attribute
 - you can embed XML within the `x:context` element; the content becomes the context node, although you can also select a node within that XML using the `select` attribute
@@ -61,6 +65,8 @@ The second method is related to the concept of a [mock object](https://en.wikipe
 
 A big difference between the methods lies in how [whitespace-only text nodes](Whitespace-only-Text-Nodes) are handled. With the first method (`x:context/@href`), whitespace-only text nodes are kept. With the second method (`x:context/node()`), whitespace-only text nodes are discarded.
 
+### Indicating the mode
+
 The `x:context` element can also have a `mode` attribute that supplies the mode to apply templates in:
 
 ```xml
@@ -71,6 +77,12 @@ The `x:context` element can also have a `mode` attribute that supplies the mode 
    ...
 </x:scenario>
 ```
+
+If you want to test a template rule that inherits its mode from a `@default-mode` attribute at the top level of the stylesheet, you must either
+* Specify the `@mode` attribute on `x:context`, or
+* Use the external transformation feature, if it suits your needs. With external transformations, `x:context` without a `@mode` attribute uses the mode specified in the stylesheet's `@default-mode` attribute. Note that the external transformation feature has some limitations and is considered experimental; see [External Transformations](External-Transformations).
+
+### Indicating parameters
 
 The `x:param` element in `x:context` supplies a parameter to apply templates with:
 
