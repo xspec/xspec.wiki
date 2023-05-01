@@ -84,3 +84,4 @@
 
 - [[Release Workflow]]
 - [[Deploy XSpec artifact to Maven Central]]
+- [[Update Third-Party Dependencies]]
