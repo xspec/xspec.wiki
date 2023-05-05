@@ -450,6 +450,17 @@ Instead of running the script, you can run the test suite on oXygen.
 
 - Debugging XProc is not an easy task, as it lacks a live debugger. To inspect intermediate artifacts going through the pipeline, you can use [`x:log` step implemented in `src/harnesses/harness-lib.xpl`](https://github.com/xspec/xspec/blob/0e9b3b504b6ba0c7846b07bb95c68dff3eb0d14b/src/harnesses/harness-lib.xpl#L65-L102):
 
+  **Linux/macOS**
+
+  ```bash
+  java -cp xmlcalabash-1.5.4-100.jar:slf4j-simple-1.7.36.jar \
+       com.xmlcalabash.drivers.Main \
+       -i source=tutorial/escape-for-regex.xspec \
+       -p xspec-home=file:/tmp/xspec/ \
+       -p log-indent=/tmp/log.txt \
+       src/harnesses/saxon/saxon-xslt-harness.xproc
+  ```
+
   **Windows**
 
   ```winbatch
@@ -461,4 +472,4 @@ Instead of running the script, you can run the test suite on oXygen.
        src\harnesses\saxon\saxon-xslt-harness.xproc
   ```
 
-  In this example, you'll get `C:\my\log.txt` file containing the artifact at [`<x:log if-set="log-indent">`](https://github.com/xspec/xspec/blob/0e9b3b504b6ba0c7846b07bb95c68dff3eb0d14b/src/harnesses/harness-lib.xpl#L356-L361).
+  In this example, you'll get `/tmp/log.txt` (Linux/macOS) or `C:\my\log.txt` (Windows) file containing the artifact at [`<x:log if-set="log-indent">`](https://github.com/xspec/xspec/blob/0e9b3b504b6ba0c7846b07bb95c68dff3eb0d14b/src/harnesses/harness-lib.xpl#L356-L361).
