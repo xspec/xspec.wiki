@@ -423,3 +423,27 @@ Instead of running the script, you can run the test suite on oXygen.
   In the **Transformation Scenarios** pane, duplicate **ANT (with Saxon 9 EE XSLT support)** and set `thread.count` to `1` in the **Parameters** tab.
 
   That way, XSpec tests will run sequentially.
+
+- If you want to run only some of the test cases of [XSpec tests](#xspec-tests) or [End-to-end tests](#end-to-end-tests), you can set `xspecfiles.dir.url.query` Ant property:
+
+  **Linux/macOS**
+
+  ```bash
+  test/run-xspec-tests-ant.sh -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
+  ```bash
+  test/end-to-end/run-e2e-tests.sh -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
+  **Windows**
+
+  ```winbatch
+  test\run-xspec-tests-ant.cmd -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
+  ```winbatch
+  test\end-to-end\run-e2e-tests.cmd -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
+  `xspecfiles.dir.url.query` Ant property is used when scanning the test case directory. It works as a query parameter of URI passed to [Saxon's `fn:collection()` implementation](https://www.saxonica.com/documentation10/index.html#!sourcedocs/collections).
