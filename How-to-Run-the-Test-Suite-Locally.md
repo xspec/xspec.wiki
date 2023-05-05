@@ -447,3 +447,18 @@ Instead of running the script, you can run the test suite on oXygen.
   ```
 
   `xspecfiles.dir.url.query` Ant property is used when scanning the test case directory. It works as a query parameter of URI passed to [Saxon's `fn:collection()` implementation](https://www.saxonica.com/documentation10/index.html#!sourcedocs/collections).
+
+- Debugging XProc is not an easy task, as it lacks a live debugger. To inspect intermediate artifacts going through the pipeline, you can use [`x:log` step implemented in `src/harnesses/harness-lib.xpl`](https://github.com/xspec/xspec/blob/0e9b3b504b6ba0c7846b07bb95c68dff3eb0d14b/src/harnesses/harness-lib.xpl#L65-L102):
+
+  **Windows**
+
+  ```winbatch
+  java -cp "xmlcalabash-1.5.4-100.jar;slf4j-simple-1.7.36.jar" ^
+       com.xmlcalabash.drivers.Main ^
+       -i source=tutorial/escape-for-regex.xspec ^
+       -p xspec-home="file:///C:/xspec/" ^
+       -p log-indent=file:///C:/my/log.txt ^
+       src\harnesses\saxon\saxon-xslt-harness.xproc
+  ```
+
+  In this example, you'll get `C:\my\log.txt` file containing the artifact at [`<x:log if-set="log-indent">`](https://github.com/xspec/xspec/blob/0e9b3b504b6ba0c7846b07bb95c68dff3eb0d14b/src/harnesses/harness-lib.xpl#L356-L361).
