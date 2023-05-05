@@ -79,8 +79,9 @@ The `x:context` element can also have a `mode` attribute that supplies the mode 
 ```
 
 If you want to test a template rule that inherits its mode from a `@default-mode` attribute at the top level of the stylesheet, you must either
-* Specify the `@mode` attribute on `x:context`, or
-* Use the external transformation feature, if it suits your needs. With external transformations, `x:context` without a `@mode` attribute uses the mode specified in the stylesheet's `@default-mode` attribute. Note that the external transformation feature has some limitations and is considered experimental; see [External Transformations](External-Transformations).
+
+- Specify the `@mode` attribute on `x:context`, or
+- Use the external transformation feature, if it suits your needs. With external transformations, `x:context` without a `@mode` attribute uses the mode specified in the stylesheet's `@default-mode` attribute. Note that the external transformation feature has some limitations and is considered experimental; see [External Transformations](External-Transformations).
 
 ### Indicating parameters
 
