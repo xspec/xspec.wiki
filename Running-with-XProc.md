@@ -26,7 +26,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/escape-for-regex.xspec \
         -o result=tutorial/escape-for-regex-result.html \
-        -p xspec-home=file:///tmp/xspec/ \
+        -p xspec-home=file:/tmp/xspec/ \
         src/harnesses/saxon/saxon-xslt-harness.xproc
    ```
 
@@ -79,7 +79,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/xquery-tutorial.xspec \
         -o result=tutorial/xquery-tutorial-result.html \
-        -p xspec-home=file:///tmp/xspec/ \
+        -p xspec-home=file:/tmp/xspec/ \
         src/harnesses/saxon/saxon-xquery-harness.xproc
    ```
 

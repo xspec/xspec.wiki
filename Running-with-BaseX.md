@@ -25,7 +25,7 @@ Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](
    ```bash
    java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
         -i source=tutorial/xquery-tutorial.xspec \
-        -p xspec-home=file:///home/myself/xml/xspec/ \
+        -p xspec-home=file:/home/myself/xml/xspec/ \
         -p basex-jar=/home/myself/xml/basex/BaseX.jar \
         -o result=tutorial/xquery-tutorial-result.html \
         src/harnesses/basex/basex-standalone-xquery-harness.xproc
@@ -71,7 +71,7 @@ For Linux/MacOS:
 ```bash
 java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
      -i source=tutorial/xquery-tutorial.xspec \
-     -p xspec-home=file:///home/myself/xml/xspec/ \
+     -p xspec-home=file:/home/myself/xml/xspec/ \
      -p endpoint=http://localhost:8984/rest \
      -p username=admin \
      -p password=admin \
