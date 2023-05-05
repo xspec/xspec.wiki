@@ -19,6 +19,7 @@ XSpec v2.0 introduced a new, **experimental** feature that invokes the tested te
 - expect `x:context` to be the [global context item](#global-context-item)
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
 - specify a Saxon configuration per scenario ([`$x:saxon-config`](#saxon-configuration))
+- test with [`@default-mode`](#effect-of-default-xslt-mode)
 
 ## How to Use This Feature
 
