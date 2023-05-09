@@ -83,7 +83,7 @@ Note:
 
 ## Effect of Default XSLT Mode
 
-The `@run-as` attribute determines whether an XSLT stylesheet's `@default-mode` parameter takes effect during testing of template rules.
+The `@run-as` attribute determines whether an XSLT stylesheet's `@default-mode` attribute takes effect during testing of template rules.
 
 When `@run-as` does not exist or it is `@run-as="import"`, `x:context` elements without a `@mode` attribute use the _unnamed_ mode, even if the XSLT stylesheet specifies a default mode.
 
