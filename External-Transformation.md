@@ -36,7 +36,7 @@ Do not think that `@run-as="external"` is universally better just because it's n
   - To test private components, you may want to
     - wrap them in an explicit package and expose them [using `xsl:expose`](https://stackoverflow.com/q/57198992), if they are in a classic stylesheet (`xsl:stylesheet` or `xsl:transform`).
     - temporarily change their visibility [using static parameters](https://github.com/xspec/xspec/issues/1017#issuecomment-663959484), if they are in an explicit package.
-- In XPath expressions in XSpec files (such as `x:expect/@select`), you can't access variables and functions defined in the tested stylesheet.
+- In XPath expressions in XSpec files (such as `x:expect/@select`), you can't access variables, functions, keys, or accumulators defined in the tested stylesheet.
 - You can't override global variables defined in the tested stylesheet.
 - Saxon 9.8.0.8 or later is required, because of a breaking change in `vendor-options` of `fn:transform()`.
 
