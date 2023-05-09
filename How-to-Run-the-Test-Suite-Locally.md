@@ -30,7 +30,7 @@ Download the installer from [Java SE Runtime Environment 8](https://www.oracle.c
 
 ### Bats
 
-For Linux/macOS, you need [Bats](https://github.com/bats-core/bats-core) v1.5.0+:
+For Linux/macOS, you need [Bats](https://github.com/bats-core/bats-core) v1.8.0+:
 
 <details>
 <summary>Details</summary>
