@@ -3,6 +3,7 @@ XSpec is automatically tested via GitHub Actions, Azure Pipelines and AppVeyor e
 ## Contents
 
 - [Installing Prerequisites](#installing-prerequisites)
+- [(Optional) Setting XSpec Test Environment](#optional-setting-xspec-test-environment)
 - [Installing Dependencies](#installing-dependencies)
 - [Running Test Suites](#running-test-suites)
 - [Tips](#tips)
@@ -88,6 +89,16 @@ Windows 10 1803 or later has `tar` built-in.
 For older versions of Windows, install [`7z`](https://www.7-zip.org/) command line tool instead and include it in `PATH`.
 
 </details>
+
+## (Optional) Setting XSpec Test Environment
+
+XSpec is tested against multiple sets of dependencies. If the default set is sufficient for your local testing, you can skip this step.
+
+If you need to test locally against a particular set of dependencies (e.g., you are upgrading the Saxon version used in testing and, therefore, need to run that particular version), this step configures that set. Do this step whenever you open a new terminal (or command prompt).
+
+1. Look in the `test/ci/env/` directory for the `.env` files other than `global.env`. These text files define the different test environments. In that directory, the `README.md` file has some notes about the syntax the `.env` files use.
+2. Find the `.env` file that corresponds to the set of dependencies you want to use for your local testing.
+3. Set the `XSPEC_TEST_ENV` environment variable to the filename stem of the `.env` file you want to use. For instance, enter `setenv XSPEC_TEST_ENV saxon-10` on Linux/macOS or `set XSPEC_TEST_ENV=saxon-10` on Windows.
 
 ## Installing Dependencies
 
