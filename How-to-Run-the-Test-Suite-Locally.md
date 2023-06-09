@@ -98,7 +98,7 @@ If you need to test locally against a particular set of dependencies (e.g., you 
 
 1. Look in the `test/ci/env/` directory for the `.env` files other than `global.env`. These text files define the different test environments. In that directory, the `README.md` file has some notes about the syntax the `.env` files use.
 2. Find the `.env` file that corresponds to the set of dependencies you want to use for your local testing.
-3. Set the `XSPEC_TEST_ENV` environment variable to the filename stem of the `.env` file you want to use. For instance, enter `setenv XSPEC_TEST_ENV saxon-10` on Linux/macOS or `set XSPEC_TEST_ENV=saxon-10` on Windows.
+3. Set the `XSPEC_TEST_ENV` environment variable to the filename stem of the `.env` file you want to use. For instance, enter `export XSPEC_TEST_ENV=saxon-10` on Linux/macOS or `set XSPEC_TEST_ENV=saxon-10` on Windows.
 
 ## Installing Dependencies
 
