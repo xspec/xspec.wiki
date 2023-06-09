@@ -25,7 +25,7 @@ sudo apt install default-jre
 
 #### Windows
 
-Download the installer from [Java SE Runtime Environment 8](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) and run it to complete the installation.
+Download the installer from [Java SE Runtime Environment 8](https://www.oracle.com/java/technologies/downloads/#jre8-windows) or [OpenJDK 17](https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-17). Run it to complete the installation.
 
 </details>
 
