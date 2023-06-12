@@ -45,10 +45,10 @@ The output in the shell should be similar to this:
 Creating XSpec Directory at tutorial/xspec...
 
 Creating Test Stylesheet...
-
+Checking for deprecated Saxon versions: Passed
 
 Running Tests...
-Testing with SAXON HE 9.9.1.8
+Testing with SAXON HE 10.9
 No escaping
 Must not be escaped at all
 Test simple patterns
