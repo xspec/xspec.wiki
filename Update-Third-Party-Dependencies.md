@@ -77,6 +77,24 @@ Check https://github.com/xspec/oXygen-XML-editor-xspec-support (or https://githu
 
 - https://github.com/xspec/xspec/pull/1725
 
+## XML Resolver from Apache
+
+Update the `APACHE_XMLRESOLVER_VERSION` version listed in [global.env](https://github.com/xspec/xspec/blob/bc645b28f95d8cecdb221493967dfcc20115aa75/test/ci/env/global.env#L10) if Apache releases a new version of their [XML resolver](https://xerces.apache.org/xml-commons/components/resolver/). (This component does not have frequent releases.)
+
+### Related issues and pull requests
+
+- https://github.com/xspec/xspec/pull/1746
+
+## XML Resolver from XMLResolver.org
+
+Update the `XMLRESOLVERORG_XMLRESOLVER_VERSION` version listed in [global.env](https://github.com/xspec/xspec/blob/bc645b28f95d8cecdb221493967dfcc20115aa75/test/ci/env/global.env#L25-L27) when [XMLResolver.org](https://XMLResolver.org/) releases a new version of XML Resolver. If you notice issues, reporting them in a timely manner might prevent a buggy version from being shipped with Saxon.
+
+Other `*.env` files can override `XMLRESOLVERORG_XMLRESOLVER_VERSION` if needed. In particular, if `global.env` is updated promptly, then `oxygen.env` will override the value until the next Oxygen release.
+
+### Related issues and pull requests
+
+- https://github.com/xspec/xspec/pull/1746
+
 ## Other: Packages that dependabot watches
 
 The [GitHub "Dependabot" feature](https://docs.github.com/en/code-security/dependabot) monitors some dependencies and automatically creates pull requests with updates.
