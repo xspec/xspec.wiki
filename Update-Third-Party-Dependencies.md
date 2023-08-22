@@ -10,9 +10,11 @@ _This page is still a work in progress._
 
 ## BaseX
 
+The change log file is at https://github.com/BaseXdb/basex/blob/main/CHANGELOG
+
 ### Related issues and pull requests
 
-- https://github.com/xspec/xspec/pull/1727
+- https://github.com/xspec/xspec/pull/1757
 
 ## Bats
 
@@ -93,6 +95,7 @@ Other `*.env` files can override `XMLRESOLVERORG_XMLRESOLVER_VERSION` if needed.
 
 ### Related issues and pull requests
 
+- https://github.com/xspec/xspec/pull/1767
 - https://github.com/xspec/xspec/pull/1746
 
 ## Other: Packages that dependabot watches
