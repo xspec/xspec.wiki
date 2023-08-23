@@ -5,7 +5,7 @@ XSpec handles whitespace-only text nodes in a way similar to XSLT.
 ### When comparing nodes
 
 - In XSLT, when `deep-equal()` compares nodes, whitepace-only text nodes are _not_ ignored.
-- Likewise, when XSpec compares the actual result and the expect result, whitespace-only text nodes are _not_ ignored.
+- Likewise, when XSpec compares the actual result and the expected result, whitespace-only text nodes are _not_ ignored.
 
 ### When loading embedded XML
 
