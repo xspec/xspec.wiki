@@ -364,8 +364,8 @@ In `@test`, you can use the variable `$x:result` to access the actual result as 
 
 #### Notable differences between the wrapped `.` and `$x:result` in `@test`
 
-- Nodes in the wrapped `.` always have tree relationship. Items in `$x:result` do not always have a common root.
-- Adjacent text nodes in the wrapped `.` are always combined. It doesn't happen in `$x:result` unless it happened within the tested stylesheet.
+- Nodes in the wrapped `.` always have a tree relationship. Items in `$x:result` do not always have a common root.
+- The wrapped `.` merges adjacent text nodes into one text node. Such merging doesn't happen in `$x:result` unless it happened within the tested stylesheet.
 
 For example, with this stylesheet and XSpec, all `x:expect` tests are Success:
 
