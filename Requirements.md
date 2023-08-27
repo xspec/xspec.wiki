@@ -13,7 +13,7 @@ Saxon can be downloaded from:
 - [Saxon HE](https://github.com/Saxonica/Saxon-HE/) (open source)
 - [Saxon PE/EE](https://www.saxonica.com/download/download_page.xml) (commercial products)
 
-XSpec is tested on Saxon 11, 10, and 9.9. Support for 9.9 is on a deprecation path.
+XSpec is tested on Saxon 12, 11, 10, and 9.9. Support for 9.9 is on a deprecation path.
 
 ### Saxon 9.8 and 9.9 are deprecated
 
