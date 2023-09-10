@@ -175,6 +175,7 @@ Optionally you can provide a context item (`x:context` element) in which the nam
    ...
 </x:scenario>
 ```
+If you do not want to provide a context item, omit `x:context` instead of making it an empty element.
 
 ## Expectations
 
