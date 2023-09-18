@@ -13,6 +13,7 @@ It helps if the imported XSpec description documents can stand alone; this enabl
 When deciding how to organize your test scenarios among main and imported XSpec description documents, consider these rules about how the documents interact with each other:
 
 - For each global XSLT parameter or variable you want to override using `/x:description/x:param`, do so at most _once_ among all imported XSpec description documents and the main one. **Tip:** The [External Transformation](https://github.com/xspec/xspec/wiki/External-Transformation) feature enables you to override global XSLT parameters differently per XSpec description document, via scenario-level parameters (`//x:scenario/x:param`).
+- For each global XSpec variable you want to define using `/x:description/x:variable`, do so at most _once_ among all imported XSpec description documents and the main one. Any of the XSpec documents can define global variables, but their names cannot overlap at run time.
 - When using attributes of `x:description` to vary behavior, specify your desired attribute value at the correct level among the imported XSpec description documents or the main one. The next bullets indicate where to specify attributes so they take effect when you run tests from the main XSpec description document.
   - Specify in main document:
     - `measure-time`
