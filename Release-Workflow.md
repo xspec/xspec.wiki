@@ -80,6 +80,6 @@ See the latest comment in [`oxygen-addon.xml`](https://github.com/xspec/xspec/bl
 
 - Post a message on the [XSpec mailing list](https://groups.google.com/g/xspec-users)
 - Promote the new release on [xml.com](https://www.xml.com/news/submit-news-item/)
-- Post a message on the [xml mailing list](http://lists.xml.org/archives/xml-dev/)
+- Post a message on the [xml-dev mailing list](http://lists.xml.org/archives/xml-dev/)
 - Add post on [xspec.io](https://github.com/xspec/xspec.github.io)
 - Ask users to tweet about the new release
