@@ -4,7 +4,7 @@ Make sure [requirements](requirements) are complete.
 
 ## Installation
 
-For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C:\saxon`.
+For this installation the Saxon JAR (e.g. `saxon-he-10.9.jar`) is assumed to be in `C:\saxon`.
 
 1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone the `master` branch of XSpec from GitHub:
 
@@ -14,17 +14,19 @@ For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C
 
    For this installation XSpec is assumed to be extracted or cloned to `C:\xspec`.
 
-2. Open up a command prompt and set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the Saxon jar file:
+2. Open a command prompt and set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the Saxon jar file:
 
    ```winbatch
-   set SAXON_CP=C:\saxon\saxon9he.jar
+   set SAXON_CP=C:\saxon\saxon-he-10.9.jar
    ```
 
-   or alternatively set `SAXON_HOME` to the location of the Saxon jar file:
+   or, alternatively, set `SAXON_HOME` to the location of the Saxon jar file:
 
    ```winbatch
    set SAXON_HOME=C:\saxon
    ```
+
+   Do not use quotation marks around the path in either variable, even if the directory path includes spaces, such as `C:\Program Files\Saxon\`.
 
    You can check that the environment variable is set with:
 
@@ -34,7 +36,7 @@ For this installation the Saxon JAR (e.g. `saxon9he.jar`) is assumed to be in `C
 
    ```console
    C:\>set SAXON_
-   SAXON_CP=C:\saxon\saxon9he.jar
+   SAXON_CP=C:\saxon\saxon-he-10.9.jar
    ```
 
    `SAXON_CP` has precedence over `SAXON_HOME`.
