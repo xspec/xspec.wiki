@@ -2,7 +2,7 @@ This is the workflow for releasing a new version of XSpec:
 
 1. Prepare the release
 
-   1. Write release notes (draft)
+   1. Write release notes (draft). Most of the content is from a private generator, if AirQuick is available to run it (see [comment](https://github.com/xspec/xspec/issues/601#issuecomment-619644748)). The **New Contributors** section comes from GitHub automated release notes; insert this section under "Merged Pull Requests" heading.
    1. Create a pull request [incrementing](#version-scheme) the version (_without_ `-SNAPSHOT`) of `pom.xml` and [the Oxygen add-on](#updating-oxygen-add-on) and merge it into `master`
 
 1. Release it
