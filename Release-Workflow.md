@@ -17,8 +17,8 @@ This is the workflow for releasing a new version of XSpec:
 
 1. Prepare the next development
 
-   1. Close the [project](https://github.com/xspec/xspec/projects) and the [milestone](https://github.com/xspec/xspec/milestones) related to the release
-   1. Create the project and the milestone for the next release
+   1. Close the [milestone](https://github.com/xspec/xspec/milestones) related to the release
+   1. Create the milestone for the next release
 
 1. Start the next development
    1. Create a pull request [incrementing](#version-scheme) the version (_with_ `-SNAPSHOT`) of `pom.xml` and merge it into `master`
