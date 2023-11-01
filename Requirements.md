@@ -15,11 +15,9 @@ Saxon can be downloaded from:
 
 XSpec is tested on Saxon 12, 11, 10, and 9.9. Support for 9.9 is on a deprecation path.
 
-### Saxon 9.8 and 9.9 are deprecated
+### Saxon 9.9 is deprecated
 
-Saxon 9.8 and 9.9 are not recommended for use with XSpec.
-
-XSpec v2.3 will stop supporting Saxon 9.8.
+Saxon 9.9 is not recommended for use with XSpec.
 
 ## XQuery processor
 
