@@ -24,4 +24,4 @@ Saxon 9.9 is not recommended for use with XSpec.
 Testing XQuery requires an XQuery 3.1 processor. XSpec is tested with the following XQuery processors:
 
 - [Saxon](Getting-Started-with-XSpec-and-XQuery)
-- [BaseX](Running-with-BaseX)
+- [BaseX 10](Running-with-BaseX)
