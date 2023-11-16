@@ -75,7 +75,7 @@ Alternatively, the context XML can be given as an XML fragment within the `x:con
 
 Expectations specify the results that are expected when the context XML is validated by the Schematron. Expectations are written using any combination of `x:expect-*` elements to specify expected results of running the Schematron on the context XML. In particular:
 
-- `x:expect-valid` verifies that the Schematron is executed and passes validation. In the Schematron an `assert` or `report` can have a `@role` attribute specifying that it is an error (value `error` or `fatal`), a warning (value `warn` or `warning`) or an informational message (value `info` or `information`), or potentially other user-specified values. A `@role` attribute not equal to `error` or `fatal` is considered to be allowed for a passing validation. These `role` values are all considered as case-insensitive.
+- `x:expect-valid` verifies that the Schematron is executed and passes validation. In the Schematron, an `assert` or `report` can have a `@role` attribute specifying that it is an error (value `error` or `fatal`), a warning (value `warn` or `warning`), an informational message (value `info` or `information`), or potentially other user-specified values. A `@role` attribute not equal to `error` or `fatal` is considered to be allowed for a passing validation. These `role` values are all considered as case-insensitive.
 - `x:expect-assert` verifies that an `assert` is thrown (`sch:assert` is evaluated as failure).
 - `x:expect-not-assert` verifies that an `assert` is not thrown (`sch:assert` is not evaluated as failure).
 - `x:expect-report` verifies that a `report` is thrown.
@@ -83,8 +83,8 @@ Expectations specify the results that are expected when the context XML is valid
 
 With the exception of `x:expect-valid`, the `x:expect-*` elements all have attributes to identify an expected `assert` or `report`. These attributes can be used in any combination to specify the expected results of running the Schematron on the context XML. In particular:
 
-- `@id`: identify a specific `assert` or `report` using its `@id` attribute or match the `@id` attribute of the parent rule.
-- `@role`: match a specific `@role` attribute value of an `assert` or `report` or the parent rule. `@role` attribute values are often used to specify `error`, `fatal`, `warn`, `warning`, `info`, `information`.
+- `@id`: identify a specific `assert` or `report` using its `@id` attribute or match the `@id` attribute of the ancestor rule or pattern. The nearest of these `@id` attributes is considered for matching.
+- `@role`: match a specific `@role` attribute value of an `assert` or `report` or the parent rule. `@role` attribute values are often used to specify `error`, `fatal`, `warn`, `warning`, `info`, `information`. The parent rule's `@role` attribute is considered for matching only if `assert` or `report` has no `@role` attribute.
 - `@location`: XPath of a location in the context XML that the `assert` or `report` is expected to find. Namespace prefixes that are defined in Schematron using `ns` elements can be used.
 
 For example, say you expect an `assert` with `@id="a0001"` to be thrown (`sch:assert[@id="a0001"]` is evaluated as failure) at XPath location `/html[1]/body[1]/div[5]`. This expectation would be written as:
