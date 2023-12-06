@@ -101,10 +101,10 @@ If you specify no `@select`, the document node is selected:
 
 Whether you use embedded XML or external XML, XPath expressions in `@select` default to the null namespace. If you want to specify XML elements in a namespace, `@select` must indicate the namespace using a prefix or `Q{...}` notation.
 
-In the next example, the declaration `xmlns:db="http://docbook.org/ns/docbook"` binds a namespace to the `db` prefix and uses the prefix in `@select`. The namespace declaration can be on the XSpec element with the `@select` attribute or an ancestor of that element.
+In the next example, the declaration `xmlns:db="http://docbook.org/ns/docbook"` binds a namespace to the `db` prefix and uses the prefix in `@select`. In tests for XQuery, the namespace declaration must be on `<x:description>`. Otherwise, the declaration can be on the XSpec element with the `@select` attribute or an ancestor of that element.
 
 ```xml
-<x:scenario xmlns:db="http://docbook.org/ns/docbook" ...other attributes...>
+<x:description xmlns:db="http://docbook.org/ns/docbook" ...other attributes...>
    ...
    <x:param name="p" select="db:section/db:para">
       <section xmlns="http://docbook.org/ns/docbook">
@@ -114,7 +114,7 @@ In the next example, the declaration `xmlns:db="http://docbook.org/ns/docbook"` 
       </section>
    </x:param>
    ...
-</x:scenario>
+</x:description>
 ```
 or, equivalently,
 ```xml
@@ -123,7 +123,7 @@ or, equivalently,
    <x:param name="p" select="db:section/db:para">
       <db:section>
          <db:para>
-            <db:phrase>Text</phrase>
+            <db:phrase>Text</db:phrase>
          </db:para>
       </db:section>
    </x:param>
@@ -133,7 +133,7 @@ or, equivalently,
 
 - `$p` is `<para><phrase>Text</phrase></para>` where both elements are in the "http://docbook.org/ns/docbook" namespace. ([Whitespace-only text nodes](Whitespace-only-Text-Nodes) are discarded.)
 - `$p instance of element(db:para)` is true.
-- `$p instance of element(Q{http://docbook.org/ns/docbook}para` is also true, using different notation.
+- `$p instance of element(Q{http://docbook.org/ns/docbook}para)` is also true, using different notation.
 - `root($p) instance of document-node(element(db:section))` is true.
 - `root($p)/db:section/db:para is $p` is true.
 - `base-uri($p)` is undefined.
