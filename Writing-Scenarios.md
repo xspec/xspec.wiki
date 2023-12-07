@@ -358,6 +358,13 @@ then they match. If the expected result is
 
 then they don't.
 
+**Not your use case?** If you need to test that an element's content is literally three dots, the three dot feature of node comparisons is not suitable. Instead, compare strings. For instance:
+
+```xml
+<x:expect label="The 2nd p has a text node of ..." select="'...'"
+   test="div/p[2]/text()/string()" />
+```
+
 For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/three-dots-result.html).
 
 ### Accessing the raw actual result (`$x:result`) in `@test`
