@@ -116,7 +116,9 @@ In the next example, the declaration `xmlns:db="http://docbook.org/ns/docbook"` 
    ...
 </x:description>
 ```
+
 or, equivalently,
+
 ```xml
 <x:description xmlns:db="http://docbook.org/ns/docbook" ...other attributes...>
    ...
