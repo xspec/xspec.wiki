@@ -1,4 +1,6 @@
-The global context item is absent (the global `.` is absent) during the test:
+## Global context item absent
+
+When the XSpec `<x:description>` element does not have `@run-as` or has `@run-as="import"`, the global context item is absent (the global `.` is absent) during the test. Consequently:
 
 - [Named templates](Writing-Scenarios#named-template-scenarios) are called without a context item if you don't provide `x:context`.
 - Global parameters and global variables in your stylesheet are always evaluated without a context item.
@@ -11,7 +13,9 @@ For example, in this stylesheet
    <xsl:variable name="v" select="base-uri()" />
 ```
 
-`$p` and `$v` rely on the global context item. Testing this stylesheet does not work (the test will be terminated prematurely), because `.` is absent when evaluating `@select` of `$p` and `$v` during the test. You need to override `$p` and `$v` with global `x:param`:
+`$p` and `$v` rely on the global context item. Testing this stylesheet does not work (the test will be terminated prematurely), because `.` is absent when evaluating `@select` of `$p` and `$v` during the test.
+
+One solution is to override `$p` and `$v` with global `x:param`:
 
 ```xml
 <x:description ...>
