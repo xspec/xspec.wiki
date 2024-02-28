@@ -120,4 +120,4 @@ Scenarios can be imported from a separate file. This allows more flexibility for
 
 ### Testing XSLT
 
-Anything that can be done in XSpec test for XSLT can be done in a XSpec test for Schematron. It is possible to test XSLT function definitions (`xsl:function`) that are embedded in a Schematron. A test scenario can also check the SVRL output of Schematron for specific things.
+Anything that can be done in an XSpec test for XSLT can be done in an XSpec test for Schematron. It is possible to test XSLT function definitions (`xsl:function`) that are embedded in a Schematron. A test scenario can also check the SVRL output of Schematron for specific conditions.
