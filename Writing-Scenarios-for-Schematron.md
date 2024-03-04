@@ -94,6 +94,8 @@ For example, say you expect an `assert` with `@id="a0001"` to be thrown (`sch:as
                  location="/html[1]/body[1]/div[5]" />
 ```
 
+_Upcoming XSpec v3.0 feature_: The `x:expect-assert` and `x:expect-report` elements can also have text content that identifies an expected `assert` or `report` by its message or diagnostic. Any content of these elements must be literal text with no markup, variables, or text value templates. XSpec normalizes space before comparing messages and diagnostics with the content of these elements.
+
 Although not required, it is helpful if the `assert` and `report` elements in the Schematron being tested have an `@id` attribute. Test scenarios can be more specific by using the `@id` attribute to match expectations to `assert` and `report` elements in the Schematron. The file [quickfix.sch](https://github.com/xspec/xspec/blob/master/tutorial/schematron/quickfix.sch) included with the demos is a Schematron Quick Fix that can be used in oXygen to quickly add the `@id` attribute to `assert` and `report` elements.
 
 It is good practice to test each Schematron `assert` and `report` at least twice: once using XML that is valid according to the rule and once using XML that should cause the `assert` or `report` to be thrown (XML that is invalid according to the rule):
