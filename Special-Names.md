@@ -1,0 +1,1 @@
+This page documents the names of variables that XSpec predefines for your use and other special names.
