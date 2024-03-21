@@ -22,6 +22,7 @@
 - [[Whitespace-only Text Nodes]]
 - [[Attribute Value Templates]]
 - [[Text Value Templates]]
+- [[Special Names]]
 
 ### Running Scenarios
 
