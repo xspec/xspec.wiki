@@ -1,4 +1,4 @@
-## Schematron fails to visit attributes
+## Schematron fails to visit attributes when running XSpec v2.3.2 and earlier
 
 Suppose you have this Schematron schema containing `<sch:rule context="@media-type">`:
 
@@ -50,38 +50,6 @@ It fails, because [the _skeleton_ Schematron implementation](https://github.com/
 
 ## Working around the _skeleton_ Schematron implementation bug
 
-To make `sch:rule` work with attributes, you have to either rewrite your `@context` or fix the _skeleton_ Schematron implementation privately. See [a StackOverflow answer](https://stackoverflow.com/a/40045726/11853330).
+To make `sch:rule` work with attributes, you have to either rewrite your `@context` or fix the _skeleton_ Schematron implementation privately. See [a StackOverflow answer](https://stackoverflow.com/a/40045726/11853330). Unfortunately, the development of the _skeleton_ Schematron implementation has been [ceased](https://github.com/Schematron/schematron/issues/89) and there is virtually no hope of its official fixes.
 
-## Using another implementation of Schematron
-
-For longer terms, you would have to use another implementation of Schematron, because unfortunately the development of the _skeleton_ Schematron implementation has been [ceased](https://github.com/Schematron/schematron/issues/89) and there is virtually no hope of its official fixes.
-
-For example, you can use another Schematron implementation called [SchXslt](https://github.com/schxslt/schxslt):
-
-```console
-C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/include.xsl"
-
-C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/expand.xsl"
-
-C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.7.2/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
-
-C:\test>xspec.bat -s test.xspec
-...
-when a media-type attribute is not an allowed value
-that should raise an assertion failure assert
-...
-passed: 1 / pending: 0 / failed: 0 / total: 1
-```
-
-This time the test is successful.
-
-On Ant, specify the Schematron implementation via Ant properties:
-
-```console
-C:\test>ant -buildfile "...\build.xml" -lib "...\saxon9he.jar" -Dtest.type=s -Dxspec.xml="...\test.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.7.2-xslt-only\schxslt-1.7.2\2.0\compile-for-svrl.xsl"
-...
-     [java] when a media-type attribute is not an allowed value
-     [java] that should raise an assertion failure assert
-...
-     [xslt] passed: 1 / pending: 0 / failed: 0 / total: 1
-```
+Alternatively, use another implementation of Schematron, following instructions in [Using SchXslt with XSpec v2.3.2 and earlier](Using-Another-Implementation-of-Schematron#using-schxslt-with-xspec-v232-and-earlier).
