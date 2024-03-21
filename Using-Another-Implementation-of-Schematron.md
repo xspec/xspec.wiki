@@ -6,8 +6,8 @@ Schematron is a standard that has multiple implementations. XSpec includes a Sch
 This page describes how you can make XSpec use certain implementations of Schematron other than the built-in one.
 
 * [Using SchXslt with XSpec v2.3.2 and earlier](#using-schxslt-with-xspec-v232-and-earlier)
-* [Using a different SchXslt version with XSpec v3.0](#using-a-different-schxslt-version-with-xspec-v30)
-* [Using skeleton implementation with XSpec v3.0](#using-skeleton-implementation-with-xspec-v30)
+* [Using a different SchXslt version with XSpec v3.0](#using-a-different-schxslt-version-with-upcoming-xspec-v30)
+* [Using skeleton implementation with XSpec v3.0 (not supported)](#using-skeleton-implementation-with-upcoming-xspec-v30-not-supported)
 
 ## Using SchXslt with XSpec v2.3.2 and earlier
 
