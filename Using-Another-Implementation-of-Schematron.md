@@ -9,7 +9,9 @@ This page describes how you can make XSpec use certain implementations of Schema
 
 ### Command line
 
-If you are running XSpec on the command line, set three environment variables first.
+If you are running XSpec on the command line:
+
+1. Set three environment variables, as follows. The URLs assume you want to use version 1.9.5 of SchXslt.
 ```console
 C:\test>set "SCHEMATRON_XSLT_INCLUDE=https://github.com/schxslt/schxslt/raw/v1.9.5/core/src/main/resources/xslt/2.0/include.xsl"
 
@@ -18,16 +20,18 @@ C:\test>set "SCHEMATRON_XSLT_EXPAND=https://github.com/schxslt/schxslt/raw/v1.9.
 C:\test>set "SCHEMATRON_XSLT_COMPILE=https://github.com/schxslt/schxslt/raw/v1.9.5/core/src/main/resources/xslt/2.0/compile-for-svrl.xsl"
 ```
 
+2. Run the XSpec tests as usual.
+
 ### Ant
 
 If you are running XSpec via Ant:
 
 1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://github.com/schxslt/schxslt/releases) and extract it into an empty directory.
 
-2. Specify three Schematron-related Ant properties, as follows. The syntax assumes you downloaded version 1.9.5 to a directory named `C:\schxslt-1.9.5-xslt-only\`.
+2. In your `ant` command, specify the three Ant properties with `xspec.schematron.preprocessor.` in their names, as follows. The syntax assumes you downloaded version 1.9.5 to a directory named `C:\schxslt-1.9.5-xslt-only\`.
 
 ```console
-C:\test>ant -buildfile "...\build.xml" -lib "...\saxon-he-12.4.jar" -Dtest.type=s -Dxspec.xml="...\test1.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\compile-for-svrl.xsl"
+C:\test>ant -buildfile "...\build.xml" -lib "...\saxon-he-12.4.jar" -Dtest.type=s -Dxspec.xml="...\my-test.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.9.5-xslt-only\schxslt-1.9.5\2.0\compile-for-svrl.xsl"
 ```
 
 ### "Run XSpec Test" transformation scenario in Oxygen
