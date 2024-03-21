@@ -5,6 +5,10 @@ Schematron is a standard that has multiple implementations. XSpec includes a Sch
 
 This page describes how you can make XSpec use certain implementations of Schematron other than the built-in one.
 
+* [Using SchXslt with XSpec v2.3.2 and earlier](#using-schxslt-with-xspec-v232-and-earlier)
+* [Using a different SchXslt version with XSpec v3.0](#using-a-different-schxslt-version-with-xspec-v30)
+* [Using skeleton implementation with XSpec v3.0](#using-skeleton-implementation-with-xspec-v30)
+
 ## Using SchXslt with XSpec v2.3.2 and earlier
 
 ### Command line
@@ -46,3 +50,20 @@ If you are running XSpec using the **Run XSpec Test** transformation scenario:
 ```
 
 3. Run your XSpec test with the cloned transformation scenario instead of the original one.
+
+## Using a different SchXslt version with upcoming XSpec v3.0
+
+Follow the instructions [above](#using-schxslt-with-xspec-v232-and-earlier), using your preferred version of SchXslt.
+
+This repository generally tests XSpec against the latest SchXslt version and does not guarantee compatibility with other SchXslt versions. However, if SchXslt releases a newer version before the next XSpec version is released, the instructions can help you use the latest SchXslt in your work.
+
+## Using skeleton implementation with upcoming XSpec v3.0 (not supported)
+
+Using the skeleton implementation with XSpec v3.0 is neither recommended nor supported. However, this procedure is offered in case you need to use the skeleton implementation during troubleshooting or to match other parts of your tool chain that still use the skeleton implementation.
+
+1. Download the skeleton implementation from https://github.com/Schematron/schematron/tree/2020-10-01/trunk/schematron/code and place it in an empty directory.
+
+2. Modify step 2 of the Ant or Oxygen instructions [above](#using-schxslt-with-xspec-v232-and-earlier), using the following values for the Ant properties. The paths assume you placed the skeleton implementation files in `C:\iso-schematron\`.
+```
+-Dxspec.schematron.preprocessor.step1="C:\iso-schematron\iso_dsdl_include.xsl" -Dxspec.schematron.preprocessor.step2="C:\iso-schematron\iso_abstract_expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\iso-schematron\iso_svrl_for_xslt2.xsl" 
+```
