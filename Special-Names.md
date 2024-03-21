@@ -1,5 +1,3 @@
-# Special Names
-
 This page documents names of variables that XSpec predefines for your use, as well as other special names that XSpec expects you to use to access certain features.
 
 ## `$x:context`
