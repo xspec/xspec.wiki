@@ -1,6 +1,6 @@
 # Special Names
 
-This page documents the names of variables that XSpec predefines for your use or expects you to use to access a feature.
+This page documents names of variables that XSpec predefines for your use, as well as other special names that XSpec expects you to use to access certain features.
 
 ## `$x:context`
 
@@ -11,6 +11,12 @@ This predefined variable is available within the `@test` and `@select` attribute
 _Upcoming XSpec v3.0 feature_: This predefined variable is available in any part of the scenario following `x:context` itself.
 
 If context information is divided among a scenario and its descendant scenarios, `$x:context` reflects the information available at the point of the reference. If you want to capture the context information that a descendant scenario actually uses to exercise the test target, reference this variable after that descendant scenario's `x:context` element.   
+
+## `@x:expand-text`
+
+To enable or disable text value templates on a _non-XSpec_ element and its descendants, use the `@x:expand-text` attribute. This attribute name is in the XSpec namespace precisely because the element itself is not in the XSpec namespace.
+
+For more information, see [Text Value Templates](Text-Value-Templates).
 
 ## `$x:result`
 
