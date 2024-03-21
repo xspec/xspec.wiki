@@ -55,6 +55,7 @@
 - [[Writing Scenarios for Schematron]]
 - [[Testing Schematron with Text Nodes]]
 - [[Testing Schematron with Attributes]]
+- [[Using Another Implementation of Schematron]]
 
 ### Editors Integration
 
