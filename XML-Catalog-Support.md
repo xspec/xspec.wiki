@@ -29,13 +29,13 @@ If you have installed XSpec by setting the `SAXON_CP` environment variable, `SAX
 Windows:
 
 ```winbatch
-set SAXON_CP=C:\path\to\saxon9he.jar;C:\path\to\xml-resolver-1.2.jar
+set SAXON_CP=C:\path\to\saxon-he-12.4.jar;C:\path\to\xml-resolver-1.2.jar
 ```
 
 Linux/macOS:
 
 ```bash
-export SAXON_CP=/path/to/saxon9he.jar:/path/to/xml-resolver-1.2.jar
+export SAXON_CP=/path/to/saxon-he-12.4.jar:/path/to/xml-resolver-1.2.jar
 ```
 
 Note that the `SAXON_CP` delimiter is platform-dependent: `;` (Windows) and `:` (Linux/macOS).
@@ -104,7 +104,7 @@ Windows:
 
 ```winbatch
 ant ^
-    -lib C:\path\to\saxon9he.jar ^
+    -lib C:\path\to\saxon-he-12.4.jar ^
     -lib C:\path\to\xml-resolver-1.2.jar ^
     -Dcatalog="test\catalog\01\catalog-public.xml;test\catalog\01\catalog-rewriteURI.xml" ^
     -Dxspec.xml=test\catalog\catalog-01_stylesheet.xspec
@@ -114,7 +114,7 @@ Linux/macOS:
 
 ```bash
 ant \
-    -lib C:/path/to/saxon9he.jar \
+    -lib C:/path/to/saxon-he-12.4.jar \
     -lib C:/path/to/xml-resolver-1.2.jar \
     -Dcatalog="test/catalog/01/catalog-public.xml;test/catalog/01/catalog-rewriteURI.xml" \
     -Dxspec.xml=test/catalog/catalog-01_stylesheet.xspec
