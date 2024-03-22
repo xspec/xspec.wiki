@@ -27,10 +27,9 @@ This is the workflow for releasing a new version of XSpec:
 
 The version number consists of three parts, `X.Y.Z`. Use the `Z` part for pre-releasing:
 
-- Whenever a commit is made into the `master` branch, deploy it to Sonatype as `X.Y-SNAPSHOT`.
+- Whenever a commit is made into the `master` branch, a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/master/.github/workflows/maven-deploy.yml) deploys it automatically to Sonatype as `X.Y-SNAPSHOT`.
 
-  - Omit the `Z` part for simplicity. (See [this](https://stackoverflow.com/a/47065909/11853330) for Maven version comparison.)
-  - Deployment is performed automatically by a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/master/.github/workflows/maven-deploy.yml).
+  - We omit the `Z` part for simplicity. (See [this](https://stackoverflow.com/a/47065909/11853330) for Maven version comparison.)
 
 - Whenever a notable change is made into the `master` branch, increment `Z` in `oxygen-addon.xml` and update the [add-on changelog](https://github.com/xspec/xspec/blob/fc3d36262a3415211ceca4f686e6f4dac8b1df22/editors/oxygen/add-on/description/latest.xhtml#L16-L52).
 
