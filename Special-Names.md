@@ -6,7 +6,7 @@ By convention, the descriptions on this page use the prefix `x` and assume the X
 
 _Upcoming XSpec v3.0 feature_: When `x:expect` contains descendant XML elements where you want the comparison of actual result and expected result to ignore attributes that you haven't explicitly specified, set `x:attrs="..."` on those elements.
 
-For more information, see [Ignoring some portions (...) in the expected result](Writing-Scenarios#ignoring-some-portions--in-the-expected-result)
+For more information, see [Ignoring some portions (...) in the expected result](Writing-Scenarios#ignoring-some-portions--in-the-expected-result).
 
 ## `$x:context`
 
