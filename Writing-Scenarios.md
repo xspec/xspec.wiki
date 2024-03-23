@@ -358,6 +358,15 @@ then they match. If the expected result is
 
 then they don't.
 
+_Upcoming XSpec v3.0 feature_: In addition, the attribute `x:attrs="..."`on an element in the expected result makes the comparison ignore any attributes you don't specify explicitly. For example, if the actual result is
+
+```xml
+<p date="2000-01-01" id="e103">A sample para</p>
+```
+
+then `<p x:attrs="...">A sample para</p>` matches. An alternative form `<p date="..." id="...">A sample para</p>` also matches, but it goes further by checking that the element has those two attributes and no others.
+
+
 **Not your use case?** If you need to test that an element's content is literally three dots, the three dot feature of node comparisons is not suitable. Instead, compare strings. For instance:
 
 ```xml
