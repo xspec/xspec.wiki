@@ -435,6 +435,8 @@ Instead of running the script, you can run the test suite on oXygen.
 
   That way, XSpec tests will run sequentially.
 
+- If you have a log from [XSpec tests](#xspec-tests) with interspersed messages and have trouble finding out which specific XSpec test failed, look for the message about `test/ant/worker/build-worker.xml` in the stack of error messages. If it references a line number in this generated file, that line should provide the path to the failing test.
+
 - If you want to run only some of the test cases of [XSpec tests](#xspec-tests) or [End-to-end tests](#end-to-end-tests), you can set `xspecfiles.dir.url.query` Ant property:
 
   **Linux/macOS**
