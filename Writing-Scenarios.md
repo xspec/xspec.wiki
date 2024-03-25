@@ -139,6 +139,8 @@ will result in the function call `eg:capital-case('an example string', true())`,
 
 Like [`x:context` element](#matching-scenarios), you can use `@href` and `@select` attributes and embed XML within `x:param`.
 
+_Upcoming XSpec v3.0 feature_: To call an XPath function that is stored in an XSLT variable or XQuery variable, set `call-as="variable"` on the `x:call` element.
+
 ## Named Template Scenarios
 
 Named template scenarios are similar to [function scenarios](#function-scenarios) except that
