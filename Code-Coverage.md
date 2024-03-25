@@ -40,3 +40,20 @@ Each line is color-coded:
 - Code coverage is currently supported only for XSLT. Code coverage for [XQuery](https://github.com/xspec/xspec/issues/36) and [Schematron](https://github.com/xspec/xspec/issues/416) calls for development.
 - In XSpec v1.6 and v2.x, code coverage requires Saxon 9.9.
 - _Upcoming XSpec v3.0 feature_: Code coverage requires Saxon 12.4 or later.
+
+## Using v3.0 Code Coverage in Oxygen
+
+If you use the XSpec v3.0 **XSLT Code Coverage** transformation scenario in Oxygen 26.0 or 26.1, please configure it to run with Saxon 12.4 instead of 12.3. Follow these steps:
+
+1. [Download](https://www.saxonica.com/download/java.xml) and unzip SaxonJ 12.4 to a location of your choice.
+
+1. In the **Transformation Scenarios** pane, duplicate **XSLT Code Coverage**.
+
+1. In the **Options** tab of **Edit Ant Scenario** dialog, click **Libraries**.
+
+1. In the **Libraries** dialog, click **Add**, browse to your copy of `saxon-he-12.4.jar` or other Saxon 12.4 `.jar` file, and click **OK**.
+
+1. In the **Libraries** dialog, click the "Move Up" (up arrow) button repeatedly until the listing you added is above the `${oxygenHome}/lib/*saxon*12*.jar` listing. Then click **OK** twice to finish editing your new transformation scenario.
+
+1. Use your duplicate transformation scenario instead of the original one.
+
