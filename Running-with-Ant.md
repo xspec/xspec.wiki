@@ -55,7 +55,7 @@ Optionally you can define a [macro](https://ant.apache.org/manual/Tasks/macrodef
 
 ## Running XSpec's Ant build file from the command line
 
-You can run a single XSpec test file using Ant on the command line from the installed XSpec directory. All you need to do is to pass the XSpec test filename and the location of the Saxon processor.
+You can run a single XSpec test file using Ant on the command line from the installed XSpec directory. Specify the XSpec test filename and the location of the Saxon processor.
 
 For example, to run the XSpec test for the XSLT file available in the tutorial directory, go to the directory where `build.xml` is located and run:
 
@@ -95,9 +95,11 @@ ant -lib C:\path\to\saxon.jar ^
 
 This time the build completes successfully and the XSpec report shows the successful and failing tests.
 
-### Schematron options for the Ant build file
+### Running Schematron tests on Ant
 
-The Ant build file can also be used to run [XSpec tests for Schematron](Getting-Started-with-XSpec-and-Schematron). For example, to run the XSpec test for the Schematron file available in the tutorial directory, go to the directory where `build.xml` is located and run:
+To run [XSpec tests for Schematron](Getting-Started-with-XSpec-and-Schematron) on Ant, specify `test.type=s` in addition to the test name and Saxon location.
+
+For example, to run the XSpec test for the Schematron file available in the tutorial directory, go to the directory where `build.xml` is located and run:
 
 **Linux/macOS**
 
@@ -115,13 +117,11 @@ ant -lib C:\path\to\saxon.jar ^
     -Dtest.type=s
 ```
 
-The only difference with the XSLT version is the `test.type` option set to `s` which allows to run a test for a Schematron file.
-
 As in the examples given for the XSpec tests for XSLT, add the option `-Dxspec.fail=false` to complete the build even with failing tests. For other options, see the list of [Ant properties](#ant-properties).
 
 ### Running XQuery tests on Ant
 
-To run [XSpec tests for XQuery](Getting-Started-with-XSpec-and-XQuery) on Ant, specify `test.type=q`.
+To run [XSpec tests for XQuery](Getting-Started-with-XSpec-and-XQuery) on Ant, specify `test.type=q` in addition to the test name and Saxon location.
 
 For example, to run the XSpec test for the XQuery file available in the tutorial directory, go to the directory where `build.xml` is located and run:
 
