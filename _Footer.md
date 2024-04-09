@@ -1,4 +1,3 @@
-If you have any questions about XSpec or want to discuss, contribute and share information with the XSpec community, please go to one of the following places:
+If you have any questions about XSpec or want to discuss, contribute, and share information with the XSpec community, please go to our [issue tracker](https://github.com/xspec/xspec/issues).
 
-- [Issue tracker](https://github.com/xspec/xspec/issues)
-- [Google group](https://groups.google.com/g/xspec-users)
+For historical searches, the [Google group](https://groups.google.com/g/xspec-users) might also be useful.
