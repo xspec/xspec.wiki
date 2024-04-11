@@ -4,11 +4,11 @@
 
 ## Dependencies
 
-Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows).
+Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows).
 
 ## Run an XSpec test for XQuery with BaseX standalone
 
-1. Download the [ZIP package of BaseX](https://basex.org/download/) and extract it to a local directory (e.g. `~/xml/basex` for Linux/MacOS or `C:\basex` for Windows).
+1. Download the [ZIP package of BaseX](https://basex.org/download/) and extract it to a local directory (e.g. `~/xml/basex` for Linux/macOS or `C:\basex` for Windows).
 
 1. Make sure a required version of [Java Runtime Environment](Requirements#java) is installed, e.g.:
 
@@ -16,11 +16,11 @@ Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](
    java -version
    ```
 
-1. Make sure XSpec is available in a local path (e.g. `~/xml/xspec` for Linux/MacOS or `C:\xspec` for Windows).
+1. Make sure XSpec is available in a local path (e.g. `~/xml/xspec` for Linux/macOS or `C:\xspec` for Windows).
 1. Navigate to your XSpec directory.
 1. Run an XSpec test for XQuery as follows:
 
-   For Linux/MacOS:
+   For Linux/macOS:
 
    ```bash
    java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
@@ -66,7 +66,7 @@ To run XSpec with BaseX server using its RESTful API, run XProc just like [the s
 - Instead of the `basex-jar` parameter, provide `endpoint`, `username`, `password` and `auth-method`
 - Instead of the `basex-standalone-xquery-harness.xproc` harness, use `basex-server-xquery-harness.xproc`
 
-For Linux/MacOS:
+For Linux/macOS:
 
 ```bash
 java -jar ~/xml/xmlcalabash/xmlcalabash-1.2.5-99.jar \
