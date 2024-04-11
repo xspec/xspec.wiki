@@ -6,7 +6,7 @@
 
 In order to run XSpec tests with XProc an XProc implementation needs to be installed. As an example, this description uses [XML Calabash](http://xmlcalabash.com/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for some other XQuery processors, including BaseX, are [available](https://github.com/xspec/xspec/tree/master/src/harnesses).
 
-1. Download the zip file of [XML Calabash latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/MacOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
+1. Download the zip file of [XML Calabash latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
 
 1. Make sure Java is installed, e.g.:
 
@@ -14,13 +14,13 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    java -version
    ```
 
-1. Make sure XSpec is available in a local path (e.g. `/tmp/xspec` for Linux/MacOS or `C:\xspec` for Windows).
+1. Make sure XSpec is available in a local path (e.g. `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
 
 1. Navigate to your XSpec directory.
 
 1. Run an XSpec test for XSLT as follows:
 
-   For Linux/MacOS:
+   For Linux/macOS:
 
    ```bash
    java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
@@ -73,7 +73,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
 
    Make sure to use `saxon-xquery-harness.xproc`.
 
-   For Linux/MacOS:
+   For Linux/macOS:
 
    ```bash
    java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
