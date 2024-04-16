@@ -2,7 +2,7 @@
 
 XSpec requires a Java Runtime Environment.
 
-XSpec is tested on Java 8 (recommended) and 17 (OpenJDK).
+XSpec is tested on Java 8 (recommended) and 17 using the Eclipse Temurin distributions of OpenJDK.
 
 ## Saxon
 
