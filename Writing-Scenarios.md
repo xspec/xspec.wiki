@@ -139,7 +139,7 @@ will result in the function call `eg:capital-case('an example string', true())`,
 
 Like [`x:context` element](#matching-scenarios), you can use `@href` and `@select` attributes and embed XML within `x:param`.
 
-_Upcoming XSpec v3.0 feature_: To call an XPath function that is stored in an XSLT variable or XQuery variable, set `call-as="variable"` on the `x:call` element.
+Starting in XSpec v3.0.3: To call an XPath function that is stored in an XSLT variable or XQuery variable, set `call-as="variable"` on the `x:call` element.
 
 ## Named Template Scenarios
 
@@ -360,7 +360,7 @@ then they match. If the expected result is
 
 then they don't.
 
-_Upcoming XSpec v3.0 feature_: In addition, the attribute `x:attrs="..."`on an element in the expected result makes the comparison ignore any attributes you don't specify explicitly. For example, if the actual result is
+Starting in XSpec v3.0.3: In addition, the attribute `x:attrs="..."`on an element in the expected result makes the comparison ignore any attributes you don't specify explicitly. For example, if the actual result is
 
 ```xml
 <p date="2000-01-01" id="e103">A sample para</p>
