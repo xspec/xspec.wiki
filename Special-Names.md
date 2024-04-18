@@ -4,7 +4,7 @@ By convention, the descriptions on this page use the prefix `x` and assume the X
 
 ## `@x:attrs="..."`
 
-_Upcoming XSpec v3.0 feature_: When `x:expect` contains descendant XML elements where you want the comparison of actual result and expected result to ignore attributes that you haven't explicitly specified, set `x:attrs="..."` on those elements.
+Starting in XSpec v3.0.3: When `x:expect` contains descendant XML elements where you want the comparison of actual result and expected result to ignore attributes that you haven't explicitly specified, set `x:attrs="..."` on those elements.
 
 For more information, see [Ignoring some portions (...) in the expected result](Writing-Scenarios#ignoring-some-portions--in-the-expected-result).
 
@@ -14,7 +14,7 @@ Context in an XSLT or Schematron scenario.
 
 This predefined variable is available within the `@test` and `@select` attributes of `x:expect`.
 
-_Upcoming XSpec v3.0 feature_: This predefined variable is available in any part of the scenario following `x:context` itself.
+Starting in XSpec v3.0.3, this predefined variable is available in any part of the scenario following `x:context` itself.
 
 If context information is divided among a scenario and its descendant scenarios, `$x:context` reflects the information available at the point of the reference. If you want to capture the context information that a descendant scenario actually uses to exercise the test target, reference this variable after that descendant scenario's `x:context` element.   
 
