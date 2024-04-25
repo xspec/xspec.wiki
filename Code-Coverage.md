@@ -39,7 +39,7 @@ Each line is color-coded:
 
 - Code coverage is currently supported only for XSLT. Code coverage for [XQuery](https://github.com/xspec/xspec/issues/36) and [Schematron](https://github.com/xspec/xspec/issues/416) calls for development.
 - In XSpec v1.6 and v2.x, code coverage requires Saxon 9.9.
-- _Upcoming XSpec v3.0 feature_: Code coverage requires Saxon 12.4 or later.
+- Starting in XSpec v3.0: Code coverage requires Saxon 12.4 or later.
 
 ## Using v3.0 Code Coverage in Oxygen
 
