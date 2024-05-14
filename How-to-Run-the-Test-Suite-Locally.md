@@ -306,9 +306,9 @@ Instead of running the script, you can run the test suite on oXygen.
 
 ### End-to-end tests
 
-This test suite ensures that `test\end-to-end\cases\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT. See [README](https://github.com/xspec/xspec/tree/master/test/end-to-end) for details.
+These test suites ensure that `test\end-to-end\cases\*.xspec` and `test\end-to-end\cases-coverage\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT. See [README](https://github.com/xspec/xspec/tree/master/test/end-to-end) for details.
 
-It should end with `BUILD SUCCESSFUL`.
+Each one should end with `BUILD SUCCESSFUL`.
 
 <details>
 <summary>Details</summary>
@@ -321,6 +321,13 @@ Buildfile: .../xspec/test/end-to-end/ant/run-e2e-tests/build.xml
 ...
 BUILD SUCCESSFUL
 Total time: 2 minutes 31 seconds
+
+$ test/end-to-end/run-e2e-coverage-tests.sh
+Buildfile: .../xspec/test/end-to-end/ant/run-e2e-tests/build.xml
+...
+BUILD SUCCESSFUL
+Total time: 23 seconds
+
 ```
 
 #### Windows
@@ -332,6 +339,13 @@ Buildfile: C:\xspec\test\end-to-end\ant\run-e2e-tests\build.xml
 ...
 BUILD SUCCESSFUL
 Total time: 52 seconds
+
+C:\xspec>test\end-to-end\run-e2e-coverage-tests.cmd
+...
+Buildfile: C:\xspec\test\end-to-end\ant\run-e2e-tests\build.xml
+...
+BUILD SUCCESSFUL
+Total time: 23 seconds
 ```
 
 #### oXygen
@@ -419,6 +433,10 @@ Instead of running the script, you can run the test suite on oXygen.
   test/end-to-end/run-e2e-tests.sh -Dthread.count=1
   ```
 
+  ```bash
+  test/end-to-end/run-e2e-coverage-tests.sh -Dthread.count=1
+  ```
+
   **Windows**
 
   ```winbatch
@@ -427,6 +445,10 @@ Instead of running the script, you can run the test suite on oXygen.
 
   ```winbatch
   test\end-to-end\run-e2e-tests.cmd -Dthread.count=1
+  ```
+
+  ```winbatch
+  test\end-to-end\run-e2e-coverage-tests.cmd -Dthread.count=1
   ```
 
   **Oxygen**
@@ -449,6 +471,10 @@ Instead of running the script, you can run the test suite on oXygen.
   test/end-to-end/run-e2e-tests.sh -Dxspecfiles.dir.url.query="select=issue-*.xspec"
   ```
 
+  ```bash
+  test/end-to-end/run-e2e-coverage-tests.sh -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
   **Windows**
 
   ```winbatch
@@ -457,6 +483,10 @@ Instead of running the script, you can run the test suite on oXygen.
 
   ```winbatch
   test\end-to-end\run-e2e-tests.cmd -Dxspecfiles.dir.url.query="select=issue-*.xspec"
+  ```
+
+  ```winbatch
+  test\end-to-end\run-e2e-coverage-tests.cmd -Dxspecfiles.dir.url.query="select=issue-*.xspec"
   ```
 
   `xspecfiles.dir.url.query` Ant property is used when scanning the test case directory. It works as a query parameter of URI passed to [Saxon's `fn:collection()` implementation](https://www.saxonica.com/documentation10/index.html#!sourcedocs/collections).
