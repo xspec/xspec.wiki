@@ -99,4 +99,4 @@ To make `@location` work with text nodes, you have to fix the _skeleton_ Schemat
 
 Alternatively, use another implementation of Schematron, following instructions in [Using SchXslt with XSpec v2.3.2 and earlier](Using-Another-Implementation-of-Schematron#using-schxslt-with-xspec-v232-and-earlier).
 
-Also note that SchXslt visits text nodes by default. You don't need to set global `x:param` in XSpec. That's why in the above example, `test1.xspec` (not `test2.xspec`) is used.
+Also note that SchXslt visits text nodes by default, so you don't need to set global `x:param`. With SchXslt, you can use `test1.xspec` instead of `test2.xspec` for this example.
