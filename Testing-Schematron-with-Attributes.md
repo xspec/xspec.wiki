@@ -1,3 +1,5 @@
+_This page pertains to XSpec v2.3.2 and earlier. When using v3.0.3 and later, you will not see the failures in the example below and do not need a workaround._
+
 ## Schematron fails to visit attributes when running XSpec v2.3.2 and earlier
 
 Suppose you have this Schematron schema containing `<sch:rule context="@media-type">`:
