@@ -58,7 +58,7 @@ XSpec:
 </x:scenario>
 ```
 
-Saxon inserts a `<?error-code?>` processing instruction into the error message document. Expect it at the head of child nodes, if you test the error message document as a whole.
+In version 10 and earlier, Saxon inserts a `<?error-code?>` processing instruction into the error message document. Expect it at the head of child nodes, if you test the error message document as a whole.
 
 Stylesheet:
 
@@ -86,6 +86,4 @@ XSpec:
 </x:scenario>
 ```
 
-Note that Saxon 9.9.1.5 or older has [a bug](https://saxonica.plan.io/issues/4376) where `$x:result?err?value` is always empty. Use 9.9.1.6 or later, if you need to test your error message body of `<xsl:message terminate="yes">`.
-
-And unfortunately [another Saxon bug](https://saxonica.plan.io/issues/4621) may prevent you from testing `$x:result?err?value` with `<xsl:message terminate="yes">`.
+Note that Saxon 10.1 or older has [a bug](https://saxonica.plan.io/issues/4621) that may prevent you from testing `$x:result?err?value` with `<xsl:message terminate="yes">`.
