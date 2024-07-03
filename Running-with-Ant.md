@@ -183,7 +183,7 @@ C:\xspec>test\run-xspec-tests-ant.cmd -quiet
 BUILD SUCCESSFUL
 ```
 
-If you want to experiment this test driver to test all `*.xspec` files recursively in `/tmp/test` (Linux/macOS) or `C:\test` (Windows), run this command line:
+If you want to experiment with this test driver to test all `*.xspec` files recursively in `/tmp/test` (Linux/macOS) or `C:\test` (Windows), run this command:
 
 **Linux/macOS**
 
