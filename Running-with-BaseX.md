@@ -44,7 +44,7 @@ Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](
 
    where:
 
-   - `-cp` is the classpath where XML Calabash is installed
+   - `-jar` is the XML Calabash jar file
    - `-i source` is the input port with the XSpec test for XQuery to be executed
    - `-o result` is the output port where the HTML report will be stored
    - `-p xspec-home` is the absolute URI of the XSpec installation
