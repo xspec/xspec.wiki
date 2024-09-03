@@ -29,17 +29,20 @@ This generates the following HTML report:
 
 Each line is color-coded:
 
-![ignored](https://placehold.jp/14/ffffff/999999/100x20.png?text=ignored)
+![ignored](https://placehold.jp/14/ffffff/999999/100x20.png?text=ignored&css=%7B%22font-style%22%3A%22%20italic%22%7D)
 
 ![hit](https://placehold.jp/14/ffffff/000000/100x20.png?text=hit)
 
 ![missed](https://placehold.jp/14/aa3333/ffffff/100x20.png?text=missed)
+
+![unknown](https://placehold.jp/14/ffffff/999999/100x20.png?text=unknown&css=%7B%22font-weight%22%3A%22bold%22%2C%22font-style%22%3A%22%20italic%22%7D)
 
 ## Limitations
 
 - Code coverage is currently supported only for XSLT. Code coverage for [XQuery](https://github.com/xspec/xspec/issues/36) and [Schematron](https://github.com/xspec/xspec/issues/416) calls for development.
 - In XSpec v1.6 and v2.x, code coverage requires Saxon 9.9.
 - Starting in XSpec v3.0: Code coverage requires Saxon 12.4 or later.
+- Starting in XSpec v3.1: Nodes are marked as _**unknown**_ in situations where XSpec has insufficient data to judge whether the node was hit or missed.
 
 ## Using v3.0 Code Coverage in Oxygen
 
