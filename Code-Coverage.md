@@ -25,7 +25,7 @@ Done.
 
 This generates the following HTML report:
 
-![Code Coverage Report](images/code-coverage.png "Code Coverage Report")
+![Code Coverage Report](https://github.com/user-attachments/assets/61fa53b2-0310-4168-9fbd-44958afb36a8)
 
 Each line is color-coded:
 
