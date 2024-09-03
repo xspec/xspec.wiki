@@ -27,7 +27,9 @@ This generates the following HTML report:
 
 ![Code Coverage Report](https://github.com/user-attachments/assets/61fa53b2-0310-4168-9fbd-44958afb36a8)
 
-Each line is color-coded:
+## Formatting in Report
+
+The coverage report formats the XML nodes of the XSLT stylesheet to indicate coverage status:
 
 ![ignored](https://placehold.jp/14/ffffff/999999/100x20.png?text=ignored&css=%7B%22font-style%22%3A%22%20italic%22%7D)
 
