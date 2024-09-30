@@ -84,7 +84,7 @@ If everything worked, there should be a new `xspec` subdirectory in `~/xspec/tut
   The human-readable HTML test report generated from `demo-01-result.xml`.<br/>
   **Most of the time, this is the only file that you'll care about.**
 - `demo-01-sch-preprocessed.xsl`<br/>
-  XSLT generated from `demo-01.sch` by the Schematron implementation (by default, the [_skeleton_ implementation](https://github.com/Schematron/schematron) through XSpec v2.3.2 and the [SchXslt implementation](https://github.com/schxslt/schxslt) starting in upcoming XSpec v3.0).
+  XSLT generated from `demo-01.sch` by the Schematron implementation (by default, the [_skeleton_ implementation](https://github.com/Schematron/schematron) through XSpec v2.3.2 and the [SchXslt implementation](https://github.com/schxslt/schxslt) starting in XSpec v3.0).
 - `demo-01-sch-preprocessed.xspec`<br/>
   The XSpec test converted from `demo-01.xspec`.
 
