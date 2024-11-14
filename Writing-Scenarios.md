@@ -271,6 +271,8 @@ You can use `@select`, embedded XML and `@href` (external XML) to describe the e
 
   Also note that `@select` matches elements not in any namespace. To work with XML in a namespace, see [Namespaces in XPath expressions](Selecting-Nodes#namespaces-in-xpath-expressions).
 
+For additional information about nodes as expected results, including data types, see [Selecting Nodes](Selecting-Nodes).
+
 ### Describing the expected result and filtering the actual result
 
 If you want to test only some portions of the actual result, you can filter the actual result with `@test`. XSpec evaluates `@test` and compares its evaluation result with the expected result. If they are deep-equal, the test is Success.
