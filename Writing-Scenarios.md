@@ -65,6 +65,8 @@ The second method is related to the concept of a [mock object](https://en.wikipe
 
 A big difference between the methods lies in how [whitespace-only text nodes](Whitespace-only-Text-Nodes) are handled. With the first method (`x:context/@href`), whitespace-only text nodes are kept. With the second method (`x:context/node()`), whitespace-only text nodes are discarded.
 
+An additional difference is in the data type produced when `x:context` has no `select` attribute; see [Selecting Nodes](Selecting-Nodes) for details.
+
 ### Indicating the mode
 
 The `x:context` element can also have a `mode` attribute that supplies the mode to apply templates in:
@@ -474,6 +476,8 @@ Define the value of the variable using one of these approaches:
 - Use attributes `href` and, optionally, `select` to point to a node in an existing document
 - Embed XML within the `x:variable` element
 - Embed XML within the `x:variable` element and select a node within that XML using the `select` attribute
+
+For additional information about values that are nodes, including data types, see [Selecting Nodes](Selecting-Nodes).
 
 Here are some examples of variable definitions, assuming you have bound a namespace to the prefix `myv`.
 
