@@ -37,7 +37,7 @@ The version number consists of three parts, `X.Y.Z`. Use the `Z` part for pre-re
 
 - When we want to release a stable version, perform this procedure:
   1. Increment `Z` in `oxygen-addon.xml`.
-  2. Notify the [XSpec discussion list](https://groups.google.com/g/xspec-users) of the upcoming `X.Y` release. (Ignore the `Z` part for simplicity.)
+  2. Notify the [XML Slack channel](https://xmlcom.slack.com) of the upcoming `X.Y` release. (Ignore the `Z` part for simplicity.)
   3. After a while, increment `Z` and release it:
      1. Write `X.Y.Z` (without `-SNAPSHOT`) to `oxygen-addon.xml` and `pom.xml`.
      2. Push `vX.Y.Z` _git_ tag and publish `vX.Y.Z` GitHub release.
@@ -77,8 +77,7 @@ See the latest comment in [`oxygen-addon.xml`](https://github.com/xspec/xspec/bl
 
 ## Promoting the release
 
-- Post a message on the [XSpec mailing list](https://groups.google.com/g/xspec-users)
 - Promote the new release on [xml.com](https://www.xml.com/news/submit-news-item/)
-- Post a message on the [xml-dev mailing list](http://lists.xml.org/archives/xml-dev/)
+- Add post on xmlcom.slack.com
 - Add post on [xspec.io](https://github.com/xspec/xspec.github.io)
-- Ask users to tweet about the new release
+- Add comment to #2006 
