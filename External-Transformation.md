@@ -15,7 +15,7 @@ XSpec v2.0 introduced a new, **experimental** feature that invokes the tested te
 
 - test an XSLT package
 - test different scenarios with different global XSLT parameters (`//x:scenario/x:param`)
-- test with a static parameter (`/x:description/x:param/@static`)
+- test with a static parameter (`/x:description/x:param/@static` or `//x:scenario/x:param/@static`)
 - expect `x:context` to be the [global context item](#global-context-item)
 - test a stylesheet containing `xsl:result-document` (requires a Saxon [bug](https://saxonica.plan.io/issues/4835) fix)
 - specify a Saxon configuration per scenario ([`$x:saxon-config`](#saxon-configuration))
