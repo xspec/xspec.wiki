@@ -63,7 +63,7 @@ The `x:context` element is used to provide XML to be validated by the Schematron
 <x:context href="filename.xml" />
 ```
 
-Alternatively, the context XML can be given as an XML fragment within the `x:context` element:
+Alternatively, the context XML can be given as an XML fragment within the `x:context` element. XSpec wraps the fragment in a document node, if possible, and sends that to Schematron for validation.
 
 ```xml
 <x:context>
