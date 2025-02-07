@@ -173,7 +173,7 @@ Optionally you can provide a context item (`x:context` element) in which the nam
          <value>C</value>
       </data>
    </x:context>
-   <x:call template="createTable" />
+   <x:call template="createTable">
       <x:param name="cols" select="2" />
    </x:call>
    ...
