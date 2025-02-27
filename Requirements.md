@@ -27,3 +27,9 @@ Testing XQuery requires an XQuery 3.1 processor. XSpec is tested with the follow
 
 - [Saxon](Getting-Started-with-XSpec-and-XQuery)
 - [BaseX 11](Running-with-BaseX)
+
+## Schematron implementation
+
+Testing Schematron requires a Schematron implementation. XSpec already includes the SchXslt implementation of Schematron as part of the XSpec package.
+
+XSpec is tested with SchXslt 1.10.
