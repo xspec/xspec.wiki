@@ -45,7 +45,7 @@ The coverage report formats the XML nodes of the XSLT stylesheet to indicate cov
 - In XSpec v1.6 and v2.x, code coverage requires Saxon 9.9.
 - Starting in XSpec v3.0: Code coverage requires Saxon 12.4 or later.
 - Starting in XSpec v3.1: Nodes are marked as _**unknown**_ in situations where XSpec has insufficient data to judge whether the node was hit or missed.
-- Code Coverage does not support the use of the special `$x:saxon-config` variable. For more information, see "Code Coverage" on the [External Transformations](External-Transformations) page.
+- Code Coverage does not support the use of the special `$x:saxon-config` variable. For more information, see "Code Coverage" on the [External Transformation](External-Transformation) page.
 
 
 ## Using v3.0 Code Coverage in Oxygen
