@@ -82,7 +82,7 @@ Note:
 
 [Code Coverage](Code-Coverage) does not support `xsl:use-package`. Stylesheets specified by `xsl:use-package` do not appear in the coverage report.
 
-Code Coverage does not support test suites that define the Saxon configuration variable mentioned above, `$x:saxon-config`. If your desired Saxon configuration is the same for the _entire_ test suite, either set the `SAXON_CUSTOM_OPTIONS` [environment variable](Environment-Variables) before invoking XSpec with `xspec.bat` or `xspec.sh`, or provide a value for the `saxon.custom.options` Ant property when invoking XSpec with [Ant](Running-with-Ant).
+Code Coverage does not support test suites that define the Saxon configuration variable mentioned above, `$x:saxon-config`. If your desired Saxon configuration is the same for the _entire_ test suite, either set the `SAXON_CUSTOM_OPTIONS` [environment variable](Environment-Variables) before invoking XSpec with `xspec.bat` or `xspec.sh`, or provide a value for the `saxon.custom.options` Ant property when invoking XSpec with [Ant](Running-with-Ant). You can use the `-config` option to point to a configuration file (potentially expressing multiple settings) or specify command-line options individually. For syntax, see the [XSLT from the command line](https://www.saxonica.com/documentation/index.html#!using-xsl/commandline) page in the Saxon documentation.
 
 ## Effect of Default XSLT Mode
 
