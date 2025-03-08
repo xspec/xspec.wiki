@@ -74,12 +74,15 @@ If you need to configure Saxon options for the external transform, you can use `
 
 Note:
 
-- On Saxon 9.9.1.6 or earlier, URI in `$x:saxon-config` may need to be absolute due to a Saxon [bug](https://saxonica.plan.io/issues/4471).
 - When you use `$x:saxon-config`, the tested stylesheet can't call a function passed as a parameter. ([example](https://github.com/xspec/xspec/issues/762#issuecomment-607489027))
+- Code Coverage reporting does not support the use of `$x:saxon-config`. For more information, see "Code Coverage", next.
+- On Saxon 9.9.1.6 or earlier, URI in `$x:saxon-config` may need to be absolute due to a Saxon [bug](https://saxonica.plan.io/issues/4471).
 
 ## Code Coverage
 
 [Code Coverage](Code-Coverage) does not support `xsl:use-package`. Stylesheets specified by `xsl:use-package` do not appear in the coverage report.
+
+Code Coverage does not support test suites that define the Saxon configuration variable mentioned above, `$x:saxon-config`. If your desired Saxon configuration is the same for the _entire_ test suite, either set the `SAXON_CUSTOM_OPTIONS` [environment variable](Environment-Variables) before invoking XSpec with `xspec.bat` or `xspec.sh`, or provide a value for the `saxon.custom.options` Ant property when invoking XSpec with [Ant](Running-with-Ant).
 
 ## Effect of Default XSLT Mode
 
