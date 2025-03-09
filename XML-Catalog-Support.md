@@ -60,7 +60,7 @@ bin\xspec.bat ^
     test\catalog\catalog-01_stylesheet.xspec
 ```
 
-Mac/Linux:
+macOS/Linux:
 
 ```shell
 bin/xspec.sh \
