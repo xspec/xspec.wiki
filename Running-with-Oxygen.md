@@ -26,7 +26,7 @@ To take this approach, you install an Oxygen add-on published from this reposito
 
 1. Oxygen menu - **Help** - **Install new add-ons**.
 
-1. Specify `https://github.com/xspec/xspec/raw/master/oxygen-addon.xml` in **Show add-ons from** box.
+1. Specify `https://xspec.io/editors/oxygen/oxygen-addon.xml` in **Show add-ons from** box.
 
 1. Check **XSpec** and click **Next**.
 
