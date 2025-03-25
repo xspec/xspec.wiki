@@ -76,7 +76,8 @@ If everything worked, there should be a new `xspec` subdirectory in `~/xspec/tut
 
 Open the HTML report at `tutorial/xspec/escape-for-regex-result.html` with your favorite web browser to see the test results. The HTML report should look like this:
 
-![XSpec HTML Report](images/xsltreport.png "XSpec HTML Report")
+![XSpec HTML Report](https://github.com/user-attachments/assets/404b0fd8-3683-4fa2-87b0-ec2f5cb1324f)
+
 
 As you can see, one of the tests has failed.
 
@@ -165,15 +166,16 @@ The third top-level scenario tests the templates in the transform. An `x:context
 
 Although it's not shown here, both `x:context` and `x:call` elements have optional `@href` and `@select` attributes, which can be a very powerful way to define tests. `@href` is used to point to an external document, and `@select` is used to select certain nodes to test against.
 
-One of the tests failed, so let's fix it. When a test fails in XSpec, the report shows both the actual result and the expected result side-by-side, with differences highlighted in pink. From this report, we can see that the failed scenario is labelled "When processing a list of phrases" and the specific expectation that failed is labelled "Strings should be escaped and status attributes should be added." The difference is that the `@status` attributes contain the wrong values. Change the `@status` attribute constructor to read:
+One of the tests failed, so let's fix it. When a test fails in XSpec, the report shows both the actual result and the expected result side-by-side, with differences highlighted. From this report, we can see that the failed scenario is labelled "When processing a list of phrases" and the specific expectation that failed is labelled "Strings should be escaped and status attributes should be added." The difference is that the `@status` attributes contain the wrong values. Change the `@status` attribute constructor to read:
 
 ```xml
 <xsl:attribute name="status" select="if (. = $escaped-text) then 'same' else 'changed'" />
 ```
 
-Save the XSLT stylesheet and re-run the XSpec test. All tests should be green:
+Save the XSLT stylesheet and re-run the XSpec test. All tests should pass:
 
-![XSpec HTML Report](images/xsltreport-pass.png "XSpec HTML Report")
+![XSpec HTML Report](https://github.com/user-attachments/assets/f9eb507f-a252-407a-a569-7312d1c5f6d0)
+
 
 ## Tips
 
