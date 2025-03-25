@@ -66,7 +66,7 @@ Done.
 
 Open the HTML report at `tutorial/schematron/xspec/demo-01-result.html` with your favourite web browser to see the test results. The HTML report should look like this:
 
-![XSpec HTML Report for Schematron](images/schematronreport.png "XSpec HTML Report for Schematron")
+![XSpec HTML Report for Schematron](https://github.com/user-attachments/assets/38e2dc65-94e1-4b8a-b889-1a7a8064b771)
 
 Note that you invoke the XSpec script against the _test_ (`*.xspec` file), not the Schematron rule (`*.sch` file). The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L2) on the `@schematron` attribute:
 
