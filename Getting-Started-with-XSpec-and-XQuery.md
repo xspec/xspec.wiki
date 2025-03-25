@@ -57,7 +57,8 @@ Done.
 
 Open the HTML report at `tutorial/xspec/xquery-tutorial-result.html` with your favorite web browser to see the test results. The HTML report should look like this:
 
-![XSpec HTML Report for XQuery](images/xqueryreport.png "XSpec HTML Report for XQuery")
+![XSpec HTML Report for XQuery](https://github.com/user-attachments/assets/182b17db-248f-4628-bae5-d606bff35097)
+
 
 ## Dive into the XSpec Test for XQuery
 
