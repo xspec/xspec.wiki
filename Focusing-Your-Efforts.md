@@ -25,7 +25,7 @@ When deciding how to organize your test scenarios among main and imported XSpec 
 
 ## Marking Scenario or Expectation as "pending"
 
-Second, you can mark any scenario or expectation as "pending" by wrapping them within a `x:pending` element or adding a `pending` attribute to the `x:scenario` element. When the tests are run, any pending scenarios or expectations aren't tested (though they still appear, greyed out, in the test report). **Exception:** The `focus` attribute, described in the next section, takes precedence over `x:pending` and `pending`.
+Second, you can mark any scenario or expectation as "pending" by wrapping them within a `x:pending` element or adding a `pending` attribute to the `x:scenario` element. When the tests are run, any pending scenarios or expectations aren't tested (though they still appear in the test report with a grey ellipsis icon). **Exception:** The `focus` attribute, described in the next section, takes precedence over `x:pending` and `pending`.
 
 The `x:pending` element can have a `label` attribute to describe why the particular description is pending; for example it might hold "TODO". If you use the `pending` attribute, its value should give the reason the tests are pending. For example:
 
