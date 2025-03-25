@@ -25,7 +25,8 @@ Done.
 
 This generates the following HTML report:
 
-![Code Coverage Report](https://github.com/user-attachments/assets/61fa53b2-0310-4168-9fbd-44958afb36a8)
+![Code Coverage Report](https://github.com/user-attachments/assets/35ffb2e4-b2ea-4ee8-b279-071f80d7d099)
+
 
 ## Formatting in Report
 
@@ -35,7 +36,7 @@ The coverage report formats the XML nodes of the XSLT stylesheet to indicate cov
 
 ![hit](https://placehold.jp/14/ffffff/000000/100x20.png?text=hit)
 
-![missed](https://placehold.jp/14/aa3333/ffffff/100x20.png?text=missed)
+![missed](https://placehold.jp/14/000000/ffffff/100x20.png?text=missed)
 
 ![unknown](https://placehold.jp/14/ffffff/999999/100x20.png?text=unknown&css=%7B%22font-weight%22%3A%22bold%22%2C%22font-style%22%3A%22%20italic%22%7D)
 
