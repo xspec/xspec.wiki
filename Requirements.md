@@ -26,7 +26,7 @@ Saxon 11 is being actively maintained, but the vendor recommends version 12 as "
 Testing XQuery requires an XQuery 3.1 processor. XSpec is tested with the following XQuery processors:
 
 - [Saxon](Getting-Started-with-XSpec-and-XQuery)
-- [BaseX 11](Running-with-BaseX)
+- [BaseX 12](Running-with-BaseX)
 
 ## Schematron implementation
 
