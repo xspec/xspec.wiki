@@ -4,7 +4,7 @@ Make sure [requirements](requirements) are complete.
 
 ## Installation
 
-For this installation the Saxon JAR (e.g. `saxon-he-10.9.jar`) is assumed to be in `~/saxon`.
+For this installation the Saxon JAR (e.g. `saxon-he-12.8.jar`) is assumed to be in `~/saxon`.
 
 1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone the `master` branch of XSpec from GitHub:
 
@@ -17,7 +17,7 @@ For this installation the Saxon JAR (e.g. `saxon-he-10.9.jar`) is assumed to be 
 2. Set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the Saxon jar file:
 
    ```bash
-   export SAXON_CP=~/saxon/saxon-he-10.9.jar
+   export SAXON_CP=~/saxon/saxon-he-12.8.jar
    ```
 
    or, alternatively, set `SAXON_HOME` to the location of the Saxon jar file:
