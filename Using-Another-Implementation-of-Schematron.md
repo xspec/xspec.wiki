@@ -30,7 +30,7 @@ C:\test>set "SCHEMATRON_XSLT_COMPILE=https://codeberg.org/SchXslt/schxslt/raw/ta
 
 If you are running XSpec via Ant:
 
-1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt) and extract it into an empty directory.
+1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt/releases) and extract it into an empty directory.
 
 2. In your `ant` command, specify the three Ant properties with `xspec.schematron.preprocessor.` in their names, as follows. The syntax assumes you downloaded version 1.9.5 to a directory named `C:\schxslt-1.9.5-xslt-only\`.
 
@@ -42,7 +42,7 @@ C:\test>ant -buildfile "...\build.xml" -lib "...\saxon-he-12.4.jar" -Dtest.type=
 
 If you are running XSpec using the **Run XSpec Test** transformation scenario:
 
-1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt) and extract it into an empty directory.
+1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt/releases) and extract it into an empty directory.
 
 2. Clone the Oxygen transformation scenario. On the **Options** tab, set the transformation scenario dialog's **Additional Ant arguments** field to a value like the following. The value below assumes you downloaded version 1.9.5 to a directory named `C:\schxslt-1.9.5-xslt-only\`.
 ```
