@@ -1,12 +1,162 @@
 ## Introduction
 
-[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html).
+[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation.
 
-## Run an XSpec test with XProc
+## Run an XSpec test with XProc version 3
 
-In order to run XSpec tests with XProc an XProc implementation needs to be installed. As an example, this description uses [XML Calabash](http://xmlcalabash.com/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for some other XQuery processors, including BaseX, are [available](https://github.com/xspec/xspec/tree/master/src/harnesses).
+XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/xquery-harness.xproc)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
-1. Download the zip file of [XML Calabash latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
+### Setup
+
+1. From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its `xmlcalabash-3.y.z.zip` file for that 3._y_._z_ release, and unzip it to a local path (e.g., `/tmp/xmlcalabash3` for Linux/macOS or `C:\xmlcalabash3` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 3.0.15 is used here.
+
+1. _(Optional)_ If you want to run an XSpec test for XQuery using BaseX as the XQuery processor, also download `basex-3.y.z.zip` and unzip it. From the `extra` directory of this archive, copy the individual `*.jar` files directly into the corresponding `extra` subdirectory of your installation from step 1.
+
+1. Make sure Java 11 or later is installed, e.g.:
+
+   ```
+   java -version
+   ```
+
+1. Make sure XSpec v3.3 or later is available in a local path (e.g., `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
+
+###  XSpec test for XSLT with XProc 3
+
+After completing the setup, do the following:
+
+1. Navigate to your XSpec directory (not essential but simplifies the relative paths in the sample command below).
+
+1. Run an XSpec test for XSLT as follows:
+
+   For Linux/macOS:
+
+   ```bash
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
+        --input:source=tutorial/escape-for-regex.xspec \
+        --output:result=tutorial/escape-for-regex-result.html \
+        src/xproc3/xslt-harness.xproc \
+        parameters::xspec-home=file:/tmp/xspec/
+   ```
+
+   For Windows:
+
+   ```winbatch
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
+        --input:source=tutorial/escape-for-regex.xspec ^
+        --output:result=tutorial/escape-for-regex-result.html ^
+        src/xproc3/xslt-harness.xproc ^
+        parameters::xspec-home=file:///C:/xspec/
+   ```
+
+   where:
+
+   - `-jar` is the XML Calabash jar file
+   - `--input:source` is the input port with the XSpec test to be executed
+   - `--output:result` is the output port where the HTML report will be stored
+   - `xslt-harness.xproc` is the XProc 3 harness for XSLT
+   - `parameters::xspec-home` is the absolute URI of the XSpec installation
+
+   Output:
+
+   ```console
+   XSpec v3.3.1
+   Checking for deprecated Saxon versions: Passed
+   Testing with SAXON HE 12.8
+   No escaping
+   Must not be escaped at all
+   Test simple patterns
+   ..When encountering parentheses
+   escape them.
+   ..When encountering a whitespace character class
+   escape the backslash
+   result should have one more character than source
+   When processing a list of phrases
+   All phrase elements should remain
+   Strings should be escaped and status attributes should be added
+         FAILED
+   passed: 5 / pending: 0 / failed: 1 / total: 6
+   ```
+
+   The HTML report file is created in the location specified by `--output:result`.
+
+### XSpec test for XQuery with XProc 3
+
+After completing the setup, do the following:
+
+1. Navigate to your XSpec directory (not essential but simplifies the relative paths in the sample command below).
+
+1. Run an XSpec test for XQuery as follows:
+
+   For Linux/macOS:
+
+   ```bash
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
+        --input:source=tutorial/xquery-tutorial.xspec \
+        --output:result=tutorial/xquery-tutorial-result.html \
+        src/xproc3/xquery-harness.xproc \
+        parameters::xspec-home=file:/tmp/xspec/
+   ```
+
+   For Windows:
+
+   ```winbatch
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
+        --input:source=tutorial/xquery-tutorial.xspec ^
+        --output:result=tutorial/xquery-tutorial-result.html ^
+        src/xproc3/xquery-harness.xproc ^
+        parameters::xspec-home=file:///C:/xspec/
+   ```
+
+   where:
+
+   - `-jar` is the XML Calabash jar file
+   - `--input:source` is the input port with the XSpec test to be executed
+   - `--output:result` is the output port where the HTML report will be stored
+   - `xquery-harness.xproc` is the XProc 3 harness for XQuery
+   - `parameters::xspec-home` is the absolute URI of the XSpec installation
+
+   Output:
+
+   ```console
+   XSpec v3.3.1
+   Checking for deprecated Saxon versions: Passed
+   passed: 1 / pending: 0 / failed: 0 / total: 1
+   ```
+
+   The HTML report file is created in the location specified by `--output:result`.
+
+### XSpec test for XQuery with XProc 3 and BaseX XQuery processor
+
+To run the same test with BaseX instead of Saxon as the XQuery processor, complete the setup with the optional `basex-3.y.z.zip` download. Then, follow the steps in [XSpec test for XQuery with XProc 3](#xspec-test-for-xquery-with-xproc-3) but use this command instead:
+
+For Linux/macOS:
+
+```bash
+java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar;/tmp/xmlcalabash3/extra/*" \
+     com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml \
+     --input:source=tutorial/xquery-tutorial.xspec \
+     --output:result=tutorial/xquery-tutorial-result.html \
+     src/xproc3/xquery-harness.xproc \
+     parameters::xspec-home=file:/tmp/xspec/
+```
+
+For Windows:
+
+```winbatch
+java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
+     com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml ^
+     --input:source=tutorial/xquery-tutorial.xspec ^
+     --output:result=tutorial/xquery-tutorial-result.html ^
+     src/xproc3/xquery-harness.xproc ^
+     parameters::xspec-home=file:///C:/xspec/
+```
+
+
+## Run an XSpec test with XProc version 1
+
+As an example, this description uses [XML Calabash 1](https://xmlcalabash.com/archive-1.x/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for BaseX are also [available](https://github.com/xspec/xspec/tree/master/src/harnesses).
+
+1. Download the zip file of [XML Calabash 1 latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
 
 1. Make sure Java is installed, e.g.:
 
@@ -14,7 +164,7 @@ In order to run XSpec tests with XProc an XProc implementation needs to be insta
    java -version
    ```
 
-1. Make sure XSpec is available in a local path (e.g. `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
+1. Make sure XSpec is available in a local path (e.g., `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
 
 1. Navigate to your XSpec directory.
 
