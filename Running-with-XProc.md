@@ -10,7 +10,7 @@
 
 ## Run an XSpec test with XProc version 3
 
-XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/xquery-harness.xproc)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
+XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/xslt-harness.xproc), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/xquery-harness.xproc), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/xqs-harness.xproc)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
 ### Setup
 
