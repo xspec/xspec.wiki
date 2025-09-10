@@ -6,7 +6,7 @@
 
 ## Introduction
 
-[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation.
+[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation. Choose between XProc 3.x (recommended) and XProc 1.
 
 ## Run an XSpec test with XProc version 3
 
