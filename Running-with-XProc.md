@@ -1,7 +1,7 @@
 ## Contents
 - [Introduction](#introduction)
-- [Run an XSpec test with XProc version 3](#run-and-xspec-test-with-xproc-version-3)
-- [Run an XSpec test with XProc version 1](#run-and-xspec-test-with-xproc-version-1)
+- [Run an XSpec test with XProc version 3](#run-an-xspec-test-with-xproc-version-3)
+- [Run an XSpec test with XProc version 1](#run-an-xspec-test-with-xproc-version-1)
 
 
 ## Introduction
@@ -168,7 +168,7 @@ java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
 
 ### XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron
 
-Not supported yet (#2160).
+Not supported yet ([#2160](https://github.com/xspec/xspec/issues/2160)).
 
 ### XSpec test for Schematron with XProc 3 and XQS implementation of Schematron
 
