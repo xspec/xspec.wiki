@@ -50,7 +50,7 @@ After completing the setup, do the following:
         --input:source=tutorial/escape-for-regex.xspec \
         --output:result=tutorial/escape-for-regex-result.html \
         src/xproc3/xslt-harness.xproc \
-        parameters::xspec-home=file:/tmp/xspec/
+        xspec-home=file:/tmp/xspec/
    ```
 
    For Windows:
@@ -60,7 +60,7 @@ After completing the setup, do the following:
         --input:source=tutorial/escape-for-regex.xspec ^
         --output:result=tutorial/escape-for-regex-result.html ^
         src/xproc3/xslt-harness.xproc ^
-        parameters::xspec-home=file:///C:/xspec/
+        xspec-home=file:///C:/xspec/
    ```
 
    where:
@@ -69,7 +69,7 @@ After completing the setup, do the following:
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
    - `xslt-harness.xproc` is the XProc 3 harness for XSLT
-   - `parameters::xspec-home` is the absolute URI of the XSpec installation
+   - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
 
@@ -109,7 +109,7 @@ After completing the setup, do the following:
         --input:source=tutorial/xquery-tutorial.xspec \
         --output:result=tutorial/xquery-tutorial-result.html \
         src/xproc3/xquery-harness.xproc \
-        parameters::xspec-home=file:/tmp/xspec/
+        xspec-home=file:/tmp/xspec/
    ```
 
    For Windows:
@@ -119,7 +119,7 @@ After completing the setup, do the following:
         --input:source=tutorial/xquery-tutorial.xspec ^
         --output:result=tutorial/xquery-tutorial-result.html ^
         src/xproc3/xquery-harness.xproc ^
-        parameters::xspec-home=file:///C:/xspec/
+        xspec-home=file:///C:/xspec/
    ```
 
    where:
@@ -128,7 +128,7 @@ After completing the setup, do the following:
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
    - `xquery-harness.xproc` is the XProc 3 harness for XQuery
-   - `parameters::xspec-home` is the absolute URI of the XSpec installation
+   - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
 
@@ -152,7 +152,7 @@ java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar;/tmp/xmlcalabash3/extra/*"
      --input:source=tutorial/xquery-tutorial.xspec \
      --output:result=tutorial/xquery-tutorial-result.html \
      src/xproc3/xquery-harness.xproc \
-     parameters::xspec-home=file:/tmp/xspec/
+     xspec-home=file:/tmp/xspec/
 ```
 
 For Windows:
@@ -163,7 +163,7 @@ java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
      --input:source=tutorial/xquery-tutorial.xspec ^
      --output:result=tutorial/xquery-tutorial-result.html ^
      src/xproc3/xquery-harness.xproc ^
-     parameters::xspec-home=file:///C:/xspec/
+     xspec-home=file:///C:/xspec/
 ```
 
 ### XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron
@@ -187,7 +187,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
         --input:source=test/xqs/schematron-for-xqs-expect.xspec \
         --output:result=test/xqs/schematron-for-xqs-expect-result.html \
         src/xproc3/schematron-xqs/xqs-harness.xproc \
-        parameters::xspec-home=file:/tmp/xspec/
+        xspec-home=file:/tmp/xspec/
    ```
 
    For Windows:
@@ -199,7 +199,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
         --input:source=test/xqs/schematron-for-xqs-expect.xspec ^
         --output:result=test/xqs/schematron-for-xqs-expect-result.html ^
         src/xproc3/schematron-xqs/xqs-harness.xproc ^
-        parameters::xspec-home=file:///C:/xspec/
+        xspec-home=file:///C:/xspec/
    ```
 
    where:
@@ -210,7 +210,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
    - `xqs-harness.xproc` is the XProc 3 harness for Schematron via XQS
-   - `parameters::xspec-home` is the absolute URI of the XSpec installation
+   - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
 
