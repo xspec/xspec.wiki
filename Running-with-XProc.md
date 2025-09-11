@@ -10,7 +10,7 @@
 
 ## Run an XSpec test with XProc version 3
 
-XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/xslt-harness.xproc), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/xquery-harness.xproc), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/xqs-harness.xproc)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
+XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
 ### Setup
 
@@ -49,7 +49,7 @@ After completing the setup, do the following:
    java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
         --input:source=tutorial/escape-for-regex.xspec \
         --output:result=tutorial/escape-for-regex-result.html \
-        src/xproc3/xslt-harness.xproc \
+        src/xproc3/run-xslt.xpl \
         xspec-home=file:/tmp/xspec/
    ```
 
@@ -59,7 +59,7 @@ After completing the setup, do the following:
    java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
         --input:source=tutorial/escape-for-regex.xspec ^
         --output:result=tutorial/escape-for-regex-result.html ^
-        src/xproc3/xslt-harness.xproc ^
+        src/xproc3/run-xslt.xpl ^
         xspec-home=file:///C:/xspec/
    ```
 
@@ -68,7 +68,7 @@ After completing the setup, do the following:
    - `-jar` is the XML Calabash jar file
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
-   - `xslt-harness.xproc` is the XProc 3 harness for XSLT
+   - `run-xslt.xpl` is the XProc 3 harness for XSLT
    - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
@@ -108,7 +108,7 @@ After completing the setup, do the following:
    java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
         --input:source=tutorial/xquery-tutorial.xspec \
         --output:result=tutorial/xquery-tutorial-result.html \
-        src/xproc3/xquery-harness.xproc \
+        src/xproc3/run-xquery.xpl \
         xspec-home=file:/tmp/xspec/
    ```
 
@@ -118,7 +118,7 @@ After completing the setup, do the following:
    java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
         --input:source=tutorial/xquery-tutorial.xspec ^
         --output:result=tutorial/xquery-tutorial-result.html ^
-        src/xproc3/xquery-harness.xproc ^
+        src/xproc3/run-xquery.xpl ^
         xspec-home=file:///C:/xspec/
    ```
 
@@ -127,7 +127,7 @@ After completing the setup, do the following:
    - `-jar` is the XML Calabash jar file
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
-   - `xquery-harness.xproc` is the XProc 3 harness for XQuery
+   - `run-xquery.xpl` is the XProc 3 harness for XQuery
    - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
@@ -151,7 +151,7 @@ java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar;/tmp/xmlcalabash3/extra/*"
      com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml \
      --input:source=tutorial/xquery-tutorial.xspec \
      --output:result=tutorial/xquery-tutorial-result.html \
-     src/xproc3/xquery-harness.xproc \
+     src/xproc3/run-xquery.xpl \
      xspec-home=file:/tmp/xspec/
 ```
 
@@ -162,7 +162,7 @@ java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
      com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml ^
      --input:source=tutorial/xquery-tutorial.xspec ^
      --output:result=tutorial/xquery-tutorial-result.html ^
-     src/xproc3/xquery-harness.xproc ^
+     src/xproc3/run-xquery.xpl ^
      xspec-home=file:///C:/xspec/
 ```
 
@@ -186,7 +186,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
         --config:src/xproc3/schematron-xqs/xmlcalabash3-config.xml \
         --input:source=test/xqs/schematron-for-xqs-expect.xspec \
         --output:result=test/xqs/schematron-for-xqs-expect-result.html \
-        src/xproc3/schematron-xqs/xqs-harness.xproc \
+        src/xproc3/schematron-xqs/run-schematron-xqs.xpl \
         xspec-home=file:/tmp/xspec/
    ```
 
@@ -198,7 +198,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
         --config:src/xproc3/schematron-xqs/xmlcalabash3-config.xml ^
         --input:source=test/xqs/schematron-for-xqs-expect.xspec ^
         --output:result=test/xqs/schematron-for-xqs-expect-result.html ^
-        src/xproc3/schematron-xqs/xqs-harness.xproc ^
+        src/xproc3/schematron-xqs/run-schematron-xqs.xpl ^
         xspec-home=file:///C:/xspec/
    ```
 
@@ -209,7 +209,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    - `--config` points to a configuration file that specifies BaseX as the XQuery processor
    - `--input:source` is the input port with the XSpec test to be executed
    - `--output:result` is the output port where the HTML report will be stored
-   - `xqs-harness.xproc` is the XProc 3 harness for Schematron via XQS
+   - `run-schematron-xqs.xpl` is the XProc 3 harness for Schematron via XQS
    - `xspec-home` is the absolute URI of the XSpec installation
 
    Output:
