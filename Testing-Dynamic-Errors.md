@@ -1,8 +1,8 @@
 With `<x:scenario catch="yes">`, its descendant-or-self scenarios will catch dynamic errors when invoking the tested module. The standard error variables including `$err:code` and `$err:description` are collected in `$x:result?err` as a map. For example, `$x:result?err?code` stores `$err:code`. If the tested module didn't throw an error, `$x:result` contains its return items intact as usual.
 
-For Schematron, `@catch` will work just like XSLT, although it won't make sense.
-
 `@catch` is a rather new feature and its details are subject to change. Any feedback is welcome.
+
+Starting in XSpec v3.3, consider adding an attribute like `result-type="map(*)"` to `x:expect` elements that access `$x:result?err`. If the expected error does not arise and the actual result in `$x:result` is not a map, then pre-checking the result type leads to an ordinary verification failure instead of an error from evaluating an expression like `$x:result?err?code`.
 
 ### Example
 
@@ -25,12 +25,15 @@ XSpec:
 <x:description ...>
   <x:scenario catch="yes" label="Testing an error">
     <x:call template="my-template-with-error" />
-    <x:expect label="err:code" test="$x:result?err?code"
+    <x:expect label="err:code" result-type="map(*)"
+      test="$x:result?err?code"
       select="xs:QName('error-code-of-my-template')" />
-    <x:expect label="err:description" test="$x:result?err?description"
+    <x:expect label="err:description" result-type="map(*)"
+      test="$x:result?err?description"
       select="'error description of my template'" />
-    <x:expect label="err:value" test="$x:result?err?value treat as xs:string+"
-       select="'error', 'object', 'of', 'my', 'template'" />
+    <x:expect label="err:value" result-type="map(*)"
+      test="$x:result?err?value treat as xs:string+"
+      select="'error', 'object', 'of', 'my', 'template'" />
   </x:scenario>
 </x:scenario>
 ```
@@ -52,9 +55,11 @@ XSpec:
 ```xml
 <x:scenario catch="yes" label="Testing a termination with a simple message">
   <x:call template="my-template-with-simple-termination" />
-  <x:expect label="err:code" select="QName('http://www.w3.org/2005/xqt-errors', 'XTMM9000')"
+  <x:expect label="err:code" result-type="map(*)"
+    select="QName('http://www.w3.org/2005/xqt-errors', 'XTMM9000')"
     test="$x:result?err?code" />
-  <x:expect label="err:value" test="$x:result?err?value/text()">my error message</x:expect>
+  <x:expect label="err:value" result-type="map(*)"
+    test="$x:result?err?value/text()">my error message</x:expect>
 </x:scenario>
 ```
 
@@ -77,7 +82,8 @@ XSpec:
 ```xml
 <x:scenario catch="yes" label="Testing a termination with a complex message">
   <x:call template="my-template-with-complex-termination" />
-  <x:expect label="err:value" select="/" test="$x:result?err?value treat as document-node()">
+  <x:expect label="err:value" select="/" result-type="map(*)"
+    test="$x:result?err?value treat as document-node()">
     <?error-code Q{http://www.w3.org/2005/xqt-errors}XTMM9000?>
     <my-error-element-1>foo</my-error-element-1>
     <!--my error comment-->
