@@ -382,6 +382,12 @@ then `<p x:attrs="...">A sample para</p>` matches. An alternative form `<p date=
 
 For more examples of the three dot feature, see the test [scenarios](https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/three-dots.xspec) and their [results](http://htmlpreview.github.io/?https://github.com/xspec/xspec/blob/master/test/end-to-end/cases/expected/stylesheet/three-dots-result.html).
 
+### Pre-checking the type of the actual result
+
+Starting in XSpec v3.3: The optional `result-type` attribute of the `x:expect` element holds a sequence type expression describing the type you expect the actual result to have. For instance, `result-type="element(p)"` or `result-type="xs:string+"` indicates that you expect the actual result to be one `p` element or a sequence of one or more strings, respectively. The processor uses an `instance of` expression to check whether the actual result has the expected type, _before_ evaluating the `test` attribute, if any, or evaluating the logic of the previously mentioned three ways of describing expectations. A type mismatch becomes an ordinary verification failure and does not halt test execution.
+
+Use of `result-type` complements and does not replace the three ways of describing expectations.  If you want to verify _only_ the type and not the value of the actual result, use something like `<x:expect test="$x:result instance of xs:string+" label="at least one string"/>`, not `<x:expect result-type="xs:string+" label="at least one string"/>`.
+
 ### Accessing the raw actual result (`$x:result`) in `@test`
 
 In `@test`, you can use the variable `$x:result` to access the actual result as is (i.e. the raw result of calling the function or the template, or of applying the template rule).
