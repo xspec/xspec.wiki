@@ -1,12 +1,18 @@
 ## Introduction
 
-[BaseX](https://basex.org/) is an open source XML database engine and XPath/XQuery 3.1 processor. BaseX can be run as [standalone](https://docs.basex.org/wiki/Standalone_Mode), [web application](https://docs.basex.org/wiki/Web_Application), [database server](https://docs.basex.org/wiki/Database_Server), [GUI application](https://docs.basex.org/wiki/Graphical_User_Interface), etc.
+[BaseX](https://basex.org/) is an open source XML database engine and XPath/XQuery 4.0 processor. BaseX can be run as [standalone](https://docs.basex.org/main/Command-Line_Interface), [web application](https://docs.basex.org/main/Web_Application), [database server](https://docs.basex.org/main/Database_Server), or [GUI application](https://docs.basex.org/main/Graphical_User_Interface). Running XSpec tests with BaseX requires an XProc implementation.
 
-## Dependencies
+## XProc 3
+The XSpec distribution has an XProc 3 harness for running tests for XQuery. Whether the XQuery code ultimately runs with BaseX or Saxon is a configuration choice in the underlying XProc 3 processor. For instructions that use XML Calabash 3, see [XSpec test for XQuery with XProc 3 and BaseX XQuery processor](https://github.com/xspec/xspec/wiki/Running-with-XProc#xspec-test-for-xquery-with-xproc-3-and-basex-xquery-processor).
 
-Running XSpec tests with BaseX requires an XProc implementation. [XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows).
+## XProc 1
+The XSpec distribution has dedicated XProc 1 harnesses for BaseX, described next.
 
-## Run an XSpec test for XQuery with BaseX standalone
+### Dependencies
+
+[XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows).
+
+### Run an XSpec test for XQuery with BaseX standalone
 
 1. Download the [ZIP package of BaseX](https://basex.org/download/) and extract it to a local directory (e.g. `~/xml/basex` for Linux/macOS or `C:\basex` for Windows).
 
@@ -59,7 +65,7 @@ INFO : src/harnesses/harness-lib.xpl:267:45:passed: 1 / pending: 0 / failed: 0 /
 
 And the HTML report file is created in the location specified by `-o result=`.
 
-## Run an XSpec test for XQuery with BaseX server
+### Run an XSpec test for XQuery with BaseX server
 
 To run XSpec with BaseX server using its RESTful API, run XProc just like [the steps with BaseX standalone](#run-an-xspec-test-for-xquery-with-basex-standalone) but with these differences:
 
