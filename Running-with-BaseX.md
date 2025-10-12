@@ -10,7 +10,7 @@ The XSpec distribution has dedicated XProc 1 harnesses for BaseX, described next
 
 ### Dependencies
 
-[XML Calabash](http://xmlcalabash.com/) is used here as an example; follow [these instructions](Running-with-XProc) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows).
+[XML Calabash 1](https://www.xmlcalabash.com/archive-1.x/) is used here as an example; follow [these instructions](https://github.com/xspec/xspec/wiki/Running-with-XProc#run-an-xspec-test-with-xproc-version-1) to set up XML Calabash and store the XML Calabash jar file in a local directory (e.g. `~/xml/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows).
 
 ### Run an XSpec test for XQuery with BaseX standalone
 
