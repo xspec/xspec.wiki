@@ -173,4 +173,4 @@ By default, Saxon-specific URI query parameters including `strip-space` are not 
   ant ... -Dsaxon.custom.options=--recognize-uri-query-parameters:true ...
   ```
 
-Unfortunately the `RECOGNIZE_URI_QUERY_PARAMETERS` option (`--recognize-uri-query-parameters` command line parameter) does not work side by side with [XML Catalog](XML-Catalog-Support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
+_Limitation in Saxon 10 and earlier:_ Unfortunately, the `RECOGNIZE_URI_QUERY_PARAMETERS` option (`--recognize-uri-query-parameters` command line parameter) does not work side by side with [XML Catalog](XML-Catalog-Support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
