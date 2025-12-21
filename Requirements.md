@@ -2,7 +2,7 @@
 
 XSpec requires a Java Runtime Environment.
 
-XSpec is tested on Java 8 and 17, where 17 is recommended. Testing in this repo uses the Eclipse Temurin distributions of OpenJDK, except that the latest macOS version with Java 8 uses the BellSoft Liberica distribution because Temurin is not available for that configuration.
+The latest XSpec code is tested on Java 17 and 21. Testing in this repo uses the Eclipse Temurin distributions of OpenJDK.
 
 ## Saxon
 
