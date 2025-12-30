@@ -26,6 +26,8 @@ XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. Th
 
 1. Make sure XSpec v3.3 or later is available in a local path (e.g., `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
 
+_Note about Saxon version:_ Saxon is one of the dependencies that XML Calabash 3 includes in its ZIP-file, and the procedures here use the bundled Saxon instead of one you might have installed separately on your system.
+
 Now, jump to one of these subsections, depending on the kind of test you want to run:
 
 - [XSpec test for XSLT with XProc 3](#xspec-test-for-xslt-with-xproc-3)
@@ -33,7 +35,6 @@ Now, jump to one of these subsections, depending on the kind of test you want to
 - [XSpec test for XQuery with XProc 3 and BaseX XQuery processor](#xspec-test-for-xquery-with-xproc-3-and-basex-xquery-processor)
 - [XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron](#xspec-test-for-schematron-with-xproc-3-and-xslt-based-implementation-of-schematron)
 - [XSpec test for Schematron with XProc 3 and XQS implementation of Schematron](#xspec-test-for-schematron-with-xproc-3-and-xqs-implementation-of-schematron)
-
 
 ###  XSpec test for XSLT with XProc 3
 
@@ -76,7 +77,7 @@ After completing the setup, do the following:
    ```console
    XSpec v3.3.1
    Checking for deprecated Saxon versions: Passed
-   Testing with SAXON HE 12.8
+   Testing with SAXON HE 12.9
    No escaping
    Must not be escaped at all
    Test simple patterns
