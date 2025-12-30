@@ -14,11 +14,11 @@ XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. Th
 
 ### Setup
 
-1. From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its `xmlcalabash-3.y.z.zip` file for that 3._y_._z_ release, and unzip it to a local path (e.g., `/tmp/xmlcalabash3` for Linux/macOS or `C:\xmlcalabash3` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 3.0.15 is used here.
+1. From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its `xmlcalabash-3.y.z.zip` file for that 3._y_._z_ release, and unzip it to a local path (e.g., `/tmp/xmlcalabash3` for Linux/macOS or `C:\xmlcalabash3` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 3.0.34 is used here.
 
 1. _(Optional)_ If you want to run an XSpec test for XQuery using BaseX as the XQuery processor, or if you want to run an XSpec test for Schematron with XQS as the Schematron implementation, then also download `basex-3.y.z.zip` and unzip it. From the `extra` directory of this archive, copy the individual `*.jar` files directly into the corresponding `extra` subdirectory of your installation from step 1.
 
-1. Make sure Java 11 or later is installed, e.g.:
+1. Make sure Java 17 or later is installed, e.g.:
 
    ```
    java -version
@@ -46,7 +46,7 @@ After completing the setup, do the following:
    For Linux/macOS:
 
    ```bash
-   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.34.jar \
         --input:source=tutorial/escape-for-regex.xspec \
         --output:result=tutorial/escape-for-regex-result.html \
         src/xproc3/run-xslt.xpl \
@@ -56,7 +56,7 @@ After completing the setup, do the following:
    For Windows:
 
    ```winbatch
-   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.34.jar ^
         --input:source=tutorial/escape-for-regex.xspec ^
         --output:result=tutorial/escape-for-regex-result.html ^
         src/xproc3/run-xslt.xpl ^
@@ -105,7 +105,7 @@ After completing the setup, do the following:
    For Linux/macOS:
 
    ```bash
-   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar \
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.34.jar \
         --input:source=tutorial/xquery-tutorial.xspec \
         --output:result=tutorial/xquery-tutorial-result.html \
         src/xproc3/run-xquery.xpl \
@@ -115,7 +115,7 @@ After completing the setup, do the following:
    For Windows:
 
    ```winbatch
-   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar ^
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.34.jar ^
         --input:source=tutorial/xquery-tutorial.xspec ^
         --output:result=tutorial/xquery-tutorial-result.html ^
         src/xproc3/run-xquery.xpl ^
@@ -147,7 +147,7 @@ To run the same test with BaseX instead of Saxon as the XQuery processor, first 
 For Linux/macOS:
 
 ```bash
-java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar;/tmp/xmlcalabash3/extra/*" \
+java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.34.jar;/tmp/xmlcalabash3/extra/*" \
      com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml \
      --input:source=tutorial/xquery-tutorial.xspec \
      --output:result=tutorial/xquery-tutorial-result.html \
@@ -158,7 +158,7 @@ java -cp /tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar;/tmp/xmlcalabash3/extra/*"
 For Windows:
 
 ```winbatch
-java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
+java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.34.jar;C:\xmlcalabash3\extra\*" ^
      com.xmlcalabash.app.Main --configuration:src/xproc3/schematron-xqs/xmlcalabash3-config.xml ^
      --input:source=tutorial/xquery-tutorial.xspec ^
      --output:result=tutorial/xquery-tutorial-result.html ^
@@ -181,7 +181,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    For Linux/macOS:
 
    ```bash
-   java -cp "/tmp/xmlcalabash3/xmlcalabash-app-3.0.15.jar:/tmp/xmlcalabash3/extra/*" \
+   java -cp "/tmp/xmlcalabash3/xmlcalabash-app-3.0.34.jar:/tmp/xmlcalabash3/extra/*" \
         com.xmlcalabash.app.Main \
         --config:src/xproc3/schematron-xqs/xmlcalabash3-config.xml \
         --input:source=test/xqs/schematron-for-xqs-expect.xspec \
@@ -193,7 +193,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    For Windows:
 
    ```winbatch
-   java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.15.jar;C:\xmlcalabash3\extra\*" ^
+   java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.34.jar;C:\xmlcalabash3\extra\*" ^
         com.xmlcalabash.app.Main ^
         --config:src/xproc3/schematron-xqs/xmlcalabash3-config.xml ^
         --input:source=test/xqs/schematron-for-xqs-expect.xspec ^
