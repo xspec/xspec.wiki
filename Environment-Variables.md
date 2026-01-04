@@ -10,6 +10,7 @@ The following environment variables can be used to configure `xspec.bat` and `xs
 | `SCHEMATRON_XSLT_INCLUDE` | Location of an XSLT stylesheet to use for the first step of compiling a Schematron schema. The default is the built-in `include.xsl`.                                                               |
 | `SCHEMATRON_XSLT_EXPAND`  | Location of an XSLT stylesheet to use for the second step of compiling a Schematron schema. The default is the built-in `expand.xsl`.                                                           |
 | `SCHEMATRON_XSLT_COMPILE` | Location of an XSLT stylesheet to use for the third step of compiling a Schematron schema. The default is the built-in `compile-for-svrl.xsl`.                                                             |
+| `XQS_HOME_URI`            | (**New in v3.4**) Absolute URI of XQS installation, ending with final slash. The default is the built-in `lib/xqs/`.                                                                                        |
 | `XML_CATALOG`             | Location of [XML Catalog](XML-Catalog-Support) files.                                                                                                                                                       |
 | `SAXON_CUSTOM_OPTIONS`    | Command-line arguments passed to Saxon. For example, `-expand:off -val:lax`. This variable takes effect only when running the test. It has no effect when compiling the test or formatting the test result. |
 
