@@ -18,7 +18,7 @@ XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. Th
 
 1. _(Optional)_ If you want to run an XSpec test for XQuery using BaseX as the XQuery processor, or if you want to run an XSpec test for Schematron with XQS as the Schematron implementation, then also download `basex-3.y.z.zip` and unzip it. From the `extra` directory of this archive, copy the individual `*.jar` files directly into the corresponding `extra` subdirectory of your installation from step 1.
 
-1. Make sure Java 17 or later is installed, e.g.:
+1. Make sure Java 11 or later is installed, e.g.:
 
    ```
    java -version
