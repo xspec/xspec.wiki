@@ -9,6 +9,8 @@ Make sure that XSpec is installed correctly by running the help message at the e
 - [Installation on Mac/Linux](Installation-on-Mac-and-Linux)
 - [Installation on Windows](Installation-on-Windows)
 
+If you plan to test a Schematron schema that has an XQuery-based `queryBinding`, note the additional dependency on BaseX, listed in [Requirements](Requirements#schematron-implementation).
+
 ## Your First Test Suite for Schematron
 
 The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron) contains these files:
