@@ -6,10 +6,10 @@ This page demonstrates how to get started with XSpec and Schematron. It runs thr
 
 Make sure that XSpec is installed correctly by running the help message at the end of the installation process:
 
-- [Installation on Mac/Linux](Installation-on-Mac-and-Linux)
+- [Installation on macOS/Linux](Installation-on-Mac-and-Linux)
 - [Installation on Windows](Installation-on-Windows)
 
-If you plan to test a Schematron schema that has an XQuery-based `queryBinding`, note the additional dependency on BaseX, listed in [Requirements](Requirements#schematron-implementation).
+If you plan to test a Schematron schema that has an XQuery-based `queryBinding`, note the additional dependency on BaseX, listed on the [Requirements](Requirements#schematron-implementation) page.
 
 ## Your First Test Suite for Schematron
 
@@ -24,9 +24,9 @@ The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/sch
 
 ## Running the Test Suite for Schematron
 
-Navigate to your XSpec directory (e.g. `~/xspec/`for Mac/Linux or `C:\xspec\` for Windows) and run the XSpec test suite with this command:
+Navigate to your XSpec directory (e.g. `~/xspec/`for macOS/Linux or `C:\xspec\` for Windows) and run the XSpec test suite with this command:
 
-For Mac/Linux:
+For macOS/Linux:
 
 ```bash
 bin/xspec.sh -s tutorial/schematron/demo-01.xspec
@@ -190,13 +190,13 @@ The `x:expect-assert` in this scenario works in the opposite way and makes sure 
 
 The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron) contains more examples. They can be run in the same way as `demo-01.xspec`.
 
-For Mac/Linux:
+For macOS/Linux:
 
 ```bash
-bin/xspec.bat -s tutorial/schematron/demo-02-PhaseA.xspec
-bin/xspec.bat -s tutorial/schematron/demo-02-PhaseB.xspec
-bin/xspec.bat -s tutorial/schematron/demo-03.xspec
-bin/xspec.bat -s tutorial/schematron/demo-04.xspec
+bin/xspec.sh -s tutorial/schematron/demo-02-PhaseA.xspec
+bin/xspec.sh -s tutorial/schematron/demo-02-PhaseB.xspec
+bin/xspec.sh -s tutorial/schematron/demo-03.xspec
+bin/xspec.sh -s tutorial/schematron/demo-04.xspec
 ```
 
 For Windows:
