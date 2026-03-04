@@ -62,14 +62,14 @@ For example, to run the XSpec test for the XSLT file available in the tutorial d
 **Linux/macOS**
 
 ```shell
-ant -lib /path/to/saxon.jar ^
+ant -lib /path/to/saxon.jar \
     -Dxspec.xml=tutorial/escape-for-regex.xspec
 ```
 
 **Windows**
 
 ```winbatch
-ant -lib C:\path\to\saxon.jar \
+ant -lib C:\path\to\saxon.jar ^
     -Dxspec.xml=tutorial\escape-for-regex.xspec
 ```
 
