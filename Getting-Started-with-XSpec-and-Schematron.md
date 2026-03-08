@@ -49,10 +49,11 @@ Converting Schematron into XSLT...
 Converting Schematron XSpec into XSLT XSpec...
 
 Creating Test Runner...
-
+XSpec v3.4.2
+Checking for deprecated Saxon versions: Passed
 
 Running Tests...
-Testing with SAXON HE 12.4
+Testing with SAXON HE 12.9
 demo-01
 ..article should have a title
 not assert a001
@@ -70,7 +71,7 @@ Open the HTML report at `tutorial/schematron/xspec/demo-01-result.html` with you
 
 ![XSpec HTML Report for Schematron](https://github.com/user-attachments/assets/38e2dc65-94e1-4b8a-b889-1a7a8064b771)
 
-Note that you invoke the XSpec script against the _test_ (`*.xspec` file), not the Schematron rule (`*.sch` file). The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L2) on the `@schematron` attribute:
+Note that you invoke the XSpec script against the _test_ (`*.xspec` file), not the Schematron schema (`*.sch` file). The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L2) on the `@schematron` attribute:
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="demo-01.sch">
@@ -118,12 +119,12 @@ This XML file contains the following:
 
 ### `demo-01.sch`
 
-This Schematron rule file checks two things:
+This Schematron schema file checks two things:
 
 - The `article` element has a nested `title` element.
 - The `section` element has a nested `title` element.
 
-Each rule is identified with an `@id` attribute.
+Each assertion is identified with an `@id` attribute.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
