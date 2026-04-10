@@ -363,7 +363,7 @@ Instead of running the script, you can run the test suite on oXygen.
 - Do not try to run all the test suite commands in parallel in multiple shell windows, as the commands can interfere with each other.
 - Do not press Ctrl+c before the tests finish running. That could cause intermediate files to remain in your workspace, which could cause your next test run to fail.
 - If you have in-progress test files with file names ending with `.xspec`, they might get run as part of the test suite. If you expect them to fail and don't want those failures to interfere with the test suite results, you can mark failing scenarios as pending or rename the files to avoid ending with `.xspec`.
-- If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` or `run-bats.cmd`:
+- If you want to run some of the Bats test cases and skip all the other cases, you can set `--filter` parameter of `run-bats.sh` or `run-bats.cmd`. The value is a pattern you want to match against the test cases' names (that is, `//case/@name` in `collection.xml`, or what follows `@test` in `xspec.bats`). Example:
 
   **Linux/macOS**
 
