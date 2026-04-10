@@ -267,7 +267,7 @@ EXIT_CODE=0
 
 ### XSpec tests
 
-This test suite ensures that `test/*.xspec` files produce no Failure result on Schematron/XQuery/XSLT, which ensures there is no regression in the core logic of XSpec (`src/compiler` in particular). See [README](https://github.com/xspec/xspec/tree/master/test/ant) for details.
+This test suite ensures that `test/*.xspec` files produce no Failure result on Schematron/XQuery/XSLT/XProc, which ensures there is no regression in the core logic of XSpec (`src/compiler` in particular). See [README](https://github.com/xspec/xspec/tree/master/test/ant) for details.
 
 It should end with `BUILD SUCCESSFUL`.
 
@@ -306,7 +306,7 @@ Instead of running the script, you can run the test suite on oXygen.
 
 ### End-to-end tests
 
-These test suites ensure that `test\end-to-end\cases\*.xspec` and `test\end-to-end\cases-coverage\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT. See [README](https://github.com/xspec/xspec/tree/master/test/end-to-end) for details.
+These test suites ensure that `test\end-to-end\cases\*.xspec` and `test\end-to-end\cases-coverage\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT/XProc. See [README](https://github.com/xspec/xspec/tree/master/test/end-to-end) for details.
 
 Each one should end with `BUILD SUCCESSFUL`.
 
