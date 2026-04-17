@@ -57,6 +57,10 @@
 - [[Testing Schematron with Attributes]]
 - [[Using Another Implementation of Schematron]]
 
+### XProc
+
+- [[Getting Started with XSpec for Testing XProc]]
+
 ### Editors Integration
 
 - [[Running with Oxygen]]
