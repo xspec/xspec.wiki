@@ -3,15 +3,16 @@ Schematron is a standard that has multiple implementations. XSpec includes a Sch
 - Through v2.3.2, XSpec includes the skeleton implementation.
 - Starting in v3.0.3, XSpec includes the [SchXslt](https://codeberg.org/SchXslt/schxslt) implementation instead of the skeleton implementation. Tests run with SchXslt when you launch XSpec using Ant or the shell/batch scripts.
 - Starting in v3.3.1, XSpec includes the [XQS](https://github.com/AndrewSales/XQS) implementation in addition to SchXslt. Tests run with XQS when you launch XSpec using the XProc 3 pipeline named `run-schematron-xqs.xpl`; see separate [instructions](https://github.com/xspec/xspec/wiki/Running-with-XProc#xspec-test-for-schematron-with-xproc-3-and-xqs-implementation-of-schematron).
+- Starting in v4.0 (upcoming), XSpec includes the [SchXslt2](https://codeberg.org/SchXslt/schxslt2/) implementation but not SchXslt.
 
 This page describes how you can make XSpec use certain implementations of Schematron other than the built-in one.
 
-* [Using SchXslt with XSpec v2.3.2 and earlier](#using-schxslt-with-xspec-v232-and-earlier)
+* [Using SchXslt with XSpec v2.3.2 and earlier](#using-schxslt-with-xspec-v232-and-earlier-or-v40-onward)
 * [Using a different SchXslt version with XSpec v3.0](#using-a-different-schxslt-version-with-xspec-v30)
 * [Using a different XQS version with XSpec v3.3](#using-a-different-xqs-version-with-xspec-v33)
 * [Using skeleton implementation with XSpec v3.0 (not supported)](#using-skeleton-implementation-with-xspec-v30-not-supported)
 
-## Using SchXslt with XSpec v2.3.2 and earlier
+## Using SchXslt with XSpec v2.3.2 and earlier, or v4.0 onward
 
 ### Command line
 
