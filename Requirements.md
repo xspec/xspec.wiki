@@ -28,7 +28,7 @@ Testing XQuery requires an XQuery 3.1 processor. XSpec is tested with the follow
 
 ## Schematron implementation
 
-Testing Schematron requires a Schematron implementation. XSpec already includes the SchXslt and XQS implementations of Schematron as part of the XSpec package.
+Testing Schematron requires a Schematron implementation. XSpec already includes the SchXslt (_Upcoming v4_: SchXslt2 instead of SchXslt) and XQS implementations of Schematron as part of the XSpec package.
 
 Testing Schematron via XQS requires the BaseX XQuery processor. The mechanism depends on how you launch XSpec:
 
@@ -36,5 +36,5 @@ Testing Schematron via XQS requires the BaseX XQuery processor. The mechanism de
 - (_XSpec v3.4 or later_) `xspec.bat` or `xspec.sh` script: Install [BaseX](https://basex.org/) locally. Set the `BASEX_JAR` environment variable to the path to your installed `BaseX.jar` file before you run the script.
 - (_XSpec v3.4 or later_) Ant or the **Run XSpec Test** Oxygen transformation scenario: Install [BaseX](https://basex.org/) locally. Set the `xspec.basex.classpath` Ant property to the path to your installed `BaseX.jar`.
 
-XSpec is tested with SchXslt 1.10.1 and XQS 1.1.5.
+XSpec is tested with SchXslt 1.10.1  (_Upcoming in XSpec v4_: SchXslt2 1.10.3) and XQS 1.1.5.
 
