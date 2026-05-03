@@ -19,7 +19,11 @@ To test a Schematron schema, the `x:description` element must have `@schematron`
 
 Parameters that are specified in the global `x:param` elements are passed into the Schematron compilation.
 
-If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding a `x:param` element with `@name="phase"` and provide the name of the phase. For example:
+Parameters in XQS are not in a namespace, whereas parameters in SchXslt2 are in the `http://dmaus.name/ns/2023/schxslt` namespace.
+
+If you are testing a Schematron that has multiple phases, you can specify a particular Schematron phase to be tested by adding an `x:param` element with a `@name` attribute of `phase` (plus namespace, in the case of SchXslt2). Provide the name of the phase as the parameter value. For example:
+
+**XQS**
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
@@ -27,7 +31,14 @@ If you are testing a Schematron that has multiple phases, you can specify a part
   <x:param name="phase">thephase</x:param>
 ```
 
-Likewise, you may want to add other global `x:param` elements such as `allow-foreign`, [`only-child-elements` and `visit-text`](Testing-Schematron-with-Text-Nodes#Setting-global-parameters-for-Schematron-to-visit-text-nodes).
+
+**SchXslt2**
+
+```xml
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               schematron="filename.sch">
+  <x:param name="Q{http://dmaus.name/ns/2023/schxslt}phase">thephase</x:param>
+```
 
 #### Scenario-level `x:param`
 
