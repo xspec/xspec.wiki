@@ -84,7 +84,9 @@ In your command, specify the `xqs-home` XProc option as a URI of your XQS instal
 
 ## Using SchXslt with XSpec v2.3.2 and earlier, or v4.0 onward
 
-These versions do not have SchXslt built in, so you need to install it yourself and point XSpec to files in your installation. Follow one of the procedures below, depending on how you are running XSpec.
+These versions do not have SchXslt built in, so you need to install it yourself and point XSpec to files in your installation.
+
+First, download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt/releases) and extract it into an empty directory. Then, follow one of the procedures below, depending on how you are running XSpec.
 
 ### Command line
 
@@ -101,9 +103,7 @@ C:\test>set "SCHEMATRON_XSLT_COMPILE=https://codeberg.org/SchXslt/schxslt/raw/ta
 
 ### Ant
 
-1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt/releases) and extract it into an empty directory.
-
-2. In your `ant` command, specify the three Ant properties with `xspec.schematron.preprocessor.` in their names, as follows. The syntax assumes you downloaded version 1.10.1 to a directory named `C:\schxslt-1.10.1-xslt-only\`.
+In your `ant` command, specify the three Ant properties with `xspec.schematron.preprocessor.` in their names, as follows. The syntax assumes you downloaded version 1.10.1 to a directory named `C:\schxslt-1.10.1-xslt-only\`.
 
 ```console
 C:\test>ant -buildfile "...\build.xml" -lib "...\saxon-he-12.9.jar" -Dtest.type=s -Dxspec.xml="...\my-test.xspec" -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\compile-for-svrl.xsl"
@@ -111,14 +111,12 @@ C:\test>ant -buildfile "...\build.xml" -lib "...\saxon-he-12.9.jar" -Dtest.type=
 
 ### "Run XSpec Test" transformation scenario in Oxygen
 
-1. Download a version-specific `schxslt-...-xslt-only.zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt/releases) and extract it into an empty directory.
-
-2. Clone the Oxygen transformation scenario. On the **Options** tab, set the transformation scenario dialog's **Additional Ant arguments** field to a value like the following. The value below assumes you downloaded version 1.10.1 to a directory named `C:\schxslt-1.10.1-xslt-only\`.
+1. Clone the Oxygen transformation scenario. On the **Options** tab, set the transformation scenario dialog's **Additional Ant arguments** field to a value like the following. The value below assumes you downloaded version 1.10.1 to a directory named `C:\schxslt-1.10.1-xslt-only\`.
 ```
 -Dxspec.schematron.preprocessor.step1="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\include.xsl" -Dxspec.schematron.preprocessor.step2="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\expand.xsl" -Dxspec.schematron.preprocessor.step3="C:\schxslt-1.10.1-xslt-only\schxslt-1.10.1\2.0\compile-for-svrl.xsl"
 ```
 
-3. Run your XSpec test with the cloned transformation scenario instead of the original one.
+2. Run your XSpec test with the cloned transformation scenario instead of the original one.
 
 ## Using a different SchXslt version with XSpec v3.x
 
