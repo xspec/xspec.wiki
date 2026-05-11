@@ -60,6 +60,8 @@
 ### XProc
 
 - [[Getting Started with XSpec for Testing XProc]]
+- [[Writing Scenarios for XProc]
+- [[Setting Configuration Options for Testing XProc]]
 
 ### Editors Integration
 
