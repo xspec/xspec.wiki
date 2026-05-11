@@ -4,9 +4,7 @@ Make sure [requirements](requirements) are complete.
 
 ## Installation
 
-For this installation the Saxon JAR (e.g. `saxon-he-12.8.jar`) is assumed to be in `~/saxon`.
-
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone the `master` branch of XSpec from GitHub:
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `main` branch, or alternatively clone the `main` branch of XSpec from GitHub:
 
    ```bash
    git clone https://github.com/xspec/xspec.git
@@ -14,13 +12,21 @@ For this installation the Saxon JAR (e.g. `saxon-he-12.8.jar`) is assumed to be 
 
    For this installation XSpec is assumed to be extracted or cloned to `~/xspec`.
 
-2. Set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the Saxon jar file:
+2. Set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the jar file.
+
+   If testing XSLT, XQuery or Schematron, use the Saxon jar file:
 
    ```bash
    export SAXON_CP=~/saxon/saxon-he-12.8.jar
    ```
 
-   or, alternatively, set `SAXON_HOME` to the location of the Saxon jar file:
+   If testing XProc use the XML Calabash 3 jar file:
+
+   ```bash
+   export SAXON_CP=~/xmlcalabash/xmlcalabash-app-3.0.45.jar
+   ```
+
+   Alternatively, if testing XSLT, XQuery or Schematron, set `SAXON_HOME` to the directory which contains the Saxon jar file:
 
    ```bash
    export SAXON_HOME=~/saxon
@@ -34,7 +40,7 @@ For this installation the Saxon JAR (e.g. `saxon-he-12.8.jar`) is assumed to be 
 
    `SAXON_CP` has precedence over `SAXON_HOME`.
 
-   If you want to make the change permanent, set the environment variable in your shell profile (e.g. `~/.bashrc` or `~/.bash_profile`).
+    If you want to make the change permanent, set the environment variable in your shell profile (e.g. `~/.bashrc` or `~/.bash_profile`).
 
 3. Open a terminal, navigate to `~/xspec`, make sure that the file `bin/xspec.sh` is executable, and test the shell script with this command:
 
