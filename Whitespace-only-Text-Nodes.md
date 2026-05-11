@@ -151,7 +151,7 @@ You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 <x:param href="space.xml?strip-space=yes" />
 ```
 
-By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, [`RECOGNIZE_URI_QUERY_PARAMETERS`](https://www.saxonica.com/documentation/index.html#!configuration/config-features). To configure Saxon-specific configuration options, you can use `SAXON_CUSTOM_OPTIONS` environment variable (for command line) or `saxon.custom.options` (for Ant). For example,
+By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, [`RECOGNIZE_URI_QUERY_PARAMETERS`](https://www.saxonica.com/documentation/index.html#!configuration/config-features). To configure Saxon-specific configuration options, you can use the `SAXON_CUSTOM_OPTIONS` environment variable (for command line), `saxon.custom.options` property (for Ant), or `cc:saxon-configuration-property` element (for XML Calabash 3). For example,
 
 - Command line
 
@@ -173,4 +173,15 @@ By default, Saxon-specific URI query parameters including `strip-space` are not 
   ant ... -Dsaxon.custom.options=--recognize-uri-query-parameters:true ...
   ```
 
+- XML Calabash 3
+
+  Add the Saxon option in the Configuration file.
+
+```xml
+  <cc:xml-calabash xmlns:cc="https://xmlcalabash.com/ns/configuration">
+     <cc:saxon-configuration-property
+         name="http://saxon.sf.net/feature/recognize-uri-query-parameters"
+         value="true" />
+  </cc:xml-calabash>
+```
 _Limitation in Saxon 10 and earlier:_ Unfortunately, the `RECOGNIZE_URI_QUERY_PARAMETERS` option (`--recognize-uri-query-parameters` command line parameter) does not work side by side with [XML Catalog](XML-Catalog-Support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.
