@@ -7,9 +7,11 @@ The following environment variables can be used to configure `xspec.bat` and `xs
 | `TEST_DIR`                | Location for XSpec to save reports and temporary files. Defaults to `xspec` folder relative to the XSpec test file.                                                                                         |
 | `XSPEC_HOME`              | Location of the XSpec installation. Defaults to the parent of the folder containing `xspec.bat` or `xspec.sh`. If you move `xspec.bat` or `xspec.sh` you may have to define this environment variable.                     |
 | `XSPEC_HTML_REPORT_THEME` | (**New in v3.2**) Color palette for HTML report, such as `blackwhite` (black on white), `whiteblack` (white on black), or `classic` (earlier green/pink design). Defaults to `blackwhite`.              |
-| `SCHEMATRON_XSLT_INCLUDE` | Location of an XSLT stylesheet to use for the first step of compiling a Schematron schema. The default is the built-in `include.xsl`.                                                               |
-| `SCHEMATRON_XSLT_EXPAND`  | Location of an XSLT stylesheet to use for the second step of compiling a Schematron schema. The default is the built-in `expand.xsl`.                                                           |
-| `SCHEMATRON_XSLT_COMPILE` | Location of an XSLT stylesheet to use for the third step of compiling a Schematron schema. The default is the built-in `compile-for-svrl.xsl`.                                                             |
+| `XMLCALABASH_CONFIG`      | (**New in v4.0**) XML Calabash 3 configuration file used when testing XProc. Note: The configuration file cannot contain any Saxon options - specify these using the `SAXON_CUSTOM_OPTIONS` environment variable. |
+| `SCHXSLT2_TRANSPILER`[²](#Footnotes) | (**New in v4.0**) Location of the SchXslt2 `transpile.xsl` stylesheet to use instead of the one packaged with XSpec. |
+| `SCHEMATRON_XSLT_INCLUDE`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 1st step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `SCHEMATRON_XSLT_EXPAND`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 2nd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
+| `SCHEMATRON_XSLT_COMPILE`[²](#Footnotes) | **(Deprecated as of v4.0)** File path of an XSLT for the 3rd step of compiling a Schematron schema with SchXslt. Use this property only if you want to use SchXslt instead of SchXslt2. |
 | `XQS_HOME_URI`            | (**New in v3.4**) Absolute URI of XQS installation, ending with final slash. The default is the built-in `lib/xqs/`.                                                                                        |
 | `BASEX_JAR`               | (**New in v3.4**) Location of BaseX installation's `BaseX.jar` file. Required when running a test for Schematron via XQS.                                                                                        |
 | `XML_CATALOG`             | Location of [XML Catalog](XML-Catalog-Support) files.                                                                                                                                                       |
@@ -18,3 +20,4 @@ The following environment variables can be used to configure `xspec.bat` and `xs
 ### Footnotes
 
 1. Either `SAXON_CP` or `SAXON_HOME` must be provided. `SAXON_CP` has precedence over `SAXON_HOME`.
+2. `SCHXSLT2_TRANSPILER` cannot be used when `SCHEMATRON_XSLT_*` are set, and vice versa.
