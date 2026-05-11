@@ -9,8 +9,14 @@
 [XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation. Choose between XProc 3.x (recommended) and XProc 1.
 
 ## Run an XSpec test with XProc version 3
+XSpec tests use the following XProc pipelines:
 
-XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
+- XSLT - `src/xproc3/run-xslt.xpl`    
+- XQuery - `src/xproc3/run-xquery.xpl`    
+- Schematron - `src/xproc3/schematron-xqs/run-schematron-xqs.xpl`    
+- XProc - `src/xproc3/xproc-testing/run-xproc.xpl`    
+
+These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
 ### Setup
 
@@ -28,7 +34,35 @@ XSpec v3.3 has pipelines for running tests with an XProc version 3 processor. Th
 
 _Note about Saxon version:_ Saxon is one of the dependencies that XML Calabash 3 includes in its ZIP-file, and the procedures here use the bundled Saxon instead of one you might have installed separately on your system.
 
-Now, jump to one of these subsections, depending on the kind of test you want to run:
+### XML Calabash 3 Options
+XML Calabash 3 run options can be used to specify configuration options that are used when running XSpec tests. The main ones of interest for XSpec users are:
+
+| Name | Description |
+| ---- | ----------- |
+| `--configuration` | Identifies a configuration file which can include Saxon settings. |
+| `--line-numbering` | Preserves line numbers in parsed documents, which may mean that line numbers appear in XSpec results. |
+| `--catalog`[¹](#Footnotes) | Identifies a single XML catalog file. The option can be specified multiple times if there are multiple XML catalog files. |
+
+### Ports and Options
+The XProc ports are listed below:
+| Name   | Type   | Description |
+| ----   | ----   | ----------- |
+| `source` | input  | Name of XSpec test file. **Required**. |
+| `result` | output | File path of the test result HTML. **Required**. |
+| `junit`  | output | File path of the test result JUnit XML. **Optional**. |
+ 
+
+The XProc options for XSpec are listed below.
+
+| Name | Description |
+| ---- | ----------- |
+| `xspec-home`[¹](#Footnotes) | Location of the XSpec installation. This must use forward slashes, even on Windows, and must end in a forward slash e.g., `c:/xspec/`. Either this, or a XML catalog, must be specified. |
+| `force-focus` | The value `#none` (case sensitive) removes focus from all the scenarios. Optional. |
+| `html-report-theme` | Color palette for HTML report, such as `blackwhite` (black on white), `whiteblack` (white on black), or classic (earlier green/pink design). Defaults to `blackwhite`. |
+| `inline-css` | If `'true'`, the HTML report embeds CSS. Use `'true'` when serializing to a file that you want to be self-contained. If `'false'`, the HTML report links to external CSS files. Use `'false'` when you are processing the unserialized document within XProc or want a smaller file. Defaults to `'true'`. |
+| `junit-enabled` | Whether to output a JUnit report. Values are `'true'` and `'false'`. Defaults to `'false'`. The report is output on the `junit` port. |
+
+### Running a Pipeline from the Command Line
 
 - [XSpec test for XSLT with XProc 3](#xspec-test-for-xslt-with-xproc-3)
 - [XSpec test for XQuery with XProc 3](#xspec-test-for-xquery-with-xproc-3)
@@ -319,3 +353,6 @@ As an example, this description uses [XML Calabash 1](https://xmlcalabash.com/ar
    ```console
    INFO : src/harnesses/harness-lib.xpl:267:45:passed: 1 / pending: 0 / failed: 0 / total: 1
    ```
+
+## Footnotes
+1. Either the XSpec option `xspec-home` or the XML Calabash `catalog` option must be provided. `xspec-home` has precedence over `--catalog`.
