@@ -1,4 +1,4 @@
-You can use `@select` on `x:context`, `x:expect`, `x:param` and `x:variable` elements to select specific nodes in embedded XML or external XML.
+You can use `@select` on `x:context`, `x:input`, `x:option`, `x:expect`, `x:param` and `x:variable` elements to select specific nodes in embedded XML or external XML.
 
 ### Selecting nodes in embedded XML
 
