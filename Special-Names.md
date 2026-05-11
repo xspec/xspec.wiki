@@ -30,6 +30,26 @@ Raw result of running the test target. This predefined variable is available wit
 
 For more information and contrast with the context item (`.`), see [Accessing the raw actual result (`$x:result`) in `@test`](Writing-Scenarios#accessing-the-raw-actual-result-xresult-in-test).
 
+For more information about the content when testing XProc see [Writing Scenarios for XProc](Writing-Scenarios-for-XProc#xexpect).
+
+## $x:document-properties
+Starting in XSpec v4.0, when testing XProc, this predefined variable is available within the `@test` attribute of `x:expect` when a `@port` attribute is defined.
+It contains the document properties for the specified output port (see the [XProc 3.1: An XML Pipeline Language specification](https://spec.xproc.org/3.1/xproc/#document-properties) for details).
+
+It is a `map(*)` of the properties, with each key being a `QName`.
+
+For example, the `content-type` property can be accessed like this:
+
+```xml
+<x:expect test="map:get($x:document-properties, xs:QName('content-type'))" ...
+```
+
+or
+
+```xml
+<x:expect test="$x:document-properties?(QName('','content-type'))" ...
+```
+
 ## `$x:saxon-config`
 
 Name of an XSpec variable that you create using `x:variable` (i.e., not a predefined variable that XSpec creates) if you want to configure Saxon options for a test that uses `@run-as="external"`.
