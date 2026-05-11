@@ -7,7 +7,7 @@ XSpec v2.0 introduced a new, **experimental** feature that invokes the tested te
 
 `@run-as="external"` is currently an experimental feature and subject to change. Any feedback is welcome.
 
-`@run-as="external"` is only for XSLT and Schematron. The `@run-as` attribute is ignored in tests for XQuery.
+`@run-as="external"` is only for XSLT and Schematron with an XSLT-based queryBinding. The `@run-as` attribute is ignored in tests for XQuery, Schematron with an XQuery-based queryBinding, and XProc.
 
 ## Use Cases
 
