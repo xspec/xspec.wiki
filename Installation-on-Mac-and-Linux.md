@@ -4,7 +4,7 @@ Make sure [requirements](requirements) are complete.
 
 ## Installation
 
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `main` branch, or alternatively clone the `main` branch of XSpec from GitHub:
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/main.zip) of the latest `main` branch, or alternatively clone the `main` branch of XSpec from GitHub:
 
    ```bash
    git clone https://github.com/xspec/xspec.git

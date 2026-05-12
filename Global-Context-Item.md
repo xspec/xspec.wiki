@@ -25,7 +25,7 @@ One solution is to override `$p` and `$v` with global `x:param`:
    <x:scenario ...>
 ```
 
-Alternatively, you may want to refactor your stylesheet so that the global context item is always accessed indirectly as a single global parameter and then your XSpec can override it with a global `x:param`. See [`tutorial/global-context-item/`](https://github.com/xspec/xspec/tree/master/tutorial/global-context-item).
+Alternatively, you may want to refactor your stylesheet so that the global context item is always accessed indirectly as a single global parameter and then your XSpec can override it with a global `x:param`. See [`tutorial/global-context-item/`](https://github.com/xspec/xspec/tree/main/tutorial/global-context-item).
 
 ## Different global context item in each scenario
 

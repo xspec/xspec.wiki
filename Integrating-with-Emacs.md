@@ -16,7 +16,7 @@ To add support for XSpec in nXML mode such that nXML mode will use the XSpec sch
 
 1. Select the one of the **INS** buttons to insert a new **File:** text box.
 
-1. Enter the location of [`editors/emacs/schemas.xml`](https://github.com/xspec/xspec/blob/master/editors/emacs/schemas.xml) as the value for the new **File:** text box.
+1. Enter the location of [`editors/emacs/schemas.xml`](https://github.com/xspec/xspec/blob/main/editors/emacs/schemas.xml) as the value for the new **File:** text box.
 
 1. Select the **State** button and select the **Save for Future Sessions** option.
 

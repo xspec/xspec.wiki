@@ -43,7 +43,7 @@ To find out which versions of third-party components Oxygen uses:
 
 ### XSpec transformation scenarios in Oxygen
 
-Check https://github.com/xspec/oXygen-XML-editor-xspec-support (or https://github.com/xspec/oXygen-XML-editor-xspec-support/commits/master/frameworks/xspec/xspec.framework) for changes in the libraries Oxygen uses when running XSpec transformation scenarios. The XSpec repo's Oxygen project file might need the same changes, for XSpec repo maintainers who want to run tests in Oxygen.
+Check https://github.com/xspec/oXygen-XML-editor-xspec-support (or https://github.com/xspec/oXygen-XML-editor-xspec-support/commits/main/frameworks/xspec/xspec.framework) for changes in the libraries Oxygen uses when running XSpec transformation scenarios. The XSpec repo's Oxygen project file might need the same changes, for XSpec repo maintainers who want to run tests in Oxygen.
 
 ### Related issues and pull requests
 
@@ -104,4 +104,4 @@ The [GitHub "Dependabot" feature](https://docs.github.com/en/code-security/depen
 
 ### Configuration
 
-- https://github.com/xspec/xspec/blob/master/.github/dependabot.yml
+- https://github.com/xspec/xspec/blob/main/.github/dependabot.yml

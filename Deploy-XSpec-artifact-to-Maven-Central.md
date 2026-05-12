@@ -13,7 +13,7 @@ After the successful completion of the command, the new artifact should appear w
 
 [@cirulls](https://github.com/cirulls/) can help other contributors to do this setup for future releases (as the setup contains secrets it cannot be shared on GitHub).
 
-The POM file to deploy the XSpec artifact to Maven Central is located [here](https://github.com/xspec/xspec/blob/master/pom.xml).
+The POM file to deploy the XSpec artifact to Maven Central is located [here](https://github.com/xspec/xspec/blob/main/pom.xml).
 
 Note that you cannot deploy directly to Maven Central and you have to deploy first to another repository which will be automatically synchronized with Maven Central. For example, use [https://oss.sonatype.org](https://oss.sonatype.org), create an account there to get a login and password.
 

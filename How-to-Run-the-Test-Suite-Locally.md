@@ -1,4 +1,4 @@
-XSpec is automatically tested via GitHub Actions, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the master branch. Contributors can also run the test suite locally before submitting a pull request; doing so usually avoids breaking tests and speeds up the review process.
+XSpec is automatically tested via GitHub Actions, Azure Pipelines and AppVeyor every time a pull request is submitted or merged into the main branch. Contributors can also run the test suite locally before submitting a pull request; doing so usually avoids breaking tests and speeds up the review process.
 
 ## Contents
 
@@ -267,7 +267,7 @@ EXIT_CODE=0
 
 ### XSpec tests
 
-This test suite ensures that `test/*.xspec` files produce no Failure result on Schematron/XQuery/XSLT/XProc, which ensures there is no regression in the core logic of XSpec (`src/compiler` in particular). See [README](https://github.com/xspec/xspec/tree/master/test/ant) for details.
+This test suite ensures that `test/*.xspec` files produce no Failure result on Schematron/XQuery/XSLT/XProc, which ensures there is no regression in the core logic of XSpec (`src/compiler` in particular). See [README](https://github.com/xspec/xspec/tree/main/test/ant) for details.
 
 It should end with `BUILD SUCCESSFUL`.
 
@@ -306,7 +306,7 @@ Instead of running the script, you can run the test suite on oXygen.
 
 ### End-to-end tests
 
-These test suites ensure that `test\end-to-end\cases\*.xspec` and `test\end-to-end\cases-coverage\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT/XProc. See [README](https://github.com/xspec/xspec/tree/master/test/end-to-end) for details.
+These test suites ensure that `test\end-to-end\cases\*.xspec` and `test\end-to-end\cases-coverage\*.xspec` files produce the report files as expected on Schematron/XQuery/XSLT/XProc. See [README](https://github.com/xspec/xspec/tree/main/test/end-to-end) for details.
 
 Each one should end with `BUILD SUCCESSFUL`.
 

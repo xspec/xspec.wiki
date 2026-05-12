@@ -20,7 +20,7 @@ Note that if you're using [**XSpec Helper view** add-on](https://github.com/xspe
 
 ### Loading XSpec via Oxygen Add-on
 
-This approach lets you automatically stay up-to-date with a recent snapshot of the `master` branch of this repository.
+This approach lets you automatically stay up-to-date with a recent snapshot of the `main` branch of this repository.
 
 To take this approach, you install an Oxygen add-on published from this repository.
 
@@ -38,7 +38,7 @@ To take this approach, you install an Oxygen add-on published from this reposito
 
 1. Restart Oxygen. It may take some time.
 
-That's it. From now on, XSpec installed by the add-on always takes effect. The add-on will automatically notify you whenever a notable change is made to the `master` branch and let you update the add-on.
+That's it. From now on, XSpec installed by the add-on always takes effect. The add-on will automatically notify you whenever a notable change is made to the `main` branch and let you update the add-on.
 
 ### Loading XSpec via Oxygen Project
 
@@ -46,7 +46,7 @@ This approach has a limited impact on your Oxygen environment. In this approach,
 
 To take this approach, you clone this repository and configure Oxygen [project level options](https://www.oxygenxml.com/doc/ug-editor/topics/preferences-storing.html) to load the cloned XSpec.
 
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/main.zip) of the latest `main` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 
@@ -80,7 +80,7 @@ This approach has a global impact on your Oxygen environment, and the latest ver
 
 To take this approach, you clone this repository and configure Oxygen [global options](https://www.oxygenxml.com/doc/ug-editor/topics/preferences-storing.html) to load the cloned XSpec.
 
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/main.zip) of the latest `main` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 
@@ -112,7 +112,7 @@ This approach has the least impact on your Oxygen environment. In this approach,
 
 To take this approach, you duplicate the built-in transformation scenario and specify an external XSpec to use with your copy of the transformation scenario.
 
-1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/master.zip) of the latest `master` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
+1. Extract [the source code archive file](https://github.com/xspec/xspec/archive/main.zip) of the latest `main` branch, or alternatively clone this repository. For example, clone it into `/test/xspec/` (Linux/macOS) or `C:\test\xspec\` (Windows).
 
    Linux/macOS:
 

@@ -16,7 +16,7 @@ XSpec tests use the following XProc pipelines:
 - Schematron - `src/xproc3/schematron-xqs/run-schematron-xqs.xpl`    
 - XProc - `src/xproc3/xproc-testing/run-xproc.xpl`    
 
-These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/master/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/master/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
+These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/main/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
 ### Setup
 
@@ -259,7 +259,7 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
 
 ## Run an XSpec test with XProc version 1
 
-As an example, this description uses [XML Calabash 1](https://xmlcalabash.com/archive-1.x/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/master/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for BaseX are also [available](https://github.com/xspec/xspec/tree/master/src/harnesses).
+As an example, this description uses [XML Calabash 1](https://xmlcalabash.com/archive-1.x/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/main/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/main/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for BaseX are also [available](https://github.com/xspec/xspec/tree/main/src/harnesses).
 
 1. Download the zip file of [XML Calabash 1 latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
 

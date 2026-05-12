@@ -1,6 +1,6 @@
 ## Introduction
 
-This page demonstrates how to get started with XSpec. It runs through a tutorial that tests an XSLT stylesheet with XSpec. The examples are in the [`tutorial` directory](https://github.com/xspec/xspec/tree/master/tutorial).
+This page demonstrates how to get started with XSpec. It runs through a tutorial that tests an XSLT stylesheet with XSpec. The examples are in the [`tutorial` directory](https://github.com/xspec/xspec/tree/main/tutorial).
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Make sure that XSpec is installed correctly by running the help message at the e
 
 ## Your First Test Suite
 
-The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial) contains an sample of XSLT stylesheet [`escape-for-regex.xsl`](https://github.com/xspec/xspec/blob/master/tutorial/escape-for-regex.xsl) to test and its sample XSpec test suite [`escape-for-regex.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/escape-for-regex.xspec).
+The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial) contains an sample of XSLT stylesheet [`escape-for-regex.xsl`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xsl) to test and its sample XSpec test suite [`escape-for-regex.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xspec).
 
 The stylesheet file to test is specified in the `@stylesheet` attribute at the beginning of the XSpec file:
 
@@ -84,7 +84,7 @@ As you can see, one of the tests has failed.
 
 ## Dive into the XSpec tests
 
-Open the fully commented [`escape-for-regex.xsl`](https://github.com/xspec/xspec/blob/master/tutorial/escape-for-regex.xsl) and [`escape-for-regex.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/escape-for-regex.xspec) in your favorite XML editor to follow the rest of the tutorial.
+Open the fully commented [`escape-for-regex.xsl`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xsl) and [`escape-for-regex.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xspec) in your favorite XML editor to follow the rest of the tutorial.
 
 The XSLT stylesheet contains a function `functx:escape-for-regex` and a matching template `match="phrase"`.
 

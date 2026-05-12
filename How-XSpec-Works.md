@@ -12,4 +12,4 @@ Jeni Tennison presented [XSpec at XML Prague 2009](https://archive.xmlprague.cz/
 
 ## Compilation
 
-How XSpec test suites are compiled into XSLT and XQuery is discussed in [tutorial/under-the-hood/](https://github.com/xspec/xspec/tree/master/tutorial/under-the-hood/).
+How XSpec test suites are compiled into XSLT and XQuery is discussed in [tutorial/under-the-hood/](https://github.com/xspec/xspec/tree/main/tutorial/under-the-hood/).

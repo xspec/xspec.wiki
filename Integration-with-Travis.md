@@ -7,7 +7,7 @@ The following example illustrates how to run XSpec tests in a Travis build for a
    ```yml
    before_script:
      # install XSpec
-     - git clone -b master https://github.com/xspec/xspec.git /tmp/xspec
+     - git clone -b main https://github.com/xspec/xspec.git /tmp/xspec
      # install Saxon
      - mkdir -p /tmp/saxon
      - export SAXON_CP=/tmp/saxon/saxon9he.jar

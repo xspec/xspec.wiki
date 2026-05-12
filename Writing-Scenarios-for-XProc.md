@@ -1,5 +1,5 @@
 ## Writing Tests for XProc
-XSpec tests for XProc are written in an XML document that adheres to the RelaxNG schema [xspec.rnc](https://github.com/xspec/xspec/blob/master/src/schemas/xspec.rnc).
+XSpec tests for XProc are written in an XML document that adheres to the RelaxNG schema [xspec.rnc](https://github.com/xspec/xspec/blob/main/src/schemas/xspec.rnc).
 
 ## x:description
 The root element of a test file is `x:description`.

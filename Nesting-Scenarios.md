@@ -47,4 +47,4 @@ When you create scenarios like this, the labels of the nested scenarios are conc
 
 ## Nesting Context
 
-See [`test/nested-context.xspec`](https://github.com/xspec/xspec/blob/master/test/nested-context.xspec) for an example of nesting the context.
+See [`test/nested-context.xspec`](https://github.com/xspec/xspec/blob/main/test/nested-context.xspec) for an example of nesting the context.

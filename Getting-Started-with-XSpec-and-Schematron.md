@@ -1,6 +1,6 @@
 ## Introduction
 
-This page demonstrates how to get started with XSpec and Schematron. It runs through a tutorial that tests Schematron rules with XSpec. The examples are in the [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron).
+This page demonstrates how to get started with XSpec and Schematron. It runs through a tutorial that tests Schematron rules with XSpec. The examples are in the [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/schematron).
 
 ## Requirements
 
@@ -13,13 +13,13 @@ If you plan to test a Schematron schema that has an XQuery-based `queryBinding`,
 
 ## Your First Test Suite for Schematron
 
-The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron) contains these files:
+The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/schematron) contains these files:
 
-- [`demo-01.sch`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)<br/>
+- [`demo-01.sch`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.sch)<br/>
   A sample Schematron schema.
-- [`demo-01.xml`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)<br/>
+- [`demo-01.xml`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.xml)<br/>
   An XML file to apply the Schematron to.
-- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)<br/>
+- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.xspec)<br/>
   An XSpec test to test the Schematron.
 
 **XQuery/XQS users**: Each example in this tutorial has an analogous one with `queryBinding="xquery31"` and other minor modifications to work with XQS. Make sure `BASEX_JAR` is set, and then substitute `schematron-xqs` for `schematron` in all the file paths on this page.
@@ -73,7 +73,7 @@ Open the HTML report at `tutorial/schematron/xspec/demo-01-result.html` with you
 
 ![XSpec HTML Report for Schematron](https://github.com/user-attachments/assets/38e2dc65-94e1-4b8a-b889-1a7a8064b771)
 
-Note that you invoke the XSpec script against the _test_ (`*.xspec` file), not the Schematron schema (`*.sch` file). The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec#L2) on the `@schematron` attribute:
+Note that you invoke the XSpec script against the _test_ (`*.xspec` file), not the Schematron schema (`*.sch` file). The Schematron filename to test is specified at the beginning of the [XSpec test](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.xspec#L2) on the `@schematron` attribute:
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="demo-01.sch">
@@ -97,9 +97,9 @@ If everything worked, there should be a new `xspec` subdirectory in `~/xspec/tut
 
 Open the source files in your favourite XML editor to understand how to write an XSpec test for Schematron rules.
 
-- [`demo-01.xml`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xml)
-- [`demo-01.sch`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.sch)
-- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/schematron/demo-01.xspec)
+- [`demo-01.xml`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.xml)
+- [`demo-01.sch`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.sch)
+- [`demo-01.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/schematron/demo-01.xspec)
 
 ### `demo-01.xml`
 
@@ -191,7 +191,7 @@ The `x:expect-assert` in this scenario works in the opposite way and makes sure 
 
 ## Running the Other Tutorial Examples
 
-The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial/schematron) contains more examples. They can be run in the same way as `demo-01.xspec`.
+The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/schematron) contains more examples. They can be run in the same way as `demo-01.xspec`.
 
 For macOS/Linux:
 

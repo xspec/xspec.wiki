@@ -142,4 +142,4 @@ or, equivalently,
 
 XSpec does not have a feature analogous to `xpath-default-namespace` in XSLT, so XPath expressions in XSpec `@select` or `@test` attributes must specify the namespace unless they mean the null namespace.
 
-For a set of concrete files that illustrate namespace usage in XSpec, see [namespace-demo_query.xspec](https://github.com/xspec/xspec/blob/master/tutorial/namespaces/namespace-demo_query.xspec) and [namespace-demo_stylesheet.xspec](https://github.com/xspec/xspec/blob/master/tutorial/namespaces/namespace-demo_stylesheet.xspec).
+For a set of concrete files that illustrate namespace usage in XSpec, see [namespace-demo_query.xspec](https://github.com/xspec/xspec/blob/main/tutorial/namespaces/namespace-demo_query.xspec) and [namespace-demo_stylesheet.xspec](https://github.com/xspec/xspec/blob/main/tutorial/namespaces/namespace-demo_stylesheet.xspec).

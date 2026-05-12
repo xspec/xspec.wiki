@@ -4,11 +4,11 @@ Several facilities are provided for you to perform this pipeline:
 
 ## Shell/Batch Scripts
 
-- [xspec.sh](https://github.com/xspec/xspec/blob/master/bin/xspec.sh)
+- [xspec.sh](https://github.com/xspec/xspec/blob/main/bin/xspec.sh)
 
   a bash script for Mac and Linux
 
-- [xspec.bat](https://github.com/xspec/xspec/blob/master/bin/xspec.bat)
+- [xspec.bat](https://github.com/xspec/xspec/blob/main/bin/xspec.bat)
 
   a Windows batch script
 

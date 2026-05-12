@@ -141,7 +141,7 @@ You may want to remove some or all of whitespace-only text nodes when they are i
 
 ### Remove whitespace-only text nodes after loading external XML
 
-You can write a [test helper](Integrating-Your-Own-Test-Helpers) function and use it in `@select`. For example, see [`tutorial/helper/ws-only-text/`](https://github.com/xspec/xspec/tree/master/tutorial/helper/ws-only-text).
+You can write a [test helper](Integrating-Your-Own-Test-Helpers) function and use it in `@select`. For example, see [`tutorial/helper/ws-only-text/`](https://github.com/xspec/xspec/tree/main/tutorial/helper/ws-only-text).
 
 ### Remove whitespace-only text nodes transparently at a lower level
 

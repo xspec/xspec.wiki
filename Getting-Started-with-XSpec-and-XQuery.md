@@ -1,6 +1,6 @@
 ## Introduction
 
-This page demonstrates how to get started with XSpec and XQuery. It runs through a tutorial that executes an XSpec test for XQuery. The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xqm](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xqm).
+This page demonstrates how to get started with XSpec and XQuery. It runs through a tutorial that executes an XSpec test for XQuery. The examples are in [xquery-tutorial.xspec](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xspec) and in [xquery-tutorial.xqm](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xqm).
 
 ## Requirements
 
@@ -11,7 +11,7 @@ Make sure that XSpec is installed correctly by running the help message at the e
 
 # Your First Test Suite for XQuery
 
-The [tutorial directory](https://github.com/xspec/xspec/tree/master/tutorial) contains an sample of XQuery module [`xquery-tutorial.xqm`](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xqm) to test and its sample XSpec test suite [`xquery-tutorial.xspec`](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xspec).
+The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial) contains an sample of XQuery module [`xquery-tutorial.xqm`](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xqm) to test and its sample XSpec test suite [`xquery-tutorial.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xspec).
 
 The XQuery module to test is specified in the `@query-at` attribute at the beginning of the XSpec file.:
 
@@ -64,9 +64,9 @@ Open the HTML report at `tutorial/xspec/xquery-tutorial-result.html` with your f
 
 Now that you have successfully executed your first XSpec test for XQuery, let's analyze the XQuery and the XSpec test so that you can learn how to write your own tests.
 
-[xquery-tutorial.xqm](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xqm) contains an XQuery function which takes a string as its argument. The first character of the string passed to the function is capitalized and concatenated to the rest of the string. Finally, the new string with the first character capitalized is returned to the calling method.
+[xquery-tutorial.xqm](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xqm) contains an XQuery function which takes a string as its argument. The first character of the string passed to the function is capitalized and concatenated to the rest of the string. Finally, the new string with the first character capitalized is returned to the calling method.
 
-[xquery-tutorial.xspec](https://github.com/xspec/xspec/blob/master/tutorial/xquery-tutorial.xspec) contains the following XSpec scenario for testing the correct behavior of the XQuery function:
+[xquery-tutorial.xspec](https://github.com/xspec/xspec/blob/main/tutorial/xquery-tutorial.xspec) contains the following XSpec scenario for testing the correct behavior of the XQuery function:
 
 ```xml
 <x:scenario label="Calling function capitalize-first">

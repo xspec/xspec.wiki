@@ -3,14 +3,14 @@ This is the workflow for releasing a new version of XSpec:
 1. Prepare the release
 
    1. Write release notes (draft). Most of the content is from a private generator, if AirQuick is available to run it (see [comment](https://github.com/xspec/xspec/issues/601#issuecomment-619644748)). The **New Contributors** section comes from GitHub automated release notes; insert this section under "Merged Pull Requests" heading.
-   1. Create a pull request [incrementing](#version-scheme) the version (_without_ `-SNAPSHOT`) of `pom.xml` and [the Oxygen add-on](#updating-oxygen-add-on) and merge it into `master`
+   1. Create a pull request [incrementing](#version-scheme) the version (_without_ `-SNAPSHOT`) of `pom.xml` and [the Oxygen add-on](#updating-oxygen-add-on) and merge it into `main`
 
 1. Release it
 
    1. [Deploy](Deploy-XSpec-artifact-to-Maven-Central) the XSpec artifact to Maven Central
 
       - This step must be done immediately before publishing the release so that we can fix any error in `pom.xml` which can be found only by deploying the artifact.
-      - Actual deployment to Sonatype is performed automatically by a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/master/.github/workflows/maven-deploy.yml).
+      - Actual deployment to Sonatype is performed automatically by a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/main/.github/workflows/maven-deploy.yml).
 
    1. Publish the release at [Releases](https://github.com/xspec/xspec/releases) page
    1. [Promote](#promoting-the-release) the release
@@ -21,17 +21,17 @@ This is the workflow for releasing a new version of XSpec:
    1. Create the milestone for the next release
 
 1. Start the next development
-   1. Create a pull request [incrementing](#version-scheme) the version (_with_ `-SNAPSHOT`) of `pom.xml` and merge it into `master`
+   1. Create a pull request [incrementing](#version-scheme) the version (_with_ `-SNAPSHOT`) of `pom.xml` and merge it into `main`
 
 ## Version scheme
 
 The version number consists of three parts, `X.Y.Z`. Use the `Z` part for pre-releasing:
 
-- Whenever a commit is made into the `master` branch, a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/master/.github/workflows/maven-deploy.yml) deploys it automatically to Sonatype as `X.Y-SNAPSHOT`.
+- Whenever a commit is made into the `main` branch, a GitHub Actions [workflow](https://github.com/xspec/xspec/blob/main/.github/workflows/maven-deploy.yml) deploys it automatically to Sonatype as `X.Y-SNAPSHOT`.
 
   - We omit the `Z` part for simplicity. (See [this](https://stackoverflow.com/a/47065909/11853330) for Maven version comparison.)
 
-- Whenever a notable change is made into the `master` branch, increment `Z` in `oxygen-addon.xml` and update the [add-on changelog](https://github.com/xspec/xspec/blob/fc3d36262a3415211ceca4f686e6f4dac8b1df22/editors/oxygen/add-on/description/latest.xhtml#L16-L52).
+- Whenever a notable change is made into the `main` branch, increment `Z` in `oxygen-addon.xml` and update the [add-on changelog](https://github.com/xspec/xspec/blob/fc3d36262a3415211ceca4f686e6f4dac8b1df22/editors/oxygen/add-on/description/latest.xhtml#L16-L52).
 
   - Do not push a _git_ tag. Do not publish a GitHub pre-release. Do not announce it.
 
@@ -45,7 +45,7 @@ The version number consists of three parts, `X.Y.Z`. Use the `Z` part for pre-re
 
 Here's an example timeline:
 
-|     | `master` branch commit timeline                                 | Oxygen add-on release (oxygen-addon.xml) | Maven deployment (pom.xml) | _git_ tag | GitHub Release | Release Announcement |
+|     | `main` branch commit timeline                                 | Oxygen add-on release (oxygen-addon.xml) | Maven deployment (pom.xml) | _git_ tag | GitHub Release | Release Announcement |
 | --- | --------------------------------------------------------------- | ---------------------------------------- | -------------------------- | --------- | -------------- | -------------------- |
 |     | Bump Maven version to start the next development                | (unreleased)                             | `2.0-SNAPSHOT`             | (none)    | (none)         | (none)               |
 |     | ...trivial or under-the-hood changes...                         | (unreleased)                             | `2.0-SNAPSHOT`             | (none)    | (none)         | (none)               |

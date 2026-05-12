@@ -11,7 +11,7 @@ The following example illustrates how to run XSpec tests in a Pipelines build fo
            script:
              # Install XSpec
              - echo "Installing XSpec"
-             - git clone -b master https://github.com/xspec/xspec.git /tmp/xspec
+             - git clone -b main https://github.com/xspec/xspec.git /tmp/xspec
              # Install Saxon
              - echo "Installing Saxon"
              - mkdir -p /tmp/saxon
