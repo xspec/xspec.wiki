@@ -97,7 +97,7 @@ This time the build completes successfully and the XSpec report shows the succes
 
 ### Running Schematron tests on Ant
 
-To run [XSpec tests for Schematron](Getting-Started-with-XSpec-and-Schematron) on Ant, specify `test.type=s` in addition to the test name and Saxon location.
+To run [XSpec tests for Schematron](Getting-Started-with-XSpec-and-Schematron) on Ant, specify `test.type=s` in addition to the test name and Saxon location. When testing a schema that has an XQuery-based `queryBinding`, set the `xspec.basex.classpath` property, too.
 
 For example, to run the XSpec test for the Schematron file available in the tutorial directory, go to the directory where `build.xml` is located and run:
 
