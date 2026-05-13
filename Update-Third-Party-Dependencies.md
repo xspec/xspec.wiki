@@ -67,17 +67,17 @@ Check https://github.com/xspec/oXygen-XML-editor-xspec-support (or https://githu
 
 - Saxonica release announcements: https://saxonica.plan.io/news/1
 
-## SchXslt
+## SchXslt2
 
 ### Related issues and pull requests
 
-- https://github.com/xspec/xspec/pull/1710
+- https://github.com/xspec/xspec/pull/2310
 
-## XML Calabash
+## XML Calabash 3
 
 ### Related issues and pull requests
 
-- https://github.com/xspec/xspec/pull/1725
+- https://github.com/xspec/xspec/pull/2312
 
 ## XML Resolver from Apache
 
