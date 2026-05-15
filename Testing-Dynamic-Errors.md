@@ -1,4 +1,15 @@
-With `<x:scenario catch="yes">`, its descendant-or-self scenarios will catch dynamic errors when invoking the tested module. The standard error variables including `$err:code` and `$err:description` are collected in `$x:result?err` as a map. For example, `$x:result?err?code` stores `$err:code`. If the tested module didn't throw an error, `$x:result` contains its return items intact as usual.
+With `<x:scenario catch="yes">`, its descendant-or-self scenarios will catch dynamic errors when invoking the tested module. Error details are collected in `$x:result?err` as a map. The keys in the map are based on the error variables defined for the XSLT/XQuery `try/catch` functionality, namely:
+- `code`
+- `description`
+- `value`
+- `module`
+- `line-number`
+- `column-number`
+- `additional`
+
+For example, `$x:result?err?code` stores the `code` value.
+
+If the tested module didn't throw an error, `$x:result` contains its return items intact as usual.
 
 `@catch` is a rather new feature and its details are subject to change. Any feedback is welcome.
 
@@ -93,3 +104,12 @@ XSpec:
 ```
 
 Note that Saxon 10.1 or older has [a bug](https://saxonica.plan.io/issues/4621) that may prevent you from testing `$x:result?err?value` with `<xsl:message terminate="yes">`.
+
+## XProc Errors (including `p:error`)
+`@catch="yes"` catches `<p:error>` in the same way as the other dynamic errors.
+
+`$x:result?err` contains data captured from the error, where it exists.
+
+The `$x:result?err?value` contains a copy of the actual XProc error document.
+
+To obtain line and column numbers, you might need to enable line numbering for the XProc step.
