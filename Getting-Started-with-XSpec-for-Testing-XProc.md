@@ -10,7 +10,7 @@ Make sure that XSpec is installed correctly by running the help message at the e
 Install XML Calabash 3. Details on the requirements are here:
 - [XML Calabash 3](Requirements#xml-calabash-3)
 
-Note: the `SAXON_CP` environment variable needs to be set to the value of the XML Calabash 3 jar file.
+Note: the `SAXON_CP` environment variable needs to be set to the value of the XML Calabash 3 jar file. If `SAXON_CP` points to the Saxon jar file instead, then running a test suite for XProc produces the error message `Transformation failed: Failed to load required class`.
 
 ## Your First Test Suite for XProc
 The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/xproc) contains these files:
