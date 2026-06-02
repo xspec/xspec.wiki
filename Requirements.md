@@ -8,7 +8,7 @@ The allowed combinations are shown in the following table:
 
 | Test       | Processor     | Cmd Script | Ant | XML Calabash 3 |
 | -----      | ----          | ---------- | --- | ---------------|
-| XLST       | Saxon         | Yes        | Yes | Yes            |
+| XSLT       | Saxon         | Yes        | Yes | Yes            |
 | XQuery     | Saxon         | Yes        | Yes | Yes            |
 | XQuery     | BaseX         | No         | No  | Yes            |
 | Schematron | SchXslt2      | Yes        | Yes | No             |
