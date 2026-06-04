@@ -5,7 +5,7 @@ Schematron is a standard that has multiple implementations. XSpec includes one o
 |Through v2.3.2 | Skeleton only |
 | v3.0.3 through v3.2.2 | [SchXslt](https://codeberg.org/SchXslt/schxslt) only |
 | v3.3.1 through v3.4.3 | [XQS](https://github.com/AndrewSales/XQS) and SchXslt (For XQS support in v3.3.x, see [instructions](https://github.com/xspec/xspec/wiki/Running-with-XProc#xspec-test-for-schematron-with-xproc-3-and-xqs-implementation-of-schematron) for the XProc 3 pipeline, `run-schematron-xqs.xpl`.) |
-| v4.0 (upcoming) | XQS and [SchXslt2](https://codeberg.org/SchXslt/schxslt2/) |
+| v4.0.2 | XQS and [SchXslt2](https://codeberg.org/SchXslt/schxslt2/) |
 
 This page describes how you can make XSpec use certain implementations of Schematron other than the built-in ones. Note that this repository generally tests XSpec against the latest versions of the built-in implementations and does not guarantee compatibility with other versions.
 
@@ -16,8 +16,6 @@ This page describes how you can make XSpec use certain implementations of Schema
 * [Using skeleton implementation with XSpec v3.x (not supported)](#using-skeleton-implementation-with-xspec-v3x-not-supported)
 
 ## Using a different SchXslt2 version with XSpec v4.0 onward
-
-_This subsection applies to the upcoming XSpec v4.0 release._
 
 First, download a version-specific `schxslt2-....zip` package from the [SchXslt release page](https://codeberg.org/SchXslt/schxslt2/releases) and extract it into an empty directory. It includes a file named `transpile.xsl`. Then, follow one of the procedures below, depending on how you are running XSpec. The examples assume you downloaded version 1.10.2 to a directory named `C:\schxslt2-1.10.2\`.
 
