@@ -69,10 +69,10 @@ Values can be specified in a number of ways:
 
 ## p:document
 The `p:document` element is the XProc `p:document` element. It is not in the XSpec namespace.
-The element is executed by the XProc processor, not by XSpec, which offers the following functionality:
+The element is executed by the XProc processor, not by XSpec. The execution by XProc offers the following functionality that the syntaxes not using `p:document` do not offer:
 - documents loaded via the `@href` attribute have properties defined by the XProc processor, in particular the `content-type`. The XProc processor generally determines the `content-type` based on the file extension. For example, `stylesheet.xsl` would have a `content-type` of `application/xslt+xml`, but if the same document were passed to the XProc processor using `x:input href="stylesheet.xsl"`, the XProc processor would receive the document data and the `content-type` would be `application/xml`.
 - the `@href` value can be an attribute value template (AVT). 
-- line numbering can be turned on or off for the document, e.g., if line numbering is turned off by the configuration file it can be turned on for the document. That could be beneficial if validating the document in the XProc step, as line and column numbers are likely to be available if any errors occur.
+- you can pass additional parameters to the XProc processor using `p:document/@parameters`. For instance, line numbering can be turned on for the document, even if line numbering is turned off by the configuration file. That could be beneficial if validating the document in the XProc step, as line and column numbers are likely to be available if any errors occur.
 - XProc variables defined in the XProc pipeline file can be used, but XSpec variables, such as `$x:xspec-uri`, cannot be used.
 
 ### Setting `line-numbering`
