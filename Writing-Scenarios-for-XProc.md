@@ -48,6 +48,8 @@ The documents can be specified in a number of ways:
 - with embedded content
 - with child `p:document` elements
 
+XSpec wraps each wrappable item individually in a document node.
+
 To supply multiple documents using `x:input` you can:
 - have more than 1 `p:document` child element
 - embed multiple nodes as siblings
@@ -138,6 +140,17 @@ evaluates the `test` attribute as
 ```json
 map{QName('', 'content-type'): 'application/json',...}
 ```
+
+### Multiple output documents
+
+If the expected result you supply is port-specific and not filtered (that is, `x:expect` has a `@port` but not a `@test` attribute), you can specify multiple expected output documents. Ways to do this:
+
+- embed multiple nodes as siblings
+- use a `@select` that evaluates to a sequence of multiple nodes
+
+XSpec wraps each wrappable item individually in a document node.
+
+### Other x:expect features
 
 Other aspects of `x:expect` are described in the following sections:
 - [Describing only the expected result](Writing-Scenarios#Describing-only-the-expected-result)
