@@ -172,7 +172,7 @@ Other aspects of `x:expect` are described in the following sections:
 and then the public steps, or the static options in a library, can be used in XSpec.
 Note: The test helper steps and static options are only available within the `x:expect` elements.
 
-XSLT test helpers can also be used when testing XProc; see [Integrating Your Own Test Helper](Integrating-Your-Own-Test-Helper). 
+XSLT test helpers can also be used when testing XProc; see [Integrating Your Own Test Helpers](Integrating-Your-Own-Test-Helpers). 
 
 ## x:import
 Scenarios can be imported from a separate file. This allows more flexibility for organizing your test cases. To import scenarios from another file use the `x:import` element and specify the XSpec file to import using the @href attribute:
