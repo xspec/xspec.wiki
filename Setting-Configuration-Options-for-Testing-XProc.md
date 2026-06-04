@@ -25,5 +25,5 @@ This is done by specifying the absolute URI of the XML Calabash 3 configuration 
 ## Running with XML Calabash 3
 
 ### Setting Saxon and XML Calabash 3 options
-This is done by specifying the options in the XML Calabash 3 configuration file, and specifying the location of the configuration file in the normal way.
+This is done by specifying the options in the XML Calabash 3 configuration file, and specifying the location of the configuration file in the normal XML Calabash way.
 
