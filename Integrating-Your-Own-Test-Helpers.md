@@ -95,7 +95,7 @@ For example, if a test requires management of whitespace, you may write a helper
 </p:declare-step>
 ```
 
-and use it in `x:expect/@select`:
+and [call the step as a function](https://docs.xmlcalabash.com/userguide/current/pipelineception.html) in `x:expect/@select`:
 
 ```xml
 <x:description>
