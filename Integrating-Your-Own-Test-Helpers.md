@@ -116,3 +116,4 @@ The test runner imports your helper modules, which can be used in XPath expressi
 - text value templates (TVTs)
 - attribute value templates (AVTs), outside of `<p:document>`
 
+Unlike a test helper module, the file specified in `x:description/@xproc` makes its steps available in `x:call/@step`, not in XPath expressions.
