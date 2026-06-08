@@ -169,8 +169,7 @@ Other aspects of `x:expect` are described in the following sections:
   ...
 ```
 
-and then the public steps, or the static options in a library, can be used in XSpec.
-Note: The test helper steps and static options are only available within the `x:expect` elements.
+and then the public steps can be used in XSpec. The test helper steps are available within XPath expressions located in your test suite, such as in `x:expect/@select` attributes.
 
 XSLT test helpers can also be used when testing XProc; see [Integrating Your Own Test Helpers](Integrating-Your-Own-Test-Helpers). 
 
