@@ -276,7 +276,7 @@ For additional information about nodes as expected results, including data types
 
 ### Describing the expected result and filtering the actual result
 
-If you want to test only some portions of the actual result, you can filter the actual result with `@test`. XSpec evaluates `@test` and compares its evaluation result with the expected result. If they are deep-equal, the test is Success.
+If you want to test only some portions of the actual result, you can filter the actual result with `@test`. XSpec evaluates `@test` to get a sequence of zero or more items, and compares that evaluation result with the expected result. If they are deep-equal, the test is Success.
 
 Even when `@test` is used, the way of describing the expected result is still the same as [describing only the expected result](#describing-only-the-expected-result).
 
