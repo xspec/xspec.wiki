@@ -102,15 +102,16 @@ If you need to test locally against a particular set of dependencies (e.g., you 
 
 ## Installing Dependencies
 
-After installing the [prerequisites](#installing-prerequisites), you need to install the dependencies.
+After installing the [prerequisites](#installing-prerequisites), you need to install the dependencies. Installation is automated via scripts named `install-deps.sh` and `install-deps.cmd`, but here are some references.
 
 - [Apache Ant](https://ant.apache.org/)
 - [Saxon-HE (Java)](https://www.saxonica.com/download/java.xml)
+- [XML Resolver](https://www.xmlresolver.org/)
 - [Apache XML Resolver (part of Apache XML Commons)](https://xerces.apache.org/xml-commons/)
-- [XML Calabash](http://xmlcalabash.com/)
+- [XML Calabash](https://xmlcalabash.com/)
 - [BaseX](https://basex.org/)
 
-Installing the dependencies is automated. They are installed in a temporary directory and some volatile environment variables are set for the current terminal (or command prompt). Since they are volatile, you need to do this installation whenever you open a new terminal (or command prompt).
+ The scripts install dependencies in a temporary directory and some volatile environment variables are set for the current terminal (or command prompt). Since they are volatile, you need to do this installation whenever you open a new terminal (or command prompt).
 
 ### Linux/macOS
 
@@ -121,7 +122,7 @@ Run `test/ci/install-deps.sh` with `source`:
 
 ```console
 $ source test/ci/install-deps.sh
-Setting up saxon-9-9
+Setting up saxon-12
 ...
 ```
 
@@ -137,36 +138,45 @@ Check the installation state with `test/ci/print-env.sh`:
 ```console
 $ test/ci/print-env.sh
 
-=== Print Java version
-java version "1.8.0_151"
+=== Print JRE version
+openjdk version "17.0.17" 2025-10-21
+
+=== Print JDK version
+javac 17.0.17
 
 === Print Ant version
-Apache Ant(TM) version 1.10.7 compiled on September 1 2019
+Apache Ant(TM) version 1.10.14 compiled on August 16 2023
 
 === Print Saxon version
-SAXON-HE 9.9.1.7J from Saxonica (build 030415)
+SAXON-J-HE 12.9 from Saxonica (build 98414833)
 
-=== Check XML Calabash
-XML Calabash version 1.1.30, an XProc processor.
+=== Check XML Calabash for XProc 1
+XML Calabash version 1.5.7, an XProc processor.
 
-=== Print XML Resolver version
+=== Check XML Calabash for XProc 3
+XML Calabash version 3.0.47 (build ac753eaa.1a5.111109, 17 May 2026)
+
+=== Print Apache XML Resolver version
 XmlResolver 1.2
 
+=== Print XMLResolver.org XML Resolver files
+/tmp/xspec-test-deps/xmlresolver-5.3.3/lib/xmlresolver-5.3.3-data.jar
+/tmp/xspec-test-deps/xmlresolver-5.3.3/lib/xmlresolver-5.3.3.jar
+
 === Check BaseX
-BaseX 9.3.1 [Standalone]
+BaseX 12.4 [Standalone]
 
 === Check BaseX server start and stop
-HTTP Server was started (port: 8984).
-HTTP Server was stopped (port: 8984).
-
-=== Print Bats version
-Bats 0.4.0
+HTTP Server was started (port: 8080).
+HTTP Server was stopped (port: 8080).
 
 === Print environment variables
-XMLCALABASH_JAR=/tmp/xspec/xmlcalabash/xmlcalabash-1.2.5-99/xmlcalabash-1.2.5-99.jar
-XML_RESOLVER_JAR=/tmp/xspec/xml-resolver/resolver.jar
-BASEX_JAR=/tmp/xspec/basex/basex/BaseX.jar
-SAXON_JAR=/tmp/xspec/saxon/saxon9he.jar
+APACHE_XMLRESOLVER_JAR=/tmp/xspec-test-deps/apache-xmlresolver-1.2/resolver.jar
+BASEX_JAR=/tmp/xspec-test-deps/basex-12.4/basex/BaseX.jar
+SAXON_JAR=/tmp/xspec-test-deps/saxon-12.9/saxon-he-12.9.jar
+XMLCALABASH3_JAR=/tmp/xspec-test-deps/xmlcalabash-3.0.47/xmlcalabash-app-3.0.47.jar
+XMLCALABASH_JAR=/tmp/xspec-test-deps/xmlcalabash-1.5.7-120/xmlcalabash-1.5.7-120.jar
+XMLRESOLVERORG_XMLRESOLVER_CP=/tmp/xspec-test-deps/xmlresolver-5.3.3/lib/*
 ```
 
 </details>
@@ -180,7 +190,7 @@ Run `test\ci\install-deps.cmd`:
 
 ```console
 C:\xspec>test\ci\install-deps.cmd
-Setting up saxon-9-9
+Setting up saxon-12
 ...
 ```
 
@@ -196,33 +206,45 @@ Check the installation state with `test\ci\print-env.cmd`:
 ```console
 C:\xspec>test\ci\print-env.cmd
 
-=== Print Java version
-openjdk version "1.8.0_222"
+=== Print JRE version
+openjdk version "17.0.17" 2025-10-21
+
+=== Print JDK version
+javac 17.0.17
 
 === Print Ant version
-Apache Ant(TM) version 1.10.7 compiled on September 1 2019
+Apache Ant(TM) version 1.10.14 compiled on August 16 2023
 
 === Print Saxon version
-SAXON-HE 9.9.1.7J from Saxonica (build 030415)
+SAXON-J-HE 12.9 from Saxonica (build 98414833)
 
-=== Check XML Calabash
-XML Calabash version 1.1.30, an XProc processor.
+=== Check XML Calabash for XProc 1
+XML Calabash version 1.5.7, an XProc processor.
 
-=== Print XML Resolver version
+=== Check XML Calabash for XProc 3
+XML Calabash version 3.0.47 (build ac753eaa.1a5.111109, 17 May 2026)
+
+=== Print Apache XML Resolver version
 XmlResolver 1.2
 
+=== Print XMLResolver.org XML Resolver files
+C:\...\Temp\xspec-test-deps\xmlresolver-5.3.3\lib\xmlresolver-5.3.3-data.jar
+C:\...\Temp\xspec-test-deps\xmlresolver-5.3.3\lib\xmlresolver-5.3.3.jar
+
 === Check BaseX
-BaseX 9.3.1 [Standalone]
+BaseX 12.4 [Standalone]
 
 === Check BaseX server start and stop
-HTTP Server was started (port: 8984).
-HTTP Server was stopped (port: 8984).
+HTTP Server was started (port: 8080).
+HTTP Server was stopped (port: 8080).
 
 === Print environment variables
-BASEX_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\basex\basex\BaseX.jar
-SAXON_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\saxon\saxon9he.jar
-XMLCALABASH_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\xmlcalabash\xmlcalabash-1.2.5-99\xmlcalabash-1.2.5-99.jar
-XML_RESOLVER_JAR=C:\Users\VSSADM~1\AppData\Local\Temp\xspec\xml-resolver\resolver.jar
+APACHE_XMLRESOLVER_JAR=C:\...\Temp\xspec-test-deps\apache-xmlresolver-1.2\resolver.jar
+BASEX_JAR=C:\...\Temp\xspec-test-deps\basex-12.4\basex\BaseX.jar
+SAXON_JAR=C:\...\Temp\xspec-test-deps\saxon-12.9\saxon-he-12.9.jar
+XMLCALABASH3_JAR=C:\...\Temp\xspec-test-deps\xmlcalabash-3.0.47\xmlcalabash-app-3.0.47.jar
+XMLCALABASH_JAR=C:\...\Temp\xspec-test-deps\xmlcalabash-1.5.7-120\xmlcalabash-1.5.7-120.jar
+XMLRESOLVERORG_XMLRESOLVER_CP=C:\...\Temp\xspec-test-deps\xmlresolver-5.3.3\lib\*
 ```
 
 </details>
@@ -499,7 +521,7 @@ Instead of running the script, you can run the test suite on oXygen.
   java -cp xmlcalabash-1.5.4-100.jar:slf4j-simple-1.7.36.jar \
        com.xmlcalabash.drivers.Main \
        -i source=tutorial/escape-for-regex.xspec \
-       -p xspec-home=file:/tmp/xspec/ \
+       -p xspec-home=file:/tmp/xspec-test-deps/ \
        -p log-indent=/tmp/log.txt \
        src/harnesses/saxon/saxon-xslt-harness.xproc
   ```
