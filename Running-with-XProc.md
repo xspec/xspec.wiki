@@ -1,12 +1,6 @@
-## Contents
-- [Introduction](#introduction)
-- [Run an XSpec test with XProc version 3](#run-an-xspec-test-with-xproc-version-3)
-- [Run an XSpec test with XProc version 1](#run-an-xspec-test-with-xproc-version-1)
-
-
 ## Introduction
 
-[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation. Choose between XProc 3.x (recommended) and XProc 1.
+[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation.
 
 ## Run an XSpec test with XProc version 3
 XSpec tests use the following XProc pipelines:
@@ -256,103 +250,6 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    ```
 
    The HTML report file is created in the location specified by `--output:result`.
-
-## Run an XSpec test with XProc version 1
-
-As an example, this description uses [XML Calabash 1](https://xmlcalabash.com/archive-1.x/) with the Saxon XProc harness ([for XSLT](https://github.com/xspec/xspec/blob/main/src/harnesses/saxon/saxon-xslt-harness.xproc) or [for XQuery](https://github.com/xspec/xspec/blob/main/src/harnesses/saxon/saxon-xquery-harness.xproc)). Harnesses for BaseX are also [available](https://github.com/xspec/xspec/tree/main/src/harnesses).
-
-1. Download the zip file of [XML Calabash 1 latest release](https://github.com/ndw/xmlcalabash1/releases) and unzip it to a local path (e.g., `/tmp/xmlcalabash` for Linux/macOS or `C:\xmlcalabash` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 1.1.27-99 is used here.
-
-1. Make sure Java is installed, e.g.:
-
-   ```
-   java -version
-   ```
-
-1. Make sure XSpec is available in a local path (e.g., `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
-
-1. Navigate to your XSpec directory.
-
-1. Run an XSpec test for XSLT as follows:
-
-   For Linux/macOS:
-
-   ```bash
-   java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
-        -i source=tutorial/escape-for-regex.xspec \
-        -o result=tutorial/escape-for-regex-result.html \
-        -p xspec-home=file:/tmp/xspec/ \
-        src/harnesses/saxon/saxon-xslt-harness.xproc
-   ```
-
-   For Windows:
-
-   ```winbatch
-   java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
-        -i source=tutorial/escape-for-regex.xspec ^
-        -o result=tutorial/escape-for-regex-result.html ^
-        -p xspec-home=file:///C:/xspec/ ^
-        src\harnesses\saxon\saxon-xslt-harness.xproc
-   ```
-
-   where:
-
-   - `-jar` is the XML Calabash jar file
-   - `-i source` is the input port with the XSpec test to be executed
-   - `-o result` is the output port where the HTML report will be stored
-   - `-p xspec-home` is the absolute URI of the XSpec installation
-   - `saxon-xslt-harness.xproc` is the Saxon XProc harness for XSLT
-
-   The output result from the command line may look like this:
-
-   ```console
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:Testing with SAXON HE 9.9.1.2
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:No escaping
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:Must not be escaped at all
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:Test simple patterns
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:..When encountering parentheses
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:escape them.
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:..When encountering a whitespace character class
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:escape the backslash
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:result should have one more character than source
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:When processing a list of phrases
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:All phrase elements should remain
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46:Strings should be escaped and status attributes should be added
-   INFO : src/harnesses/saxon/saxon-xslt-harness.xproc:41:46: FAILED
-   INFO : src/harnesses/harness-lib.xpl:267:45:passed: 5 / pending: 0 / failed: 1 / total: 6
-   ```
-
-   The HTML report file is created in the location specified by `-o result=`.
-
-1. Run an XSpec test for XQuery as follows:
-
-   Make sure to use `saxon-xquery-harness.xproc`.
-
-   For Linux/macOS:
-
-   ```bash
-   java -jar /tmp/xmlcalabash/xmlcalabash-1.2.5-99.jar \
-        -i source=tutorial/xquery-tutorial.xspec \
-        -o result=tutorial/xquery-tutorial-result.html \
-        -p xspec-home=file:/tmp/xspec/ \
-        src/harnesses/saxon/saxon-xquery-harness.xproc
-   ```
-
-   For Windows:
-
-   ```winbatch
-   java -jar C:\xmlcalabash\xmlcalabash-1.2.5-99.jar ^
-        -i source=tutorial/xquery-tutorial.xspec ^
-        -o result=tutorial/xquery-tutorial-result.html ^
-        -p xspec-home=file:///C:/xspec/ ^
-        src\harnesses\saxon\saxon-xquery-harness.xproc
-   ```
-
-   Output:
-
-   ```console
-   INFO : src/harnesses/harness-lib.xpl:267:45:passed: 1 / pending: 0 / failed: 0 / total: 1
-   ```
 
 ## Footnotes
 1. Either the XSpec option `xspec-home` or the XML Calabash `catalog` option must be provided. `xspec-home` has precedence over `--catalog`.
