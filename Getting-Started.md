@@ -17,7 +17,7 @@ The stylesheet file to test is specified in the `@stylesheet` attribute at the b
 
 ```xml
 <x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
-               xmlns:functx="http://www.functx.com"
+               xmlns:er="x-urn:tutorial:xslt-tutorial"
                stylesheet="escape-for-regex.xsl">
 ```
 
@@ -86,16 +86,16 @@ As you can see, one of the tests has failed.
 
 Open the fully commented [`escape-for-regex.xsl`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xsl) and [`escape-for-regex.xspec`](https://github.com/xspec/xspec/blob/main/tutorial/escape-for-regex.xspec) in your favorite XML editor to follow the rest of the tutorial.
 
-The XSLT stylesheet contains a function `functx:escape-for-regex` and a matching template `match="phrase"`.
+The XSLT stylesheet contains a function `er:escape-for-regex` and a matching template `match="phrase"`.
 
 The XSpec file has three top-level scenarios, which are contained in `x:scenario` elements. The first two test the function, and the third tests the matching templates.
 
-The first scenario is simple, it just calls the function `functx:escape-for-regex` with the given parameter value and directly compares its result to our expected result. A function is invoked by using an `x:call` element, passing it a parameter using an `x:param` element. Our expectations about how the functions should behave are captured by `x:expect` elements:
+The first scenario is simple, it just calls the function `er:escape-for-regex` with the given parameter value and directly compares its result to our expected result. A function is invoked by using an `x:call` element, passing it a parameter using an `x:param` element. Our expectations about how the functions should behave are captured by `x:expect` elements:
 
 ```xml
 <x:scenario label="No escaping">
    <!-- call the function with the string 'Hello' -->
-   <x:call function="functx:escape-for-regex">
+   <x:call function="er:escape-for-regex">
       <x:param select="'Hello'"/>
    </x:call>
 
@@ -104,12 +104,12 @@ The first scenario is simple, it just calls the function `functx:escape-for-rege
 </x:scenario>
 ```
 
-Scenarios can be nested and the second top-level scenario is an example as it contains two scenarios that test two aspects of the function `functx:escape-for-regex`. The first nested scenario is an equality test, just like the first top-level scenario. The second nested scenario is more interesting as it tests the output of a function against an XPath expression given in `@test`. Note that we can have as many expectations as we like within a scenario:
+Scenarios can be nested and the second top-level scenario is an example as it contains two scenarios that test two aspects of the function `er:escape-for-regex`. The first nested scenario is an equality test, just like the first top-level scenario. The second nested scenario is more interesting as it tests the output of a function against an XPath expression given in `@test`. Note that we can have as many expectations as we like within a scenario:
 
 ```xml
 <x:scenario label="Test simple patterns">
    <!-- call the function -->
-   <x:call function="functx:escape-for-regex" />
+   <x:call function="er:escape-for-regex" />
 
    <!-- first sub-scenario -->
    <x:scenario label="When encountering parentheses">

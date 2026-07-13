@@ -16,9 +16,9 @@ The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial) cont
 The XQuery module to test is specified in the `@query-at` attribute at the beginning of the XSpec file.:
 
 ```xml
-<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
-               xmlns:functx="http://www.functx.com"
-               query="http://www.functx.com"
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" 
+               xmlns:cf="x-urn:tutorial:xquery-tutorial"
+               query="x-urn:tutorial:xquery-tutorial" 
                query-at="xquery-tutorial.xqm">
 ```
 
@@ -70,7 +70,7 @@ Now that you have successfully executed your first XSpec test for XQuery, let's 
 
 ```xml
 <x:scenario label="Calling function capitalize-first">
-  <x:call function="functx:capitalize-first">
+  <x:call function="cf:capitalize-first">
     <x:param select="'hello'"/>
   </x:call>
 
@@ -79,4 +79,4 @@ Now that you have successfully executed your first XSpec test for XQuery, let's 
 </x:scenario>
 ```
 
-The XSpec test invokes the XQuery function via `x:call function="functx:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &mdash; i.e., the string `Hello` &mdash; is contained in the `@select` attribute of the `x:expect` element.
+The XSpec test invokes the XQuery function via `x:call function="cf:capitalize-first"` and passes the string `hello` as parameter. The expected value that should be returned by the function &mdash; i.e., the string `Hello` &mdash; is contained in the `@select` attribute of the `x:expect` element.
