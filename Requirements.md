@@ -28,7 +28,7 @@ Saxon can be downloaded from:
 
 - [Saxon HE](https://github.com/Saxonica/Saxon-HE/) (open source)
 - [Saxon PE/EE](https://www.saxonica.com/download/download_page.xml) (commercial products)
-XSpec is tested on Saxon 12 and 11. Only Saxon 12 is recommended, however.
+XSpec is tested on Saxon 12 and 13. Only Saxon 12 is recommended, however.
 
 ### Saxon 11 is deprecated
 Saxon 11 is being actively maintained, but the vendor recommends version 12 as "the most stable and reliable release for production use" ([link](https://www.saxonica.com/products/latest.xml)).
@@ -71,7 +71,7 @@ Running the test requires BaseX, with details that depend on how you run the XSp
 # XSpec internal testing
 XSpec is tested with:
 - [Java](https://adoptium.net/en-GB/temurin/releases) 17 and 21, using the Eclipse Temurin distributions of OpenJDK
-- [Saxon](https://www.saxonica.com/download/java.xml) 11 and 12. Only Saxon 12 is recommended, however.
+- [Saxon](https://www.saxonica.com/download/java.xml) 12 and 13. Only Saxon 12 is recommended, however.
 - [Ant](https://ant.apache.org/bindownload.cgi) 1.10.14
 - [XML Calabash 3](https://codeberg.org/xmlcalabash/xmlcalabash3) and the BaseX extension: latest or near-latest released version
 - [BaseX](https://basex.org/): latest released version
