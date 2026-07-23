@@ -52,20 +52,19 @@ Additional requirements for specific combinations are listed below:
 This is supported only when launching with XML Calabash 3 and requires the XML Calabash 3 BaseX extension.
   - Download the same version of [`basex-3.y.z.zip`](https://codeberg.org/xmlcalabash/xmlcalabash3/releases) as XML Calabash 3 and unzip it
   - From the extra directory of this archive, copy the individual `*.jar` files directly into the corresponding extra subdirectory of your XML Calabash 3 installation
+   - If using XML Calabash 3.0.50, or later, install [BaseX](https://basex.org/) locally (XML Calabash no longer delivers it from 3.0.50).
 
 ## Schematron with XQS Processor
 The XQS processor is part of the XSpec package.
 
-Running the test requires BaseX, with details that depend on how you run the XSpec test:
+Running the test requires [BaseX](https://basex.org/), which needs to be installed locally. Other details depend on how you run the XSpec test:
 
 - _(XSpec v3.3 or later)_ XProc 3
   - Requires the XML Calabash 3 BaseX extension.
   - Follow the instructions in [XQuery with BaseX Processor above](Requirements#XQuery-with-BaseX-Processor) to install it.
 - _(XSpec v3.4 or later)_ `xspec.bat` or `xspec.sh` script
-  - Install [BaseX](https://basex.org/) locally.
   - Set the `BASEX_JAR` environment variable to the path to your installed `BaseX.jar` file before you run the script.
 - _(XSpec v3.4 or later)_ Ant or the Run XSpec Test Oxygen transformation scenario
-  - Install [BaseX](https://basex.org/) locally.
   - Set the `xspec.basex.classpath` Ant property to the path to your installed `BaseX.jar`.
 
 # XSpec internal testing
