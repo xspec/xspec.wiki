@@ -150,9 +150,6 @@ Apache Ant(TM) version 1.10.14 compiled on August 16 2023
 === Print Saxon version
 SAXON-J-HE 12.9 from Saxonica (build 98414833)
 
-=== Check XML Calabash for XProc 1
-XML Calabash version 1.5.7, an XProc processor.
-
 === Check XML Calabash for XProc 3
 XML Calabash version 3.0.47 (build ac753eaa.1a5.111109, 17 May 2026)
 
@@ -175,7 +172,6 @@ APACHE_XMLRESOLVER_JAR=/tmp/xspec-test-deps/apache-xmlresolver-1.2/resolver.jar
 BASEX_JAR=/tmp/xspec-test-deps/basex-12.4/basex/BaseX.jar
 SAXON_JAR=/tmp/xspec-test-deps/saxon-12.9/saxon-he-12.9.jar
 XMLCALABASH3_JAR=/tmp/xspec-test-deps/xmlcalabash-3.0.47/xmlcalabash-app-3.0.47.jar
-XMLCALABASH_JAR=/tmp/xspec-test-deps/xmlcalabash-1.5.7-120/xmlcalabash-1.5.7-120.jar
 XMLRESOLVERORG_XMLRESOLVER_CP=/tmp/xspec-test-deps/xmlresolver-5.3.3/lib/*
 ```
 
@@ -218,9 +214,6 @@ Apache Ant(TM) version 1.10.14 compiled on August 16 2023
 === Print Saxon version
 SAXON-J-HE 12.9 from Saxonica (build 98414833)
 
-=== Check XML Calabash for XProc 1
-XML Calabash version 1.5.7, an XProc processor.
-
 === Check XML Calabash for XProc 3
 XML Calabash version 3.0.47 (build ac753eaa.1a5.111109, 17 May 2026)
 
@@ -243,7 +236,6 @@ APACHE_XMLRESOLVER_JAR=C:\...\Temp\xspec-test-deps\apache-xmlresolver-1.2\resolv
 BASEX_JAR=C:\...\Temp\xspec-test-deps\basex-12.4\basex\BaseX.jar
 SAXON_JAR=C:\...\Temp\xspec-test-deps\saxon-12.9\saxon-he-12.9.jar
 XMLCALABASH3_JAR=C:\...\Temp\xspec-test-deps\xmlcalabash-3.0.47\xmlcalabash-app-3.0.47.jar
-XMLCALABASH_JAR=C:\...\Temp\xspec-test-deps\xmlcalabash-1.5.7-120\xmlcalabash-1.5.7-120.jar
 XMLRESOLVERORG_XMLRESOLVER_CP=C:\...\Temp\xspec-test-deps\xmlresolver-5.3.3\lib\*
 ```
 
@@ -395,7 +387,7 @@ Instead of running the script, you can run the test suite on oXygen.
    ✓ XSPEC_HOME is not a directory
    ✓ XSPEC_HOME seems to be corrupted
    ✓ SAXON_CP has precedence over SAXON_HOME
-   ✓ invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar
+   ✓ invoking xspec using SAXON_HOME finds Saxon jar
    ✓ invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS
    ✓ invoking xspec for XQuery with SAXON_CUSTOM_OPTIONS
 
@@ -420,7 +412,7 @@ Instead of running the script, you can run the test suite on oXygen.
   CASE #4: SAXON_CP has precedence over SAXON_HOME
   ...
   ...PASS
-  CASE #5: invoking xspec using SAXON_HOME finds Saxon jar and XML Catalog Resolver jar
+  CASE #5: invoking xspec using SAXON_HOME finds Saxon jar
   ...
   ...PASS
   CASE #6: invoking xspec for XSLT with SAXON_CUSTOM_OPTIONS

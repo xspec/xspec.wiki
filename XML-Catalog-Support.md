@@ -13,9 +13,9 @@ Using XML Catalogs with XSpec requires an XML Resolver. There are at least 2 imp
 - [XML Resolver Project](https://www.xmlresolver.org/index.html)
 - [Apache Commons XML Resolver](https://xerces.apache.org/xml-commons/components/resolver/)
 
-The XML Resolver Project implementation is included in the XML Calabash 3 package and will be automatically used when using XML Calabash 3, except when testing XProc with Ant.
+The XML Resolver Project implementation is included in the packages for Saxon and XML Calabash 3. XSpec will use this implementation automatically.
 
-In all other cases, including when testing XProc with Ant, you must use the Apache Commons XML Resolver:
+_Exception:_ When testing XProc with Ant, you must provide Ant with access to the Apache Commons XML Resolver, which you can download from:
 
 `https://repo1.maven.org/maven2/xml-resolver/xml-resolver/1.2/xml-resolver-1.2.jar`
   
@@ -23,9 +23,9 @@ In all other cases, including when testing XProc with Ant, you must use the Apac
 ## Running Tests with Ant
 
 ### Specifying XML Resolver for Ant
-The path to the XML Resolver jar, along with the path to the Saxon/XML Calabash 3 jar, can be provided using the `-lib` parameter.
+The path to the Apache Commons XML Resolver jar, along with the path to the Saxon/XML Calabash 3 jar, can be provided using the `-lib` parameter.
 
-Alternatively, if you want to omit the `-lib` parameter, you can place the XML Resolver jar and the Saxon jar in one of [the Ant library folders](https://ant.apache.org/manual/running.html#libs) such as `%USERPROFILE%\.ant\lib` on Windows or `~/.ant/lib` on Linux/macOS.
+Alternatively, if you want to omit the `-lib` parameter, you can place the Apache Commons XML Resolver jar and the Saxon jar in one of [the Ant library folders](https://ant.apache.org/manual/running.html#libs) such as `%USERPROFILE%\.ant\lib` on Windows or `~/.ant/lib` on Linux/macOS.
 
 ### Specifying XML Catalog files for Ant
 The location of the XML catalog must be provided using the Ant `catalog` property.
@@ -91,26 +91,8 @@ java -jar /path/to/xmlcalabash-app-3.x.y.jar \
 ```
 
 ## Running Tests with `xspec.bat` and `xspec.sh`
-### Specifying XML Resolver jar for `xspec.bat` and `xspec.sh`
-#### `SAXON_CP`
-If you have installed XSpec by setting the `SAXON_CP` environment variable, `SAXON_CP` should be updated to include the XML Resolver jar. For example:
-
-Windows:
-
-```winbatch
-set SAXON_CP=C:\path\to\saxon-he-12.9.jar;C:\path\to\xml-resolver-1.2.jar
-```
-
-Linux/macOS:
-
-```shell
-export SAXON_CP=/path/to/saxon-he-12.9.jar:/path/to/xml-resolver-1.2.jar
-```
-
-Note that the `SAXON_CP` delimiter is platform-dependent: `;` (Windows) and `:` (Linux/macOS).
-
-#### SAXON_HOME
-If you have installed XSpec by setting the `SAXON_HOME` environment variable, the XML Resolver jar should be named `xml-resolver-1.2.jar` and placed in the same folder as the Saxon jar.
+### Specifying XML Resolver for `xspec.bat` and `xspec.sh`
+There is no need to specify an XML resolver jar as it is included in the Saxon package.
 
 ### Specifying XML Catalog files for `xspec.bat` and `xspec.sh`
 There are two ways to provide XSpec with the location of the XML Catalog files: a command line parameter `-catalog` or an environment variable `XML_CATALOG`.
