@@ -2,7 +2,7 @@
 Testing with XSpec has 3 parts, which are:
 - the type of code to be tested (XSLT, XQuery, Schematron, XProc)
 - the processor used to execute the test code (Saxon, BaseX, SchXslt2, XQS, XML Calabash 3)
-- the tool used to launch the test (Command scripts `xspec.bat`/`xspec.sh`, Ant, XML Calabash3) 
+- the tool used to launch the test (Command scripts `xspec.bat`/`xspec.sh`, Ant, XML Calabash 3) 
 
 The allowed combinations are shown in the following table:
 
@@ -13,7 +13,7 @@ The allowed combinations are shown in the following table:
 | XQuery     | BaseX         | No         | No  | Yes            |
 | Schematron | SchXslt2      | Yes        | Yes | No             |
 | Schematron | XQS           | Yes        | Yes | Yes            |
-| XProc      | XML Calabash3 | Yes        | Yes | Yes            |
+| XProc      | XML Calabash 3 | Yes        | Yes | Yes            |
 
 # Common Requirements
 ## Java
