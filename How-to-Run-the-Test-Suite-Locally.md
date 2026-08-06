@@ -430,7 +430,7 @@ Instead of running the script, you can run the test suite on oXygen.
   ```console
   $ test/run-bats.sh --no-tempdir-cleanup
   ...
-  BATS_RUN_TMPDIR: /tmp/bats-run-qqggFd
+  BATS_TEST_TMPDIR: /tmp/bats-run-qqggFd
   ```
 
   This option is not available on Windows.
