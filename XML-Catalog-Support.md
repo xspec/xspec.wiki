@@ -62,7 +62,7 @@ ant \
 There is no need to specify an XML resolver jar as it is included in the XML Calabash 3 package.
 
 ### Specify XML Catalog files for XML Calabash 3
-The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to specify the location of the catalog files in the [XML Calabash 3 configuration file]( https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.catalog).
+The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to specify the location of the catalog files in the [XML Calabash 3 configuration file](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.catalog).
 
 NOTE: XML Calabash 3 will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
 

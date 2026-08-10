@@ -144,7 +144,7 @@ To take this approach, you duplicate the built-in transformation scenario and sp
 
 1. Depending on your Oxygen version, you may need to edit or add more [parameters](Running-with-Ant#ant-properties) such as `test.type` or `xspec.fail`.
 
-1. If you normally customize the standard **Run XSpec Test** scenario, such as to specify additional libraries, JVM options, or saxon.custom.options, do that now. ( **New in v3.2**) You can also select a color palette for HTML reports, such as `blackwhite` (default; black on white), `whiteblack` (white on black), or `classic` (earlier green/pink design), using `xspec.html.report.theme` on the **Parameters** tab.
+1. If you normally customize the standard **Run XSpec Test** scenario, such as to specify additional libraries, JVM options, or saxon.custom.options, do that now. (**New in v3.2**) You can also select a color palette for HTML reports, such as `blackwhite` (default; black on white), `whiteblack` (white on black), or `classic` (earlier green/pink design), using `xspec.html.report.theme` on the **Parameters** tab.
 
 1. Click **OK** to close the **Edit Ant Scenario** dialog.
 
