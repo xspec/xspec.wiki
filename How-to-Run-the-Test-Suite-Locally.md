@@ -373,7 +373,8 @@ Instead of running the script, you can run the test suite on oXygen.
 
 ## Tips
 
-- Windows virtual machines for various hypervisers including [VirtualBox](https://www.virtualbox.org/) are available for testing. They are valid for 90 days and can be downloaded at the [Microsoft website](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/).
+- If you don't have computers running all the platforms on which XSpec is tested, a hypervisor such as [VirtualBox](https://www.virtualbox.org/) might be helpful. For instance, your Linux computer can run VirtualBox with a virtual machine for Windows. Conversely, your Windows computer can run VirtualBox with a virtual machine for Linux.
+- Windows virtual machines for various hypervisors, including VirtualBox, are available for testing. They are valid for 90 days and can be downloaded at the [Microsoft website](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/).
 - Do not try to run all the test suite commands in parallel in multiple shell windows, as the commands can interfere with each other.
 - Do not press Ctrl+c before the tests finish running. That could cause intermediate files to remain in your workspace, which could cause your next test run to fail.
 - If you have in-progress test files with file names ending with `.xspec`, they might get run as part of the test suite. If you expect them to fail and don't want those failures to interfere with the test suite results, you can mark failing scenarios as pending or rename the files to avoid ending with `.xspec`.
