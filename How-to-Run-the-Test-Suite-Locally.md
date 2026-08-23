@@ -111,7 +111,7 @@ After installing the [prerequisites](#installing-prerequisites), you need to ins
 - [XML Calabash](https://xmlcalabash.com/)
 - [BaseX](https://basex.org/)
 
- The scripts install dependencies in a temporary directory and some volatile environment variables are set for the current terminal (or command prompt). Since they are volatile, you need to do this installation whenever you open a new terminal (or command prompt).
+The scripts install dependencies in a temporary directory and some volatile environment variables are set for the current terminal (or command prompt). Since they are volatile, you need to do this installation whenever you open a new terminal (or command prompt).
 
 ### Linux/macOS
 
@@ -309,13 +309,6 @@ BUILD SUCCESSFUL
 Total time: 1 minute 3 seconds
 ```
 
-#### oXygen
-
-Instead of running the script, you can run the test suite on oXygen.
-
-1. Open `test/ant/build.xml` in oXygen.
-1. In the **Transformation Scenarios** pane, select **ANT (with Saxon 9 EE XSLT support)** and apply it. (You may want to duplicate it and set `-silent` in **Additional arguments**.)
-
 </details>
 
 ### End-to-end tests
@@ -361,13 +354,6 @@ Buildfile: C:\xspec\test\end-to-end\ant\run-e2e-tests\build.xml
 BUILD SUCCESSFUL
 Total time: 23 seconds
 ```
-
-#### oXygen
-
-Instead of running the script, you can run the test suite on oXygen.
-
-1. Open `test/end-to-end/ant/run-e2e-tests/build.xml` in oXygen.
-1. In the **Transformation Scenarios** pane, select **ANT (with Saxon 9 EE XSLT support)** and apply it. (You may want to duplicate it and set `-silent` in **Additional arguments**.)
 
 </details>
 
@@ -465,10 +451,6 @@ Instead of running the script, you can run the test suite on oXygen.
   ```winbatch
   test\end-to-end\run-e2e-coverage-tests.cmd -Dthread.count=1
   ```
-
-  **Oxygen**
-
-  In the **Transformation Scenarios** pane, duplicate **ANT (with Saxon 9 EE XSLT support)** and set `thread.count` to `1` in the **Parameters** tab.
 
   That way, XSpec tests will run sequentially.
 
