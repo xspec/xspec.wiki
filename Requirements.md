@@ -76,3 +76,4 @@ XSpec is tested with:
 - [BaseX](https://basex.org/): latest released version
 - [SchXslt2](https://codeberg.org/SchXslt/schxslt2): latest released version
 - [XQS](https://github.com/AndrewSales/XQS): latest released version
+- [MorganaXProc-IIIee](https://xml-project.com/morganaxproc-iiiee.html) for testing XProc steps: latest released version
