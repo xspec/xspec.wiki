@@ -199,7 +199,63 @@ java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.51.jar;C:\xmlcalabash3\extra\*;C:\
 
 ### XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron
 
-Not supported yet ([#2160](https://github.com/xspec/xspec/issues/2160)).
+_This subsection applies to the upcoming XSpec v4.1 release._
+
+If your Schematron schema uses an XSLT-based `queryBinding`, the schema should be processed with an XSLT-based implementation of Schematron like SchXslt2. After completing the setup, do the following:
+
+1. Navigate to your XSpec directory (not essential but simplifies the relative paths in the sample command below).
+
+1. Run an XSpec test for Schematron with XSLT as follows:
+
+   For Linux/macOS:
+
+   ```bash
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.51.jar \
+        --input:source=tutorial/schematron/demo-01.xspec \
+        --output:result=tutorial/schematron/demo-01-result.html \
+        src/xproc3/run-schematron.xpl \
+        xspec-home=file:/tmp/xspec/
+   ```
+
+   For Windows:
+
+   ```winbatch
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.51.jar ^
+        --input:source=tutorial/schematron/demo-01.xspec ^
+        --output:result=tutorial/schematron/demo-01-result.html ^
+        src/xproc3/run-schematron.xpl ^
+        xspec-home=file:///C:/xspec/
+   ```
+
+   where:
+
+   - `-jar` is the XML Calabash jar file
+   - `--input:source` is the input port with the XSpec test to be executed
+   - `--output:result` is the output port where the HTML report will be stored
+   - `run-schematron.xpl` is the XProc 3 harness for Schematron with XSLT
+   - `xspec-home` is the absolute URI of the XSpec installation
+
+   Output:
+
+   ```console
+    Creating Test Runner...
+    XSpec v4.1.1
+    Checking for deprecated Saxon versions: Passed
+
+    Running Tests...
+    Testing with SAXON HE 12.10
+    demo-01
+    ..article should have a title
+    not assert a001
+    ..section should have a title
+    not assert a002 /article[1]/section[1]
+    assert a002 /article[1]/section[2]
+
+    Formatting Report...
+    passed: 3 / pending: 0 / failed: 0 / total: 3
+    ```
+
+   The HTML report file is created in the location specified by `--output:result`.
 
 ### XSpec test for Schematron with XProc 3 and XQS implementation of Schematron
 
