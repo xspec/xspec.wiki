@@ -5,12 +5,15 @@
 ## Run an XSpec test with XProc version 3
 XSpec tests use the following XProc pipelines:
 
-- XSLT - `src/xproc3/run-xslt.xpl`    
-- XQuery - `src/xproc3/run-xquery.xpl`    
-- Schematron - `src/xproc3/schematron-xqs/run-schematron-xqs.xpl`    
-- XProc - `src/xproc3/xproc-testing/run-xproc.xpl`    
+| Test for...  | Pipeline |
+| ------------ | -------- |
+| XSLT | [`src/xproc3/run-xslt.xpl`](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xslt.xpl) |
+| XQuery | [`src/xproc3/run-xquery.xpl`](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xquery.xpl) |
+| Schematron with XSLT-based query binding | [`src/xproc3/run-schematron.xpl`](https://github.com/xspec/xspec/blob/main/src/xproc3/run-schematron.xpl) |
+| Schematron with XQuery-based query binding (via XQS implementation) | [`src/xproc3/schematron-xqs/run-schematron-xqs.xpl`](https://github.com/xspec/xspec/blob/main/src/xproc3/schematron-xqs/run-schematron-xqs.xpl) |
+| XProc | [`src/xproc3/xproc-testing/run-xproc.xpl`](https://github.com/xspec/xspec/blob/main/src/xproc3/xproc-testing/run-xproc.xpl) |
 
-These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for [XSLT](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xslt.xpl), [XQuery](https://github.com/xspec/xspec/blob/main/src/xproc3/run-xquery.xpl), or [Schematron](https://github.com/xspec/xspec/blob/main/src/xproc3/schematron-xqs/run-schematron-xqs.xpl)). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
+These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for XSLT, XQuery, Schematron, or XProc). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
 ### Setup
 
