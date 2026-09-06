@@ -6,13 +6,13 @@ Testing with XSpec has 3 parts, which are:
 
 The allowed combinations are shown in the following table:
 
-| Test       | Processor     | Cmd Script | Ant | XML Calabash 3 |
-| -----      | ----          | ---------- | --- | ---------------|
-| XSLT       | Saxon         | Yes        | Yes | Yes            |
-| XQuery     | Saxon         | Yes        | Yes | Yes            |
-| XQuery     | BaseX         | No         | No  | Yes            |
-| Schematron | SchXslt2      | Yes        | Yes | No             |
-| Schematron | XQS           | Yes        | Yes | Yes            |
+| Test       | Processor      | Cmd Script | Ant | XML Calabash 3 |
+| -----      | ----           | ---------- | --- | -------------- |
+| XSLT       | Saxon          | Yes        | Yes | Yes            |
+| XQuery     | Saxon          | Yes        | Yes | Yes            |
+| XQuery     | BaseX          | No         | No  | Yes            |
+| Schematron | SchXslt2       | Yes        | Yes | Yes (**upcoming in v4.1**) |
+| Schematron | XQS            | Yes        | Yes | Yes            |
 | XProc      | XML Calabash 3 | Yes        | Yes | Yes            |
 
 # Common Requirements
