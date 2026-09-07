@@ -143,7 +143,7 @@ You may want to remove some or all of whitespace-only text nodes when they are i
 
 You can write a [test helper](Integrating-Your-Own-Test-Helpers) function and use it in `@select`. For example, see [`tutorial/helper/ws-only-text/`](https://github.com/xspec/xspec/tree/main/tutorial/helper/ws-only-text).
 
-### Remove whitespace-only text nodes transparently at a lower level
+### Remove whitespace-only text nodes transparently at a lower level in Saxon
 
 You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 
@@ -151,7 +151,7 @@ You can use a Saxon-specific URI query parameter, `strip-space`. For example,
 <x:param href="space.xml?strip-space=yes" />
 ```
 
-By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, [`RECOGNIZE_URI_QUERY_PARAMETERS`](https://www.saxonica.com/documentation/index.html#!configuration/config-features). To configure Saxon-specific configuration options, you can use the `SAXON_CUSTOM_OPTIONS` environment variable (for command line), `saxon.custom.options` property (for Ant), or `cc:saxon-configuration-property` element (for XML Calabash 3). For example,
+By default, Saxon-specific URI query parameters including `strip-space` are not recognized. To enable the query parameters, you need to enable a Saxon-specific configuration option, [`RECOGNIZE_URI_QUERY_PARAMETERS`](https://www.saxonica.com/documentation/index.html#!configuration/config-features). To configure Saxon-specific configuration options, you can use the `SAXON_CUSTOM_OPTIONS` environment variable (for command line), `saxon.custom.options` property (for Ant), `cc:saxon-configuration-property` element (for XML Calabash 3), or `-xslt-config` or `-xquery-config` configuration controls (for MorganaXProc-III). For example,
 
 - Command line
 
@@ -175,7 +175,7 @@ By default, Saxon-specific URI query parameters including `strip-space` are not 
 
 - XML Calabash 3
 
-  Add the Saxon option in the Configuration file.
+  Add the Saxon option in the XML Calabash configuration file.
 
 ```xml
   <cc:xml-calabash xmlns:cc="https://xmlcalabash.com/ns/configuration">
@@ -184,4 +184,9 @@ By default, Saxon-specific URI query parameters including `strip-space` are not 
          value="true" />
   </cc:xml-calabash>
 ```
+
+- MorganaXProc-III
+
+  When invoking MorganaXProc-III, use the `-xslt-config` or `-xquery-config` command-line option to provide a Saxon configuration file. Details are in [Loading configuration for XSLT- and XQuery processors](https://www.xml-project.com/manual/ch02.html#configuration_s1_1_s2_4) in the MorganaXProc-III documentation.
+
 _Limitation in Saxon 10 and earlier:_ Unfortunately, the `RECOGNIZE_URI_QUERY_PARAMETERS` option (`--recognize-uri-query-parameters` command line parameter) does not work side by side with [XML Catalog](XML-Catalog-Support). When XML Catalog support is enabled, Saxon does not recognize the `strip-space` query parameter.

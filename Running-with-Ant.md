@@ -142,9 +142,12 @@ ant -lib C:\path\to\saxon.jar ^
 ```
 
 ### Running XProc tests on Ant
-To run [XSpec tests for XProc](Getting-Started-with-Xspec-for-Testing-XProc) on Ant, specify `test.type=p` in addition to the test name. Also, use `-lib` and the `xspec.xmlcalabash.classpath` property to provide the location of the XML Calabash 3 jar file (rather than the Saxon jar file used in `-lib` for other tests).
+To run [XSpec tests for XProc](Getting-Started-with-Xspec-for-Testing-XProc) on Ant, specify `test.type=p` in addition to the test name. Also, use `-lib` differently, depending on the XProc processor you want to use:
 
-For example, to run the XSpec test for the XProc file available in the tutorial directory, go to the directory where build.xml is located and run:
+- For XML Calabash, use `-lib` and the `xspec.xmlcalabash.classpath` property to provide the location of the XML Calabash 3 jar file.
+- (**New in v4.1**) For MorganaXProc-IIIee, use `-lib` to provide the full classpath for invoking MorganaXProc-IIIee. It includes the main jar file, Saxon (for version 12, list it after the MorganaXProc libraries), Saxon connector, and other libraries that are part of MorganaXProc. When using MorganaXProc-IIIee with XSpec tests, you must also specify `xspec.xproc.processor=morganaxproc` and specify a valid value for the `xspec.morganaxproc.init` property described on this page.
+
+For example, to run the XSpec test for the XProc file available in the tutorial directory using XML Calabash, go to the directory where build.xml is located and run:
 
 **Linux/macOS**
 
@@ -268,6 +271,9 @@ The Ant properties for XSpec are listed below.
 | `xspec.basex.classpath` | (**New in v3.4**) Location of BaseX installation's `BaseX.jar` file and any other classpath entries that BaseX needs to execute the test suite. Required when running a test for Schematron via XQS.|
 | `xspec.xmlcalabash.classpath` | (**New in v4.0**) Location of XML Calabash 3 installation's `xmlcalabash-app-3.x.y.jar` file. Required when running a test for XProc. |
 | `xspec.xmlcalabash.config` | (**New in v4.0**) XML Calabash 3 configuration file used when running XSpec tests for XProc. The value must be an absolute URI of the file, using forward slashes '/', e.g. `file:///C:/xmlcalabash/xmlcalabash3.xml`. **Note**: The configuration file cannot contain any Saxon options - specify these using the `saxon.custom.options` property. |
+| `xspec.morganaxproc.config` | (**New in v4.1**) MorganaXProc-IIIee configuration file used when running XSpec tests for XProc. The value is a URI or file path. |
+| `xspec.morganaxproc.init` | (**New in v4.1**) `saxon12-3`, `saxon13`, or fully qualified class name of any supported initializer by which MorganaXProc registers step functions. The value must align with the Saxon version listed in `-lib`. |
+| `xspec.xproc.processor` | (**New in v4.1**) `morganaxproc` or `xmlcalabash`. |
 | `xspec.junit.enabled` | Value `true` to enable a JUnit report. **Optional**: the default value is `false`. |
 | `xspec.result.junit` | File path of the JUnit report XML. **Optional**: the default value is `[XSpec test file name without suffix]-junit.xml` file in the directory specified by `xspec.dir` property. |
 

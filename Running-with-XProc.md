@@ -1,6 +1,6 @@
 ## Introduction
 
-[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation.
+[XProc](https://xproc.org/) is a language to define XML pipelines. It is a [W3C recommendation](https://www.w3.org/TR/xproc/) and there are several [XProc implementations](https://xproc.org/processors.html). In order to run XSpec tests with XProc, you must install an XProc implementation. Except the section about [testing XProc using MorganaXProc-IIIee](#xspec-test-for-xproc-with-xproc-3-and-morganaxproc-iiiee-xproc-processor), this page describes using XML Calabash as the XProc implementation.
 
 ## Run an XSpec test with XProc version 3
 XSpec tests use the following XProc pipelines:
@@ -15,7 +15,7 @@ XSpec tests use the following XProc pipelines:
 
 These instructions use [XML Calabash 3](https://www.xmlcalabash.com/) with the XProc harness (for XSLT, XQuery, Schematron, or XProc). XML Calabash is [configurable](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.xquery-processor) to run XQuery code with Saxon (default), BaseX, eXist-db, or Elemental.
 
-### Setup
+### Setup Using XML Calabash
 
 1. From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its `xmlcalabash-3.y.z.zip` file for that 3._y_._z_ release, and unzip it to a local path (e.g., `/tmp/xmlcalabash3` for Linux/macOS or `C:\xmlcalabash3` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work). XML Calabash version 3.0.51 is used here.
 
@@ -68,6 +68,8 @@ The XProc options for XSpec are listed below.
 - [XSpec test for XQuery with XProc 3 and BaseX XQuery processor](#xspec-test-for-xquery-with-xproc-3-and-basex-xquery-processor)
 - [XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron](#xspec-test-for-schematron-with-xproc-3-and-xslt-based-implementation-of-schematron)
 - [XSpec test for Schematron with XProc 3 and XQS implementation of Schematron](#xspec-test-for-schematron-with-xproc-3-and-xqs-implementation-of-schematron)
+- [XSpec test for XProc with XProc 3 and XML Calabash XProc processor](#xspec-test-for-xproc-with-xproc-3-and-xml-calabash-xproc-processor)
+- [XSpec test for XProc with XProc 3 and MorganaXProc-IIIee XProc processor](#xspec-test-for-xproc-with-xproc-3-and-morganaxproc-iiiee-xproc-processor)
 
 ###  XSpec test for XSLT with XProc 3
 
@@ -241,22 +243,22 @@ If your Schematron schema uses an XSLT-based `queryBinding`, the schema should b
    Output:
 
    ```console
-    Creating Test Runner...
-    XSpec v4.1.1
-    Checking for deprecated Saxon versions: Passed
+   Creating Test Runner...
+   XSpec v4.1.1
+   Checking for deprecated Saxon versions: Passed
 
-    Running Tests...
-    Testing with SAXON HE 12.10
-    demo-01
-    ..article should have a title
-    not assert a001
-    ..section should have a title
-    not assert a002 /article[1]/section[1]
-    assert a002 /article[1]/section[2]
+   Running Tests...
+   Testing with SAXON HE 12.10
+   demo-01
+   ..article should have a title
+   not assert a001
+   ..section should have a title
+   not assert a002 /article[1]/section[1]
+   assert a002 /article[1]/section[2]
 
-    Formatting Report...
-    passed: 3 / pending: 0 / failed: 0 / total: 3
-    ```
+   Formatting Report...
+   passed: 3 / pending: 0 / failed: 0 / total: 3
+   ```
 
    The HTML report file is created in the location specified by `--output:result`.
 
@@ -311,6 +313,165 @@ If your Schematron schema uses an XQuery-based `queryBinding`, the schema should
    ```
 
    The HTML report file is created in the location specified by `--output:result`.
+
+### XSpec test for XProc with XProc 3 and XML Calabash XProc processor
+
+_This subsection requires XSpec v4.0 or later._
+
+After completing the setup, do the following:
+
+1. Navigate to your XSpec directory (not essential but simplifies the relative paths in the sample command below).
+
+1. Run an XSpec test for XProc as follows:
+
+   For Linux/macOS:
+
+   ```bash
+   java -jar /tmp/xmlcalabash3/xmlcalabash-app-3.0.51.jar \
+        --input:source=tutorial/xproc/xproc-testing-demo.xspec \
+        --output:result=tutorial/xproc/xproc-testing-demo-result.html \
+        src/xproc3/xproc-testing/run-xproc.xpl \
+        xspec-home=file:/tmp/xspec/
+   ```
+
+   For Windows:
+
+   ```winbatch
+   java -jar C:\xmlcalabash3\xmlcalabash-app-3.0.51.jar ^
+        --input:source=tutorial/xproc/xproc-testing-demo.xspec ^
+        --output:result=tutorial/xproc/xproc-testing-demo-result.html ^
+        src/xproc3/xproc-testing/run-xproc.xpl ^
+        xspec-home=file:///C:/xspec/
+   ```
+
+   where:
+
+   - `-jar` is the XML Calabash jar file
+   - `--input:source` is the input port with the XSpec test to be executed
+   - `--output:result` is the output port where the HTML report will be stored
+   - `run-xproc.xpl` is the XProc 3 harness for XProc
+   - `xspec-home` is the absolute URI of the XSpec installation
+
+   Output:
+
+   ```console
+   Creating Test Runner...
+   XSpec v4.1.1
+   Checking for deprecated Saxon versions: Passed
+
+   Running Tests...
+   Testing with SAXON HE 12.10 and XML Calabash 3.0.51
+   Executing eg:demo with a source document, a document having @xml:id, and a wrapper element name
+   returns the document, wrapped and having the specified ID.
+   The original document is also available at an output port
+   and an incorrect expected result appears in the HTML report.
+         FAILED
+
+   Formatting Report...
+   passed: 2 / pending: 0 / failed: 1 / total: 3
+   ```
+
+   The HTML report file is created in the location specified by `--output:result`.
+
+### XSpec test for XProc with XProc 3 and MorganaXProc-IIIee XProc processor
+
+_This subsection requires XSpec v4.1 or later. Also, note that MorganaXProc-IIIee requires a license._
+
+#### Setup Using MorganaXProc-IIIee
+
+1. If you don't have a license, go to [MorganaXProc-IIIee (extended edition)](https://xml-project.com/morganaxproc-iiiee.html) and follow instructions in the yellow box at the bottom. When you obtain a license, you will also gain access to the ZIP-file.
+
+1. Download the ZIP-file, unzip it to a local path (e.g., `/tmp/morganaxproc` for Linux/macOS or `C:\morganaxproc` for Windows), and follow the license installation instructions.
+
+1. Make sure Java 17 or later is installed, e.g.:
+
+   ```
+   java -version
+   ```
+
+1. Make sure XSpec v4.1 or later is available in a local path (e.g., `/tmp/xspec` for Linux/macOS or `C:\xspec` for Windows).
+
+1. Make sure Saxon is available in a local path (e.g., `/tmp/saxon` for Linux/macOS or `C:\saxon` for Windows).
+
+
+#### Running a Test
+
+After completing the setup, do the following:
+
+1. Navigate to your XSpec directory (not essential but simplifies the relative paths in the sample command below).
+
+1. Run an XSpec test for XProc as follows:
+
+   For Linux/macOS, using Saxon 12.10:
+
+   ```bash
+   java -cp /tmp/morganaxproc/MorganaXProc-IIIee.jar:/tmp/morganaxproc/MorganaXProc-IIIee_lib/Saxon12-3Connector.jar:/tmp/morganaxproc/MorganaXProc-IIIee_lib/*:/tmp/saxon/saxon-he-12.10.jar \
+        com.xml_project.morganaxproc3.XProcEngine \
+        src/xproc3/xproc-testing/run-xproc.xpl \
+        -xslt-functions=src/xproc3/xproc-testing/steps-for-test-runner.xpl \
+        -xslt-connector=saxon12-3 \
+        -input:source=tutorial/xproc/xproc-testing-demo.xspec \
+        -output:result=tutorial/xproc/xproc-testing-demo-result.html \
+        -option:xspec-home=file:/tmp/xspec/
+   ```
+
+   For Windows, using Saxon 12.10:
+
+   ```winbatch
+   java -cp C:\morganaxproc\MorganaXProc-IIIee.jar;C:\morganaxproc\MorganaXProc-IIIee_lib\Saxon12-3Connector.jar;C:\morganaxproc\MorganaXProc-IIIee_lib\*;C:\saxon\saxon-he-12.10.jar ^
+        com.xml_project.morganaxproc3.XProcEngine ^
+        src/xproc3/xproc-testing/run-xproc.xpl ^
+        -xslt-functions=src/xproc3/xproc-testing/steps-for-test-runner.xpl ^
+        -xslt-connector=saxon12-3 ^
+        -input:source=tutorial/xproc/xproc-testing-demo.xspec ^
+        -output:result=tutorial/xproc/xproc-testing-demo-result.html ^
+        -option:xspec-home=file:///C:/xspec/
+   ```
+
+   where:
+
+   - `-cp` is the classpath for running MorganaXProc-IIIee
+   - `run-xproc.xpl` is the XProc 3 harness for XProc
+   - `-xslt-functions` makes certain XProc steps available from XSLT stylesheets; see **Variations** below if your XSpec test uses XProc files as test helpers
+   - `-xslt-connector` is how MorganaXProc-III interfaces with Saxon; see **Variations** below if using Saxon 13
+   - `-input:source` is the input port with the XSpec test to be executed
+   - `-output:result` is the output port where the HTML report will be stored
+   - `xspec-home` is the absolute URI of the XSpec installation
+
+   Output:
+
+   ```console
+   =================================
+   MorganaXProc-IIIee 1.8.16
+   Copyright 2011-2026 by <xml-project /> Achim Berndzen
+   Licensed to ...
+   =================================
+
+   Using Saxon-HE 12.10. XSLT and XQuery processor developed by Saxonica Limited.
+   [08:04:27.519]
+   Creating Test Runner...
+   [XSLT Message] XSpec v4.1.1
+   [XSLT Message] Checking for deprecated Saxon versions: Passed
+   [08:04:29.182]
+   Running Tests...
+   [XSLT Message] Testing with SAXON HE 12.10 and MorganaXProc-IIIee 1.8.16
+   [XSLT Message] Executing eg:demo with a source document, a document having @xml:id, and a wrapper element name
+   [XSLT Message] returns the document, wrapped and having the specified ID.
+   [XSLT Message] The original document is also available at an output port
+   [XSLT Message] and an incorrect expected result appears in the HTML report.
+   [XSLT Message]       FAILED
+   [08:04:29.739]
+   Formatting Report...
+   [XSLT Message] passed: 2 / pending: 0 / failed: 1 / total: 3
+   ```
+
+   The HTML report file is created in the location specified by `-output:result`.
+
+#### Variations
+
+With Saxon 13.0, the `-cp` value lists the Saxon `.jar` file at the beginning instead of the end and uses `Saxon13Connector.jar` instead of `Saxon12-3Connector.jar`. Also, the `-xslt-connector` value is `saxon13` instead of `saxon12-3`.
+
+With an XSpec test that uses one or more `x:helper` elements to point to XProc test helper files, the `-xslt-functions` value must list the helper file paths in addition to the `steps-for-test-runner.xpl` path shown above. Use a semicolon (`;`) between consecutive paths, regardless of operating system.
 
 ## Footnotes
 1. Either the XSpec option `xspec-home` or the XML Calabash `catalog` option must be provided. `xspec-home` has precedence over `--catalog`.

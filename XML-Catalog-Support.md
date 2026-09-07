@@ -4,7 +4,7 @@ The examples use files that are available in the `test/catalog` folder in this G
 
 - [Prerequisites](#Prerequisites)
 - [Running Tests with Ant](#Running-Tests-with-Ant)
-- [Running Tests with XML Calabash 3, or Testing XProc](#Running-Tests-with-XML-Calabash-3-or-Testing-XProc)
+- [Running Tests with an XProc Pipeline, or Testing XProc](#Running-Tests-with-an-XProc-Pipeline-or-Testing-XProc)
 - [Running Tests with xspec.bat and xspec.sh](#Running-Tests-with-xspecbat-and-xspecsh)
 
 
@@ -57,14 +57,19 @@ ant \
     -Dxspec.xml=test/catalog/catalog-01_stylesheet.xspec
 ```
 
-## Running Tests with XML Calabash 3, or Testing XProc
-### Specifying XML resolver for XML Calabash 3
-There is no need to specify an XML resolver jar as it is included in the XML Calabash 3 package.
+## Running Tests with an XProc Pipeline, or Testing XProc
+### Specifying XML resolver
+There are no special instructions for the XML resolver jar. It is included in the XML Calabash 3 package and in the MorganaXProc classpath that normally includes `...\MorganaXProc-IIIee_lib\*` or `.../MorganaXProc-IIIee_lib/*`.
 
 ### Specify XML Catalog files for XML Calabash 3
 The location of the XML catalog can be provided using the XML Calabash 3 `--catalog` option. Each catalog file has to be specified in a separate `--catalog` option. An alternative is to specify the location of the catalog files in the [XML Calabash 3 configuration file](https://docs.xmlcalabash.com/userguide/current/configuration.html#cc.catalog).
 
 NOTE: XML Calabash 3 will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
+
+### Specify XML Catalog files for MorganaXProc-III
+The location of the XML catalog can be provided using the MorganaXProc-III `-catalogs` option. The value is a list of URIs or paths, separated by semicolons (`;`) regardless of operating system. An alternative is to specify the location of the catalog files using a `catalogs` element in the [MorganaXProc-III configuration file](https://www.xml-project.com/manual/ch02.html#configuration_s1_2).
+
+NOTE: MorganaXProc-III will pick up the default catalog file in the directory XSpec is run from. By default this is `catalog.xml`.
 
 ### XML Calabash 3 Example
 

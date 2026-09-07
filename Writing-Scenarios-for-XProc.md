@@ -79,9 +79,17 @@ The element is executed by the XProc processor, not by XSpec. The execution by X
 
 ### Setting `line-numbering`
 Line numbering is set using the `@parameters` attribute as a `map{}`. The map value can be specified using a namespace prefix or an expanded QName as shown below:
+
+XML Calabash
 ```
 <p:document href="stylesheet.xsl" parameters="map{'cx:line-numbering':true()}" />
 <p:document href="stylesheet.xsl" parameters="map{'Q{http://xmlcalabash.com/ns/extensions}line-numbering':true()}" />
+```
+
+MorganaXProc-IIIee
+```
+<p:document href="stylesheet.xsl" parameters="map{'mox:use-line-numbers':true()}" />
+<p:document href="stylesheet.xsl" parameters="map{'Q{http://www.xml-project.com/morganaxproc}use-line-numbers':true()}" />
 ```
 
 ## x:expect

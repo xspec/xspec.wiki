@@ -12,26 +12,29 @@ Make sure [requirements](requirements) are complete.
 
    For this installation XSpec is assumed to be extracted or cloned to `~/xspec`.
 
-2. Set up the Saxon environment variable. You can either set `SAXON_CP` to the full classpath containing the jar file.
+2. Set up the Saxon environment variable, `SAXON_CP` or `SAXON_HOME`.
 
-   If testing XSLT, XQuery or Schematron, use the Saxon jar file:
+   If testing XSLT, XQuery or Schematron, set `SAXON_CP` to the Saxon jar file or set `SAXON_HOME` to the directory that contains the Saxon jar file:
 
    ```bash
    export SAXON_CP=~/saxon/saxon-he-12.8.jar
    ```
 
-   If testing XProc use the XML Calabash 3 jar file:
+   ```bash
+   export SAXON_HOME=~/saxon
+   ```
+
+   If testing XProc using XML Calabash, set `SAXON_CP` to the XML Calabash 3 jar file:
 
    ```bash
    export SAXON_CP=~/xmlcalabash/xmlcalabash-app-3.0.45.jar
    ```
 
-   Alternatively, if testing XSLT, XQuery or Schematron, set `SAXON_HOME` to the directory which contains the Saxon jar file:
+   (**New in upcoming v4.1**) If testing XProc using MorganaXProc-IIIee, set `SAXON_CP` to the full classpath for invoking MorganaXProc-IIIee. The classpath includes the main jar file, Saxon (for version 12, list it after the MorganaXProc libraries), Saxon connector, and other libraries that are part of MorganaXProc.
 
    ```bash
-   export SAXON_HOME=~/saxon
+   export SAXON_CP=/tmp/morganaxproc/MorganaXProc-IIIee.jar:/tmp/morganaxproc/MorganaXProc-IIIee_lib/Saxon12-3Connector.jar:/tmp/morganaxproc/MorganaXProc-IIIee_lib/*:/tmp/saxon/saxon-he-12.10.jar
    ```
-
    You can check that the environment variable is set with:
 
    ```bash

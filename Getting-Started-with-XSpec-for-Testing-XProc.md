@@ -7,10 +7,15 @@ Make sure that XSpec is installed correctly by running the help message at the e
 - [Installation on macOS/Linux](https://github.com/xspec/xspec/wiki/Installation-on-Mac-and-Linux)
 - [Installation on Windows](https://github.com/xspec/xspec/wiki/Installation-on-Windows)
 
-Install XML Calabash 3. Details on the requirements are here:
+Install an XProc processor. Details on the requirements are here:
 - [XML Calabash 3](Requirements#xml-calabash-3)
+- (**New in XSpec v4.1**) [MorganaXProc-IIIee](Requirements#xproc-with-morganaxproc-iiiee-processor)
 
-Note: the `SAXON_CP` environment variable needs to be set to the value of the XML Calabash 3 jar file. If `SAXON_CP` points to the Saxon jar file instead, then running a test suite for XProc produces the error message `Transformation failed: Failed to load required class`.
+If you are using MorganaXProc-IIIee, the scripts on this page require configuration beyond `SAXON_CP`:
+- Set the `MORGANAXPROC_INIT` environment variable. The typical values are `saxon12-3` if `SAXON_CP` includes Saxon 12.3 through 12.10, or `saxon13`if `SAXON_CP` includes Saxon 13.
+- Either set the `XPROC_PROCESSOR` environment variable to `morganaxproc` or insert an extra argument `-processor morganaxproc` in each call to `xspec.sh` or `xspec.bat`.
+
+Note: the `SAXON_CP` environment variable needs to be set to the value of the XML Calabash 3 jar file or the full MorganaXProc-IIIee classpath. If `SAXON_CP` points to the Saxon jar file instead, then running a test suite for XProc produces the error message `Transformation failed: Failed to load required class`.
 
 ## Your First Test Suite for XProc
 The [tutorial directory](https://github.com/xspec/xspec/tree/main/tutorial/xproc) contains these files:
