@@ -13,7 +13,7 @@ The procedure depends on where the Saxon options are needed.
 If Saxon configuration options are needed by the test target or XProc test helpers (e.g., due to use of `p:xslt`), do this:
 
 1. Create a Saxon configuration file that specifies the options.
-1. Create a MorganaXProc-III configuration file that includes an `xslt-config` and/or `xquery-config` element that refers to the Saxon configuration file. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively in your MorganaXProc-III configuration file.
+1. Create a MorganaXProc-III configuration file that includes an `xslt-config` and/or `xquery-config` element that refers to the Saxon configuration file. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively, in your MorganaXProc-III configuration file.
 1. Specify the URI or path of the MorganaXProc-IIIee configuration file in the `MORGANAXPROC_CONFIG` environment variable.
 
 If Saxon configuration options are needed by XSpec code that does not require the XProc processor, such as `<x:input port="source" href="myfile.xml"/>`, then specify the options in the `SAXON_CUSTOM_OPTIONS` environment variable.
@@ -24,7 +24,7 @@ This is done by specifying the name of the XML Calabash 3 configuration file in 
 **NOTE:** You must not specify Saxon options in the XML Calabash 3 configuration file. If you do, error `cxerr:XI0048` will be produced. 
 
 ### Setting MorganaXProc-IIIee options
-This is done by specifying the URI or path of the MorganaXProc-IIIee configuration file in the `MORGANAXPROC_CONFIG` environment variable. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively in your MorganaXProc-III configuration file.
+This is done by specifying the URI or path of the MorganaXProc-IIIee configuration file in the `MORGANAXPROC_CONFIG` environment variable. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively, in your MorganaXProc-III configuration file.
 
 ## Running with Ant
 
@@ -37,7 +37,7 @@ The procedure depends on where the Saxon options are needed.
 If Saxon configuration options are needed by the test target or XProc test helpers (e.g., due to use of `p:xslt`), do this:
 
 1. Create a Saxon configuration file that specifies the options.
-1. Create a MorganaXProc-III configuration file that includes an `xslt-config` and/or `xquery-config` element that refers to the Saxon configuration file. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively in your MorganaXProc-III configuration file.
+1. Create a MorganaXProc-III configuration file that includes an `xslt-config` and/or `xquery-config` element that refers to the Saxon configuration file. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively, in your MorganaXProc-III configuration file.
 1. Specify the URI or path of the MorganaXProc-IIIee configuration file in the `xspec.morganaxproc.config` property.
 
 If Saxon configuration options are needed by XSpec code that does not require the XProc processor, such as `<x:input port="source" href="myfile.xml"/>`, then specify the options in the `saxon.custom.options` property.
@@ -48,7 +48,7 @@ This is done by specifying the absolute URI of the XML Calabash 3 configuration 
 **NOTE:** You must not specify Saxon options in the XML Calabash 3 configuration file. If you do, error `cxerr:XI0048` will be produced. 
 
 ### Setting MorganaXProc-IIIee options
-This is done by specifying the URI or path of the MorganaXProc-IIIee configuration file in the `xspec.morganaxproc.config` property. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively in your MorganaXProc-III configuration file.
+This is done by specifying the URI or path of the MorganaXProc-IIIee configuration file in the `xspec.morganaxproc.config` property. If you are testing steps that use `p:xslt` or `p:xquery`, it is recommended that you include the `xslt-connector` or `xquery-connector` element, respectively, in your MorganaXProc-III configuration file.
 
 ## Running with XProc Pipeline
 
