@@ -279,6 +279,73 @@ EXIT_CODE=0
 
 </details>
 
+### Bats tests requiring MorganaXProc-IIIee
+
+This test suite isolates test cases that require a license for MorganaXProc-III Extended Edition. The test suite does not run in GitHub or other CI platforms because the license is not available there. Users who have an installation and license for MorganaXProc-IIIee can run this test suite locally.
+
+<details>
+<summary>Details</summary>
+
+#### Linux/macOS, Saxon 12
+
+```bash
+export XSPEC_TEST_ENV=saxon-12
+cd test
+source ci/install-deps.sh
+export MORGANAXPROC_HOME=/morganaxproc
+export MORGANAXPROC_CP=$MORGANAXPROC_HOME/MorganaXProc-IIIee.jar:$MORGANAXPROC_HOME/MorganaXProc-IIIee_lib/Saxon12-3Connector.jar:$MORGANAXPROC_HOME/MorganaXProc-IIIee_lib/*:$SAXON_JAR
+export MORGANAXPROC_XSLT_CONNECTOR=saxon12-3
+export MORGANAXPROC_INIT=saxon12-3
+bash run-bats-morganaxproc.sh
+```
+
+#### Linux/macOS, Saxon 13
+
+```bash
+export XSPEC_TEST_ENV=saxon-13
+cd test
+source ci/install-deps.sh
+export MORGANAXPROC_HOME=/morganaxproc
+export MORGANAXPROC_CP=$SAXON_JAR:$MORGANAXPROC_HOME/MorganaXProc-IIIee.jar:$MORGANAXPROC_HOME/MorganaXProc-IIIee_lib/Saxon13Connector.jar:$MORGANAXPROC_HOME/MorganaXProc-IIIee_lib/*
+export MORGANAXPROC_XSLT_CONNECTOR=saxon13
+export MORGANAXPROC_INIT=saxon13
+bash run-bats-morganaxproc.sh
+```
+
+#### Windows, Saxon 12
+
+It should end with `EXIT_CODE=0`.
+
+```winbatch
+set XSPEC_TEST_ENV=saxon-12
+cd test
+ci\install-deps.cmd
+set MORGANAXPROC_HOME=C:\morganaxproc
+set MORGANAXPROC_CP=%MORGANAXPROC_HOME%\MorganaXProc-IIIee.jar;%MORGANAXPROC_HOME%\MorganaXProc-IIIee_lib\Saxon12-3Connector.jar;%MORGANAXPROC_HOME%\MorganaXProc-IIIee_lib\*;%SAXON_JAR%
+set MORGANAXPROC_XSLT_CONNECTOR=saxon12-3
+set MORGANAXPROC_INIT=saxon12-3
+set XPROC_PROCESSOR=morganaxproc
+run-bats-morganaxproc.cmd
+```
+
+#### Windows, Saxon 13
+
+It should end with `EXIT_CODE=0`.
+
+```winbatch
+set XSPEC_TEST_ENV=saxon-13
+cd test
+ci\install-deps.cmd
+set MORGANAXPROC_HOME=C:\morganaxproc
+set MORGANAXPROC_CP=%SAXON_JAR%;%MORGANAXPROC_HOME%\MorganaXProc-IIIee.jar;%MORGANAXPROC_HOME%\MorganaXProc-IIIee_lib\Saxon13Connector.jar;%MORGANAXPROC_HOME%\MorganaXProc-IIIee_lib\*
+set MORGANAXPROC_XSLT_CONNECTOR=saxon13
+set MORGANAXPROC_INIT=saxon13
+set XPROC_PROCESSOR=morganaxproc
+run-bats-morganaxproc.cmd
+```
+
+</details>
+
 ### XSpec tests
 
 This test suite ensures that `test/*.xspec` files produce no Failure result on Schematron/XQuery/XSLT/XProc, which ensures there is no regression in the core logic of XSpec (`src/compiler` in particular). See [README](https://github.com/xspec/xspec/tree/main/test/ant) for details.
