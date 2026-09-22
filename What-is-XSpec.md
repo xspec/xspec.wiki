@@ -6,7 +6,7 @@ XSpec supports testing code with a number of different processors:
 - XSLT with Saxon
 - XQuery with Saxon or BaseX
 - Schematron with SchXslt2 when the queryBinding is XSLT-based and XQS when the queryBinding is XQuery-based
-- XProc with XML Calabash(**new in v4.0**) or MorganaXProc-IIIee (**upcoming in v4.1**)
+- XProc with XML Calabash(**new in v4.0**) or MorganaXProc-IIIee (**new in v4.1**)
  
 XSpec is Java based and can be run using Ant, XProc 3 or command scripts on Windows, Linux and macOS.
 

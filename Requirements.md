@@ -11,10 +11,10 @@ The allowed combinations are shown in the following table:
 | XSLT       | Saxon              | Yes        | Yes | Yes            |
 | XQuery     | Saxon              | Yes        | Yes | Yes            |
 | XQuery     | BaseX              | No         | No  | Yes            |
-| Schematron | SchXslt2           | Yes        | Yes | Yes (**upcoming in v4.1**) |
+| Schematron | SchXslt2           | Yes        | Yes | Yes            |
 | Schematron | XQS                | Yes        | Yes | Yes            |
 | XProc      | XML Calabash 3     | Yes        | Yes | Yes            |
-| XProc      | MorganaXProc-IIIee (**upcoming in v4.1**)| Yes        | Yes | Yes            |
+| XProc      | MorganaXProc-IIIee | Yes        | Yes | Yes            |
 
 # Common Requirements
 ## Java
@@ -35,7 +35,7 @@ XSpec is tested on Saxon 12 and 13. Only Saxon 12 is recommended, however.
 [Ant](https://ant.apache.org/bindownload.cgi) is required if launching tests with Ant.
 
 ## XML Calabash 3
-XML Calabash 3 can be used to test XProc or to run tests for XSLT, XQuery, Schematron and XProc.
+XML Calabash 3 can be used to test XProc _(XSpec v4.0 or later)_ or to run tests for XSLT, XQuery, Schematron and XProc.
 
 From the [XML Calabash 3 release page](https://codeberg.org/xmlcalabash/xmlcalabash3/releases), find the latest release, download its `xmlcalabash-3.y.z.zip` file for that 3._y_._z_ release, and unzip it to a local path (e.g., `/tmp/xmlcalabash3` for Linux/macOS or `C:\xmlcalabash3` for Windows). Make sure you download the zip file because libraries are required (that is, using only the jar file won't work).
 
@@ -66,7 +66,7 @@ Running the test requires [BaseX](https://basex.org/), which needs to be install
 
 ## XProc with MorganaXProc-IIIee Processor
 
-(**New in upcoming v4.1**) You can run an XSpec test for XProc using MorganaXProc-IIIee as the XProc processor. Note that MorganaXProc-IIIee requires a license.
+_(XSpec v4.1 or later)_ You can run an XSpec test for XProc using MorganaXProc-IIIee as the XProc processor. Note that MorganaXProc-IIIee requires a license.
 
 - If you don't have a license, go to [MorganaXProc-IIIee (extended edition)](https://xml-project.com/morganaxproc-iiiee.html) and follow instructions in the yellow box at the bottom. When you obtain a license, you will also gain access to the ZIP-file.
 

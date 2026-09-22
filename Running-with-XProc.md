@@ -204,7 +204,7 @@ java -cp "C:\xmlcalabash3\xmlcalabash-app-3.0.51.jar;C:\xmlcalabash3\extra\*;C:\
 
 ### XSpec test for Schematron with XProc 3 and XSLT-based implementation of Schematron
 
-_This subsection applies to the upcoming XSpec v4.1 release._
+_This subsection requires XSpec v4.1 or later._
 
 If your Schematron schema uses an XSLT-based `queryBinding`, the schema should be processed with an XSLT-based implementation of Schematron like SchXslt2. After completing the setup, do the following:
 
@@ -244,7 +244,7 @@ If your Schematron schema uses an XSLT-based `queryBinding`, the schema should b
 
    ```console
    Creating Test Runner...
-   XSpec v4.1.1
+   XSpec v4.1.2
    Checking for deprecated Saxon versions: Passed
 
    Running Tests...
@@ -356,7 +356,7 @@ After completing the setup, do the following:
 
    ```console
    Creating Test Runner...
-   XSpec v4.1.1
+   XSpec v4.1.2
    Checking for deprecated Saxon versions: Passed
 
    Running Tests...
@@ -442,7 +442,7 @@ After completing the setup, do the following:
 
    ```console
    =================================
-   MorganaXProc-IIIee 1.8.16
+   MorganaXProc-IIIee 1.8.17
    Copyright 2011-2026 by <xml-project /> Achim Berndzen
    Licensed to ...
    =================================
@@ -450,11 +450,11 @@ After completing the setup, do the following:
    Using Saxon-HE 12.10. XSLT and XQuery processor developed by Saxonica Limited.
    [08:04:27.519]
    Creating Test Runner...
-   [XSLT Message] XSpec v4.1.1
+   [XSLT Message] XSpec v4.1.2
    [XSLT Message] Checking for deprecated Saxon versions: Passed
    [08:04:29.182]
    Running Tests...
-   [XSLT Message] Testing with SAXON HE 12.10 and MorganaXProc-IIIee 1.8.16
+   [XSLT Message] Testing with SAXON HE 12.10 and MorganaXProc-IIIee 1.8.17
    [XSLT Message] Executing eg:demo with a source document, a document having @xml:id, and a wrapper element name
    [XSLT Message] returns the document, wrapped and having the specified ID.
    [XSLT Message] The original document is also available at an output port

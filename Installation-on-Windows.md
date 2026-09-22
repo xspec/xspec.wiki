@@ -24,13 +24,13 @@ Make sure [requirements](requirements) are complete.
    set SAXON_HOME=C:\saxon
    ```
 
-   If testing XProc using XML Calabash, set `SAXON_CP` to the XML Calabash 3 jar file:
+   (**New in v4.0**) If testing XProc using XML Calabash, set `SAXON_CP` to the XML Calabash 3 jar file:
 
    ```winbatch
    set SAXON_CP=C:\xmlcalabash\xmlcalabash-app-3.0.45.jar
    ```
 
-   (**New in upcoming v4.1**) If testing XProc using MorganaXProc-IIIee, set `SAXON_CP` to the full classpath for invoking MorganaXProc-IIIee. The classpath includes the main jar file, Saxon (for version 12, list it after the MorganaXProc libraries), Saxon connector, and other libraries that are part of MorganaXProc.
+   (**New in v4.1**) If testing XProc using MorganaXProc-IIIee, set `SAXON_CP` to the full classpath for invoking MorganaXProc-IIIee. The classpath includes the main jar file, Saxon (for version 12, list it after the MorganaXProc libraries), Saxon connector, and other libraries that are part of MorganaXProc.
 
    ```winbatch
    set SAXON_CP=C:\morganaxproc\MorganaXProc-IIIee.jar;C:\morganaxproc\MorganaXProc-IIIee_lib\Saxon12-3Connector.jar;C:\morganaxproc\MorganaXProc-IIIee_lib\*;C:\saxon\saxon-he-12.10.jar
