@@ -72,6 +72,7 @@ Make sure [requirements](requirements) are complete.
      -c             output test coverage report (XSLT only)
      -j             output JUnit report
      -catalog file  use XML Catalog file to locate resources
+     -processor val use xmlcalabash or morganaxproc for XProc
      -e             treat failed tests as error
      -h             display this help message
    ```
