@@ -54,7 +54,7 @@ Make sure [requirements](requirements) are complete.
    The output should be the following usage summary:
 
    ```console
-   Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-e|-h] file
+   Usage: xspec [-t|-q|-s|-p|-c|-j|-catalog file|-processor val|-e|-h] file
 
      file           the XSpec document
      -t             test an XSLT stylesheet (the default)
