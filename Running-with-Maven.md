@@ -12,6 +12,8 @@ Several Maven plugins are available for running a set of XSpec test suites. Most
 
 - [Maven Plugin for XSpec](https://github.com/nkutsche/xspec-maven-plugin/) is a Maven plugin wrapper to execute the native XSpec framework by an internal Ant process. Supports XSpec tests for XSLT, XQuery, and Schematron.
 
+- [XSpec Runner Maven Plugin](https://github.com/hutchkintoot/xspec-runner-maven-plugin) runs XSpec tests for XSLT, Schematron, and XQuery in parallel, with JUnit XML results and Cobertura coverage for CI.
+
 ## Fetching XSpec file set in Maven [![Maven Central](https://img.shields.io/maven-central/v/io.xspec/xspec.svg?label=Maven%20Central)](https://search.maven.org/artifact/io.xspec/xspec)
 
 Starting with v2.0, Maven artifact [`io.xspec:xspec`](https://search.maven.org/artifact/io.xspec/xspec) provides `enduser-files` classifier. It is a zip file containing a subset of this repository, chosen for end-users. Files useless for end-users to run XSpec are not included.
